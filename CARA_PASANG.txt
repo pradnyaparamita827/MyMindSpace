@@ -1,0 +1,16 @@
+TAHAP 3 - Flutter ke backend (autentikasi)
+
+FILE BARU (salin ke proyekmu, struktur folder sama):
+  flutter/lib/core/config/api_config.dart            -> MyMindSpace/lib/core/config/api_config.dart
+  flutter/lib/repositories/api_auth_repository.dart  -> MyMindSpace/lib/repositories/api_auth_repository.dart
+  backend/scripts/seed-demo.js                       -> MyMindSpace/backend/scripts/seed-demo.js
+
+EDIT MANUAL (2 baris) di MyMindSpace/lib/main.dart:
+  1) Tambah import di bagian atas, dekat import repository lain:
+       import 'repositories/api_auth_repository.dart';
+  2) Ganti:   AuthViewModel(AuthRepository())
+     menjadi: AuthViewModel(ApiAuthRepository())
+
+PERINTAH:
+  (folder MyMindSpace)          flutter pub add http
+  (folder MyMindSpace/backend)  node scripts/seed-demo.js     <- akun demo

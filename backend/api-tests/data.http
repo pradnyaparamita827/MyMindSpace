@@ -1,0 +1,138 @@
+### Cara pakai: pasang ekstensi "REST Client" (Huachao Mao) di VS Code.
+### Backend harus berjalan dan `npm run db:migrate` sudah dijalankan.
+### Setelah tiap permintaan, cek hasilnya di pgAdmin: SELECT * FROM mood_entries;
+
+@baseUrl = http://localhost:3000/api
+
+### 0. Login (token disimpan otomatis)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "demo@mymindspace.com", "password": "123456" }
+
+###
+@token = {{login.response.body.token}}
+
+### 1. Daily Check-in hari ini  (id harus daily_YYYYMMDD; ulangi = memperbarui)
+PUT {{baseUrl}}/moods/daily_20261130
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "daily",
+  "emotions": ["calm", "happy"],
+  "intensity": 4,
+  "triggers": ["work"],
+  "note": "Hari yang baik",
+  "dateKey": "2026-11-30",
+  "createdAt": "2026-11-30T02:15:00Z",
+  "updatedAt": "2026-11-30T02:15:00Z"
+}
+
+### 2. Quick Check-in (boleh banyak per hari)
+PUT {{baseUrl}}/moods/quick_demo_1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "type": "quick",
+  "emotions": ["stressed"],
+  "intensity": 3,
+  "triggers": ["academic"],
+  "note": null,
+  "dateKey": "2026-11-30",
+  "createdAt": "2026-11-30T06:00:00Z",
+  "updatedAt": "2026-11-30T06:00:00Z"
+}
+
+### 3. Daftar check-in (opsional ?from=2026-11-01&to=2026-11-30)
+GET {{baseUrl}}/moods
+Authorization: Bearer {{token}}
+
+### 4. Data salah -> 400 (perasaan tidak dikenal)
+PUT {{baseUrl}}/moods/quick_salah
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "type": "quick", "emotions": ["bahagia"], "intensity": 3, "triggers": [], "dateKey": "2026-11-30" }
+
+### 5. Hapus satu check-in
+DELETE {{baseUrl}}/moods/quick_demo_1
+Authorization: Bearer {{token}}
+
+### 6. Jurnal
+PUT {{baseUrl}}/journals/journal_demo_x
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Catatan hari ini",
+  "content": "Hari ini lumayan tenang.",
+  "moodEntryId": "daily_20261130",
+  "createdAt": "2026-11-30T13:00:00Z",
+  "updatedAt": "2026-11-30T13:00:00Z"
+}
+
+###
+GET {{baseUrl}}/journals
+Authorization: Bearer {{token}}
+
+### 7. Refleksi
+PUT {{baseUrl}}/reflections/reflection_demo_x
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "questionId": "q_grateful",
+  "question": "Apa yang kamu syukuri hari ini?",
+  "answer": "Teman-teman yang baik.",
+  "dateKey": "2026-11-30",
+  "createdAt": "2026-11-30T14:00:00Z",
+  "updatedAt": "2026-11-30T14:00:00Z"
+}
+
+### 8. Pengingat
+PUT {{baseUrl}}/reminder
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "isEnabled": true, "hour": 20, "minute": 30 }
+
+###
+GET {{baseUrl}}/reminder
+Authorization: Bearer {{token}}
+
+### 9. Aktivitas
+PUT {{baseUrl}}/activities/logs/act_demo_1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "activityId": "breathing",
+  "moodEntryId": "daily_20261130",
+  "status": "done",
+  "startedAt": "2026-11-30T03:00:00Z",
+  "completedAt": "2026-11-30T03:05:00Z",
+  "afterFeeling": "calm",
+  "createdAt": "2026-11-30T03:00:00Z",
+  "updatedAt": "2026-11-30T03:05:00Z"
+}
+
+###
+PUT {{baseUrl}}/activities/saved/walk
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/activities
+Authorization: Bearer {{token}}
+
+### 10. Data contoh akun demo (hanya untuk demo@mymindspace.com)
+POST {{baseUrl}}/demo/seed
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "tzOffsetMinutes": 420 }
+
+### 11. Tanpa token -> 401
+GET {{baseUrl}}/moods

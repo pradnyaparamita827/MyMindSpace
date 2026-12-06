@@ -1,0 +1,52 @@
+### Cara pakai: pasang ekstensi "REST Client" (Huachao Mao) di VS Code,
+### lalu klik "Send Request" di atas setiap blok. Backend harus sedang berjalan.
+
+@baseUrl = http://localhost:3000/api
+
+### 1. Register  (jalankan sekali; kalau diulang -> 409 email sudah terdaftar)
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Rina",
+  "email": "rina@mymindspace.com",
+  "password": "123456"
+}
+
+### 2. Login  (token otomatis disimpan di variabel @token)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "rina@mymindspace.com",
+  "password": "123456"
+}
+
+###
+@token = {{login.response.body.token}}
+
+### 3. Profil saya (butuh token)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### 4. Ubah nama
+PATCH {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "name": "Rina Aulia" }
+
+### 5. Tanpa token -> 401
+GET {{baseUrl}}/auth/me
+
+### 6. Password salah -> 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "rina@mymindspace.com", "password": "salah123" }
+
+### 7. Hapus akun (HATI-HATI: menghapus akun + semua datanya)
+DELETE {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}

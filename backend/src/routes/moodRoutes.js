@@ -1,0 +1,14 @@
+// /api/moods  (semua butuh token)
+const express = require('express');
+const requireAuth = require('../middleware/auth');
+const c = require('../controllers/moodController');
+
+const router = express.Router();
+router.use(requireAuth);
+
+router.get('/', c.list);
+router.delete('/', c.removeAll);
+router.put('/:id', c.upsert);
+router.delete('/:id', c.remove);
+
+module.exports = router;
