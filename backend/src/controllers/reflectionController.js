@@ -2,6 +2,7 @@
 // Bentuk JSON sama dengan ReflectionRepository._toJson.
 const db = require('../config/db');
 const v = require('../utils/dataValidators');
+const firstOrNotFound = require('../utils/notFound');
 
 const COLUMNS = `id, question_id, question, answer, date_key, created_at, updated_at`;
 
@@ -26,6 +27,16 @@ async function list(req, res) {
     [req.user.id]
   );
   res.json({ reflections: rows.map(toJson) });
+}
+
+// GET /api/reflections/:id   -> satu data (404 bila tidak ada / bukan milik akun ini)
+async function getOne(req, res) {
+  const id = v.recordId(req.params.id);
+  const result = await db.query(
+    `SELECT ${COLUMNS} FROM reflections WHERE user_id = $1 AND id = $2`,
+    [req.user.id, id]
+  );
+  res.json({ reflection: toJson(firstOrNotFound(result, 'Refleksi')) });
 }
 
 // PUT /api/reflections/:id
@@ -64,4 +75,4 @@ async function removeAll(req, res) {
   res.json({ deleted: r.rowCount });
 }
 
-module.exports = { list, upsert, remove, removeAll };
+module.exports = { list, getOne, upsert, remove, removeAll };

@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Kegagalan menulis ke penyimpanan lokal.
@@ -32,7 +34,8 @@ class UserJsonStore {
       final raw = prefs.getString(_key);
       if (raw == null) return null;
       return jsonDecode(raw);
-    } catch (_) {
+    } catch (e) {
+      debugPrint('UserJsonStore: $e');
       return null;
     }
   }
@@ -47,7 +50,8 @@ class UserJsonStore {
       if (!ok) throw const StorageException();
     } on StorageException {
       rethrow;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('UserJsonStore: $e');
       throw const StorageException();
     }
   }

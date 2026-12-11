@@ -32,4 +32,10 @@ async function save(req, res) {
   res.json({ reminder: toJson(rows[0]) });
 }
 
-module.exports = { get, save };
+// DELETE /api/reminder   -> hapus pengaturan; GET berikutnya kembali ke nilai bawaan
+async function remove(req, res) {
+  const r = await db.query('DELETE FROM reminders WHERE user_id = $1', [req.user.id]);
+  res.json({ deleted: r.rowCount });
+}
+
+module.exports = { get, save, remove };

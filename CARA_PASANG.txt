@@ -14,3 +14,32 @@ EDIT MANUAL (2 baris) di MyMindSpace/lib/main.dart:
 PERINTAH:
   (folder MyMindSpace)          flutter pub add http
   (folder MyMindSpace/backend)  node scripts/seed-demo.js     <- akun demo
+
+TAHAP 5 - Audit: token aman, logout sungguhan, keamanan backend, uji PostgreSQL nyata
+
+BACKEND (folder MyMindSpace/backend):
+  npm install
+  npm run db:migrate     <- menambah tabel revoked_tokens (data pengguna aman)
+  npm run db:check       <- semua tabel harus ada, "Schema OK"
+  npm test               <- 31 tes lulus
+  # skenario lengkap ke PostgreSQL asli (PowerShell):
+  $env:ALLOW_INTEGRATION_TEST="yes"; npm run test:integration
+  npm run dev
+
+FLUTTER (folder MyMindSpace):
+  flutter pub get        <- memasang flutter_secure_storage
+  flutter analyze
+  flutter test
+  flutter run
+
+PENTING:
+  - Token login kini disimpan terenkripsi (flutter_secure_storage). Pengguna yang sudah login
+    dipindahkan otomatis, tidak perlu login ulang.
+  - File backend/.env berisi password database dan JWT_SECRET. JANGAN ikut di-ZIP/Git.
+    Jika .env pernah terkirim, ganti password PostgreSQL dan JWT_SECRET (membuat JWT_SECRET baru
+    otomatis membatalkan semua token lama).
+  - Android: minSdk otomatis minimal 23 (dibutuhkan penyimpanan token terenkripsi). HTTP biasa
+    (http://10.0.2.2:3000, http://192.168.x.x:3000) hanya diizinkan pada build debug/profile;
+    build RELEASE wajib HTTPS, jadi untuk produksi pasang backend di balik HTTPS.
+  - iOS: HTTP ke jaringan lokal diizinkan (NSAllowsLocalNetworking). Internet tetap wajib HTTPS.
+  - HP asli: jalankan  flutter run --dart-define=API_BASE_URL=http://IP-KOMPUTERMU:3000/api

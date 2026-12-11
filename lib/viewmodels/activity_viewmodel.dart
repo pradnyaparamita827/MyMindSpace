@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/network/api_client.dart';
 import '../models/activity.dart';
 import '../repositories/activity_repository.dart';
 
@@ -13,11 +14,22 @@ class ActivityViewModel extends ChangeNotifier {
   List<ActivityLog> _logs = [];
   Set<String> _saved = {};
 
+  String? _error;
+
   List<ActivityLog> get logs => List.unmodifiable(_logs);
 
+  /// Pesan jika riwayat aktivitas gagal dimuat dari server (null = baik-baik saja).
+  String? get error => _error;
+
   Future<void> load() async {
-    _logs = await _repo.getLogs();
-    _saved = await _repo.getSaved();
+    try {
+      _logs = await _repo.getLogs();
+      _saved = await _repo.getSaved();
+      _error = null;
+    } catch (e) {
+      debugPrint('ActivityViewModel.load gagal: $e');
+      _error = describeError(e, 'Riwayat aktivitas belum bisa dimuat. Coba lagi.');
+    }
     notifyListeners();
   }
 
@@ -74,8 +86,8 @@ class ActivityViewModel extends ChangeNotifier {
         createdAt: now,
         updatedAt: now,
       ));
-    } catch (_) {
-      return 'Aktivitas gagal disimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Aktivitas gagal disimpan. Silakan coba lagi.');
     }
     await load();
     return null;
@@ -104,8 +116,8 @@ class ActivityViewModel extends ChangeNotifier {
           updatedAt: now,
         ));
       }
-    } catch (_) {
-      return 'Aktivitas gagal disimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Aktivitas gagal disimpan. Silakan coba lagi.');
     }
     await load();
     return null;
@@ -121,8 +133,8 @@ class ActivityViewModel extends ChangeNotifier {
         afterFeeling: feeling,
         afterNote: (cleanNote == null || cleanNote.isEmpty) ? null : cleanNote,
       ));
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
     await load();
     return null;
@@ -131,8 +143,8 @@ class ActivityViewModel extends ChangeNotifier {
   Future<String?> toggleSaved(String activityId) async {
     try {
       await _repo.setSaved(activityId, !_saved.contains(activityId));
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
     await load();
     return null;

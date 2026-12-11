@@ -54,10 +54,11 @@ class PrivacyScreen extends StatelessWidget {
           const InfoBanner(
             title: 'Status penyimpanan saat ini',
             message:
-                'Data disimpan di perangkat ini (bukan di server), terpisah untuk setiap akun. '
-                'Menghapus data aplikasi/browser atau menghapus akun akan menghapusnya. '
-                'Penyimpanan online belum terhubung.',
-            kind: BannerKind.warning,
+                'Check-in, jurnal, refleksi, pengingat, dan aktivitasmu disimpan di server '
+                'myMindSpace (database PostgreSQL), terpisah untuk setiap akun. '
+                'Menghapus akun akan menghapus seluruh datanya secara permanen. '
+                'Aplikasi membutuhkan koneksi ke server untuk menyimpan dan memuat data.',
+            kind: BannerKind.info,
           ),
           const SizedBox(height: 16),
           for (final p in points)

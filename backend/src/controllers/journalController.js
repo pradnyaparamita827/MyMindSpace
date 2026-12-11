@@ -1,6 +1,7 @@
 // CRUD jurnal -> tabel journals. Bentuk JSON sama dengan JournalRepository._toJson.
 const db = require('../config/db');
 const v = require('../utils/dataValidators');
+const firstOrNotFound = require('../utils/notFound');
 
 const COLUMNS = `id, title, content, mood_entry_id, activity_log_id, created_at, updated_at`;
 
@@ -25,6 +26,16 @@ async function list(req, res) {
     [req.user.id]
   );
   res.json({ journals: rows.map(toJson) });
+}
+
+// GET /api/journals/:id   -> satu data (404 bila tidak ada / bukan milik akun ini)
+async function getOne(req, res) {
+  const id = v.recordId(req.params.id);
+  const result = await db.query(
+    `SELECT ${COLUMNS} FROM journals WHERE user_id = $1 AND id = $2`,
+    [req.user.id, id]
+  );
+  res.json({ journal: toJson(firstOrNotFound(result, 'Jurnal')) });
 }
 
 // PUT /api/journals/:id   -> simpan baru atau perbarui judul/isi
@@ -64,4 +75,4 @@ async function removeAll(req, res) {
   res.json({ deleted: r.rowCount });
 }
 
-module.exports = { list, upsert, remove, removeAll };
+module.exports = { list, getOne, upsert, remove, removeAll };

@@ -7,8 +7,9 @@ const demo = require('./services/demoService');
 const PORT = process.env.PORT || 3000;
 
 async function start() {
-  if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 16) {
-    console.error('JWT_SECRET belum diisi (minimal 16 karakter) di file .env.');
+  const secret = process.env.JWT_SECRET || '';
+  if (secret.length < 16 || /^(ganti|change|secret|rahasia)/i.test(secret)) {
+    console.error('JWT_SECRET belum diisi dengan benar (minimal 16 karakter, bukan contoh bawaan) di file .env.');
     console.error('Buat dengan: node -e "console.log(require(\'crypto\').randomBytes(32).toString(\'hex\'))"');
     process.exit(1);
   }

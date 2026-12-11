@@ -58,7 +58,7 @@ async function withTransaction(fn) {
 // aplikasi Flutter ditolak.)
 const REQUIRED_TABLES = [
   'users', 'mood_entries', 'activity_logs', 'saved_activities',
-  'journals', 'reflections', 'reminders',
+  'journals', 'reflections', 'reminders', 'revoked_tokens',
 ];
 
 async function checkSchema() {

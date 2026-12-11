@@ -9,14 +9,18 @@ const USER = { id: '11111111-1111-4111-8111-111111111111', name: 'Rina', email: 
 const DEMO_USER = { id: '22222222-2222-4222-8222-222222222222', name: 'Rina', email: 'demo@mymindspace.com' };
 
 const calls = []; // { sql, params }
-const state = { user: USER, respond: null };
+const state = { user: USER, respond: null, revoked: false };
+const AUTH_SQL = /FROM users u WHERE u\.id = \$1/; // query pemeriksaan token oleh middleware
 
 function fakeResult(sql, params) {
+  // Pemeriksaan token oleh middleware selalu dijawab lebih dulu, tidak bisa ditimpa tes.
+  if (AUTH_SQL.test(sql)) {
+    return { rows: state.user ? [{ ...state.user, revoked: state.revoked }] : [], rowCount: 1 };
+  }
   if (state.respond) {
     const custom = state.respond(sql, params);
     if (custom) return custom;
   }
-  if (/FROM users WHERE id = \$1/.test(sql)) return { rows: [state.user], rowCount: 1 };
   return { rows: [], rowCount: 0 };
 }
 
@@ -61,16 +65,17 @@ async function start() {
 const stop = () => new Promise((resolve) => server.close(resolve));
 
 // Query yang dijalankan controller (tanpa query pemeriksaan token oleh middleware).
-const dataCalls = () => calls.filter((c) => !/FROM users WHERE id = \$1/.test(c.sql));
+const dataCalls = () => calls.filter((c) => !AUTH_SQL.test(c.sql));
 
 function reset() {
   calls.length = 0;
   state.user = USER;
   state.respond = null;
+  state.revoked = false;
 }
 
-async function call(base, method, url, { body, token = sign(USER.id), raw } = {}) {
-  const headers = { 'Content-Type': 'application/json' };
+async function call(base, method, url, { body, token = sign(USER.id), raw, headers: extra = {} } = {}) {
+  const headers = { 'Content-Type': 'application/json', ...extra };
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(base + url, {
     method,
@@ -80,7 +85,7 @@ async function call(base, method, url, { body, token = sign(USER.id), raw } = {}
   });
   let json = null;
   try { json = await res.json(); } catch { /* tanpa isi */ }
-  return { status: res.status, json };
+  return { status: res.status, json, headers: res.headers };
 }
 
 // Setiap $n di SQL harus punya parameter, dan sebaliknya (tidak ada yang tersisa/kurang).

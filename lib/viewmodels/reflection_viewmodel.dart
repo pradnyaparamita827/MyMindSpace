@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/network/api_client.dart';
 import '../core/constants/reflection_questions.dart';
 import '../core/utils/date_utils.dart';
 import '../models/reflection.dart';
@@ -36,8 +37,8 @@ class ReflectionViewModel extends ChangeNotifier {
     try {
       _items = await _repo.getAll();
       _error = null;
-    } catch (_) {
-      _error = 'Refleksi belum bisa dimuat. Coba lagi.';
+    } catch (e) {
+      _error = describeError(e, 'Refleksi belum bisa dimuat. Coba lagi.');
     }
     _loading = false;
     notifyListeners();
@@ -68,8 +69,8 @@ class ReflectionViewModel extends ChangeNotifier {
       ));
       await load();
       return null;
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
   }
 
@@ -88,8 +89,8 @@ class ReflectionViewModel extends ChangeNotifier {
       ));
       await load();
       return null;
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
   }
 
@@ -97,8 +98,8 @@ class ReflectionViewModel extends ChangeNotifier {
   Future<String?> delete(String id) async {
     try {
       await _repo.delete(id);
-    } catch (_) {
-      return 'Gagal menghapus. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menghapus. Silakan coba lagi.');
     }
     await load();
     return null;

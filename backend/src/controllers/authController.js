@@ -92,4 +92,23 @@ async function deleteMe(req, res) {
   res.json({ message: 'Akun berhasil dihapus.' });
 }
 
-module.exports = { register, login, getMe, updateMe, deleteMe };
+// POST /api/auth/logout   (butuh token)
+// Membatalkan token ini di server, sehingga tidak bisa dipakai lagi walaupun
+// ada yang menyalinnya. Token di perangkat lain TIDAK ikut dibatalkan.
+async function logout(req, res) {
+  const { jti, exp } = req.token;
+  if (jti) {
+    await db.withTransaction(async (tx) => {
+      await tx.query(
+        `INSERT INTO revoked_tokens (jti, expires_at) VALUES ($1, to_timestamp($2))
+         ON CONFLICT (jti) DO NOTHING`,
+        [jti, exp]
+      );
+      // Rapikan token yang memang sudah kedaluwarsa.
+      await tx.query('DELETE FROM revoked_tokens WHERE expires_at < NOW()');
+    });
+  }
+  res.json({ message: 'Berhasil keluar.' });
+}
+
+module.exports = { register, login, getMe, updateMe, deleteMe, logout };

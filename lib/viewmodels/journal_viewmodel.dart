@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/network/api_client.dart';
 import '../core/utils/date_utils.dart';
 import '../models/journal.dart';
 import '../repositories/journal_repository.dart';
@@ -62,8 +63,8 @@ class JournalViewModel extends ChangeNotifier {
     try {
       _items = await _repo.getAll();
       _error = null;
-    } catch (_) {
-      _error = 'Jurnal belum bisa dimuat. Coba lagi.';
+    } catch (e) {
+      _error = describeError(e, 'Jurnal belum bisa dimuat. Coba lagi.');
     }
     _loading = false;
     notifyListeners();
@@ -102,8 +103,8 @@ class JournalViewModel extends ChangeNotifier {
       ));
       await load();
       return null;
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
   }
 
@@ -122,8 +123,8 @@ class JournalViewModel extends ChangeNotifier {
       ));
       await load();
       return null;
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
   }
 
@@ -131,8 +132,8 @@ class JournalViewModel extends ChangeNotifier {
   Future<String?> delete(String id) async {
     try {
       await _repo.delete(id);
-    } catch (_) {
-      return 'Gagal menghapus. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menghapus. Silakan coba lagi.');
     }
     await load();
     return null;

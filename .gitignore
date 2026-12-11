@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Rahasia dan arsip: jangan pernah masuk Git / ZIP yang dibagikan
+**/.env
+*.zip
+backend/node_modules/

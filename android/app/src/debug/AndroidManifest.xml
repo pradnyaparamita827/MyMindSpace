@@ -4,4 +4,8 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Hanya untuk pengembangan: backend lokal memakai HTTP biasa
+         (http://10.0.2.2:3000 di emulator, http://192.168.x.x di HP).
+         Build RELEASE tidak memuat ini, jadi wajib HTTPS. -->
+    <application android:usesCleartextTraffic="true" />
 </manifest>

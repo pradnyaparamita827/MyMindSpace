@@ -17,7 +17,8 @@ class OnboardingViewModel extends ChangeNotifier {
   Future<void> load() async {
     try {
       _completed = await _repo.isCompleted();
-    } catch (_) {
+    } catch (e) {
+      debugPrint('OnboardingViewModel: $e');
       // Jika penyimpanan gagal dibaca, anggap belum selesai.
       _completed = false;
     }
@@ -30,7 +31,8 @@ class OnboardingViewModel extends ChangeNotifier {
     notifyListeners();
     try {
       await _repo.setCompleted();
-    } catch (_) {
+    } catch (e) {
+      debugPrint('OnboardingViewModel: $e');
       // Gagal menyimpan tidak menghalangi pengguna masuk ke aplikasi.
     }
   }

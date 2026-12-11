@@ -3,6 +3,7 @@
 const express = require('express');
 const cors = require('cors');
 const db = require('./config/db');
+const { securityHeaders, corsOptions } = require('./middleware/security');
 const authRoutes = require('./routes/authRoutes');
 const moodRoutes = require('./routes/moodRoutes');
 const journalRoutes = require('./routes/journalRoutes');
@@ -13,8 +14,14 @@ const demoRoutes = require('./routes/demoRoutes');
 
 const app = express();
 
-app.use(cors());          // izinkan Flutter / browser memanggil backend ini
-app.use(express.json());  // baca body request berformat JSON
+app.disable('x-powered-by');
+// Di belakang proxy/hosting (Nginx, Render, dll.) isi TRUST_PROXY=1 agar alamat IP
+// pengguna terbaca benar oleh pembatas request.
+if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+
+app.use(securityHeaders);
+app.use(cors(corsOptions()));       // dibatasi, lihat middleware/security.js
+app.use(express.json({ limit: '100kb' })); // baca body request berformat JSON
 
 // Route percobaan: memastikan server, database, dan schema tabel siap.
 app.get('/api/health', async (req, res) => {
@@ -60,10 +67,11 @@ app.use((err, req, res, next) => {
   // Error dari PostgreSQL: beri pesan yang jelas, bukan "500" yang membingungkan.
   const dbError = describeDbError(err);
   if (dbError) {
-    if (dbError.status >= 500) console.error(err);
+    if (dbError.status >= 500) console.error(`${req.method} ${req.path} -> [${err.code}] ${err.message}`);
     return res.status(dbError.status).json({ message: dbError.message });
   }
-  console.error(err);
+  // Catat penyebabnya (tanpa isi request, jadi password/token tidak ikut tercatat).
+  console.error(`${req.method} ${req.path} ->`, err.stack || err);
   res.status(500).json({ message: 'Terjadi kesalahan di server.' });
 });
 

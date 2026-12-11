@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/config/api_config.dart';
+import '../core/network/session_events.dart';
+import '../core/storage/token_store.dart';
 import '../models/app_user.dart';
 import 'auth_repository.dart';
 
@@ -20,7 +22,8 @@ class _ApiException extends AuthException {
 /// AuthViewModel dan semua layar tidak perlu diubah. Yang berbeda:
 /// - akun disimpan di database PostgreSQL, bukan di SharedPreferences
 /// - password dikirim ke server (di-hash di sana dengan bcrypt)
-/// - sesi login = token JWT yang disimpan di perangkat
+/// - sesi login = token JWT yang disimpan terenkripsi lewat [TokenStore]
+///   (flutter_secure_storage), dan dibatalkan di server saat logout
 ///
 /// [AuthRepository] lokal tetap ada (dipakai oleh test yang sudah ada).
 class ApiAuthRepository extends AuthRepository {
@@ -28,38 +31,30 @@ class ApiAuthRepository extends AuthRepository {
 
   final http.Client _client;
 
-  static const _tokenKey = 'auth_token_v1';
   static const _timeout = Duration(seconds: 15);
 
   // ---------- token ----------
-  Future<String?> _readToken() async {
+  Future<void> _saveToken(String token) async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(_tokenKey);
-    } catch (_) {
-      return null;
-    }
-  }
-
-  Future<void> _saveToken(String? token) async {
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (token == null) {
-        await prefs.remove(_tokenKey);
-      } else {
-        await prefs.setString(_tokenKey, token);
-      }
-    } catch (_) {
-      // Token gagal disimpan: pengguna hanya perlu login lagi nanti.
+      await TokenStore.instance.write(token);
+    } on TokenStorageException catch (e) {
+      throw AuthException(e.message);
     }
   }
 
   Future<String> _requireToken() async {
-    final token = await _readToken();
+    final token = await TokenStore.instance.read();
     if (token == null) {
       throw const AuthException('Sesi berakhir. Silakan masuk lagi.');
     }
     return token;
+  }
+
+  /// Token ditolak server (kedaluwarsa / sudah di-logout / akun dihapus):
+  /// buang token dan beri tahu aplikasi supaya kembali ke layar login.
+  Future<void> _expireSession() async {
+    await TokenStore.instance.clear();
+    SessionEvents.notifyExpired();
   }
 
   // ---------- HTTP ----------
@@ -92,8 +87,8 @@ class ApiAuthRepository extends AuthRepository {
     try {
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is Map<String, dynamic>) data = decoded;
-    } catch (_) {
-      // Isi respons bukan JSON: pakai pesan umum di bawah.
+    } on FormatException catch (e) {
+      debugPrint('ApiAuthRepository: respons ${response.statusCode} bukan JSON: ${e.message}');
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) return data;
@@ -118,20 +113,20 @@ class ApiAuthRepository extends AuthRepository {
   /// Memulihkan sesi dari token yang tersimpan. null jika tidak ada sesi.
   @override
   Future<AppUser?> restoreSession() async {
-    final token = await _readToken();
+    final token = await TokenStore.instance.read();
     if (token == null) return null;
     try {
       final data = await _request('GET', '/auth/me', token: token);
       return _parseUser(data);
     } on _ApiException catch (e) {
       if (e.status == 401) {
-        await _saveToken(null); // token kedaluwarsa / akun sudah dihapus
+        await TokenStore.instance.clear(); // token kedaluwarsa / sudah di-logout / akun dihapus
         return null;
       }
       rethrow;
     }
     // Jika server mati (error jaringan), token DIBIARKAN supaya sesi bisa
-    // pulih saat server menyala lagi.
+    // pulih saat server menyala lagi; pesan errornya dilempar ke AuthViewModel.
   }
 
   @override
@@ -167,7 +162,7 @@ class ApiAuthRepository extends AuthRepository {
       );
       return _parseUser(data);
     } on _ApiException catch (e) {
-      if (e.status == 401) await _saveToken(null);
+      if (e.status == 401) await _expireSession();
       rethrow;
     }
   }
@@ -176,12 +171,22 @@ class ApiAuthRepository extends AuthRepository {
   Future<void> deleteAccount(String userId) async {
     final token = await _requireToken();
     await _request('DELETE', '/auth/me', token: token);
-    await _saveToken(null);
+    await TokenStore.instance.clear();
   }
 
-  /// Keluar: cukup membuang token di perangkat (akun tetap ada di server).
+  /// Keluar: token dibatalkan di server (agar tidak bisa dipakai lagi), lalu
+  /// dibuang dari perangkat. Jika server tidak terjangkau, token di perangkat
+  /// tetap dibuang (pengguna pasti keluar) dan kegagalan di server dicatat.
   @override
   Future<void> logout() async {
-    await _saveToken(null);
+    final token = await TokenStore.instance.read();
+    if (token != null) {
+      try {
+        await _request('POST', '/auth/logout', token: token);
+      } on AuthException catch (e) {
+        debugPrint('ApiAuthRepository: token belum bisa dibatalkan di server: ${e.message}');
+      }
+    }
+    await TokenStore.instance.clear();
   }
 }

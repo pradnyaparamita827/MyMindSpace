@@ -33,6 +33,9 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   /// Mencegah sesi dimulai dua kali.
   bool _startingSession = false;
 
+  /// Mencegah pembersihan sesi berjalan dua kali.
+  bool _endingSession = false;
+
   @override
   void initState() {
     super.initState();
@@ -86,6 +89,23 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     });
   }
 
+  /// Pengguna terlempar ke login tanpa menekan "Keluar" (mis. token kedaluwarsa):
+  /// kosongkan data akun tadi dari memori dan batalkan notifikasinya, agar tidak
+  /// tampil pada akun berikutnya. (Jalur "Keluar" biasa sudah melakukannya sendiri.)
+  void _endStaleSession() {
+    if (_endingSession || !context.read<DailyCheckinViewModel>().ready) return;
+    _endingSession = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) {
+        _endingSession = false;
+        return;
+      }
+      final session = SessionHelper.of(context);
+      await session.endSession();
+      _endingSession = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final onboarding = context.watch<OnboardingViewModel>();
@@ -98,7 +118,10 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     // 3. Belum login -> Login. 4. Belum check-in hari ini -> Check-in harian.
     // 5. Sudah check-in -> Beranda.
     if (!onboarding.completed) return const OnboardingScreen();
-    if (!loggedIn) return const LoginScreen();
+    if (!loggedIn) {
+      _endStaleSession();
+      return const LoginScreen();
+    }
 
     final daily = context.watch<DailyCheckinViewModel>();
     if (!daily.ready) {

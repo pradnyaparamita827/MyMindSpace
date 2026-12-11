@@ -131,7 +131,7 @@ teks (`daily_20261130`, `quick_...`), jadi database tidak akan menerimanya.
 cd backend
 npm install
 npm run db:migrate     # mengubah id tabel data menjadi teks (tabel users TIDAK disentuh)
-npm test               # 21 tes otomatis, tidak butuh PostgreSQL
+npm test               # 31 tes otomatis, tidak butuh PostgreSQL
 npm run dev
 ```
 `db:migrate` berhenti dengan pesan jika tabel yang akan diubah ternyata berisi data
@@ -176,3 +176,42 @@ Buka `api-tests/data.http` di VS Code (ekstensi REST Client). Hasil tersimpan bi
   (bukan FOREIGN KEY); backend mengosongkannya sendiri saat check-in dihapus.
 - Tes otomatis memakai database tiruan, jadi SQL-nya belum dijalankan oleh tes pada PostgreSQL asli.
   Pemeriksaan sungguhan: jalankan `api-tests/data.http`, lalu lihat tabelnya di pgAdmin.
+
+
+---
+
+# Tahap 5 - Audit keamanan, logout, dan uji PostgreSQL sungguhan
+
+## Yang berubah
+- **Logout sungguhan**: `POST /api/auth/logout` mencatat ID token (`jti`) ke tabel `revoked_tokens`;
+  token itu langsung ditolak (401). Token di perangkat lain tidak ikut dibatalkan.
+- **Token kedaluwarsa** dan **token palsu** kini diberi pesan berbeda (keduanya 401).
+- **Pembatas request** (`src/middleware/security.js`): login maksimal 8 percobaan GAGAL per email+IP
+  per 15 menit (login benar tidak dihitung), 40 gagal per IP; register 10 per IP per jam. Lewat batas = 429.
+- **Header keamanan** setara pengaturan dasar Helmet, `Cache-Control: no-store`, `x-powered-by` dimatikan.
+- **CORS dibatasi**: hanya localhost, atau daftar `CORS_ORIGINS` di `.env`. Aplikasi mobile tidak terpengaruh.
+- `JWT_SECRET` contoh bawaan ditolak saat server menyala. Akun demo otomatis **mati** bila `NODE_ENV=production`.
+- Endpoint tambahan: `GET /api/moods/:id`, `/api/journals/:id`, `/api/reflections/:id` (404 bila bukan milik akun ini),
+  `DELETE /api/reminder`, `GET /api/activities/saved`, `DELETE /api/activities/logs/:id`.
+- Indeks `mood_entries(user_id, date_key)` untuk filter tanggal.
+
+## Migrasi (aman, tidak menghapus data pengguna)
+```bash
+cd backend
+npm run db:migrate     # menambah tabel revoked_tokens + indeks baru; tabel users tidak disentuh
+npm run db:check       # daftar tabel, jumlah baris, status schema
+```
+Server menolak menyala bila `revoked_tokens` belum ada, dengan pesan yang menyebut perintah di atas.
+
+## Pengujian
+| Perintah | Isi |
+|---|---|
+| `npm test` | 31 tes dengan database TIRUAN (routing, token, validasi, rate limit, CORS, bentuk JSON, konsistensi `$n` SQL) |
+| `npm run test:integration` | skenario 16 langkah ke **PostgreSQL sungguhan** (perlu `ALLOW_INTEGRATION_TEST=yes`) |
+
+`test:integration` hanya membuat akun `it_...@mymindspace.test` dan menghapusnya di akhir.
+PowerShell: `$env:ALLOW_INTEGRATION_TEST="yes"; npm run test:integration`
+
+## Opsional: Helmet dan express-rate-limit
+Fungsinya sudah tersedia di `security.js` tanpa dependensi tambahan. Jika ingin paket resminya:
+`npm install helmet express-rate-limit`, lalu ganti `securityHeaders` / `rateLimit` di `app.js` dan `authRoutes.js`.

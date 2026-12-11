@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/network/api_client.dart';
 import '../core/utils/date_utils.dart';
 import '../models/mood_entry.dart';
 import '../repositories/mood_repository.dart';
@@ -33,8 +34,8 @@ class MoodViewModel extends ChangeNotifier {
     try {
       _entries = await _repo.getAll();
       _error = null;
-    } catch (_) {
-      _error = 'Check-in belum bisa dimuat. Coba lagi.';
+    } catch (e) {
+      _error = describeError(e, 'Check-in belum bisa dimuat. Coba lagi.');
     }
     _loading = false;
     notifyListeners();
@@ -137,8 +138,8 @@ class MoodViewModel extends ChangeNotifier {
       _lastSaved = entry;
       await load();
       return null;
-    } catch (_) {
-      return 'Gagal menyimpan. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
   }
 
@@ -154,8 +155,8 @@ class MoodViewModel extends ChangeNotifier {
   Future<String?> deleteEntry(String id) async {
     try {
       await _repo.delete(id);
-    } catch (_) {
-      return 'Gagal menghapus. Silakan coba lagi.';
+    } catch (e) {
+      return describeError(e, 'Gagal menghapus. Silakan coba lagi.');
     }
     await load();
     return null;

@@ -9,6 +9,8 @@ router.use(requireAuth);
 router.get('/', c.list);
 router.delete('/', c.removeAll);
 router.put('/logs/:id', c.upsertLog);
+router.delete('/logs/:id', c.removeLog);
+router.get('/saved', c.listSaved);
 router.put('/saved/:activityId', c.save);
 router.delete('/saved/:activityId', c.unsave);
 

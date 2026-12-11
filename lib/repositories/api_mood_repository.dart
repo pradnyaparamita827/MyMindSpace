@@ -76,23 +76,19 @@ class ApiMoodRepository extends MoodRepository {
     await _api.send('DELETE', '/moods/${ApiClient.id(id)}');
   }
 
-  /// Menghapus semua check-in akun ini. Kegagalan diabaikan (sama seperti
-  /// versi lokal), mis. saat akun baru saja dihapus dan token sudah dibuang.
+  /// Tidak ada salinan lokal yang perlu dibersihkan, dan data di server TIDAK dihapus di sini:
+  /// akun baru memang kosong, dan hapus akun (DELETE /api/auth/me) sudah menghapus semua
+  /// data akun itu di database lewat ON DELETE CASCADE. (Menghapus semua data tanpa menghapus
+  /// akun tersedia di backend: DELETE /api/moods.)
   @override
-  Future<void> clear() async {
-    if (_user == null) return;
-    try {
-      await _api.send('DELETE', '/moods');
-    } catch (_) {}
-  }
+  Future<void> clear() async {}
 
   /// Data contoh dibuat oleh server (hanya untuk akun demo, hanya jika kosong).
   @override
   Future<void> seedDemo() async {
     if (_user == null) return;
-    try {
-      await _api.send('POST', '/demo/seed',
-          body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
-    } catch (_) {}
+    // Gagal = melempar ApiException; pemanggil (SessionHelper) yang mencatat/menanganinya.
+    await _api.send('POST', '/demo/seed',
+        body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
   }
 }

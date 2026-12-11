@@ -8,6 +8,7 @@ router.use(requireAuth);
 
 router.get('/', c.list);
 router.delete('/', c.removeAll);
+router.get('/:id', c.getOne);
 router.put('/:id', c.upsert);
 router.delete('/:id', c.remove);
 

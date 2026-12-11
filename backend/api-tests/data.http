@@ -134,5 +134,21 @@ Content-Type: application/json
 
 { "tzOffsetMinutes": 420 }
 
+### 10b. Detail satu data (404 bila tidak ada / milik akun lain)
+GET {{baseUrl}}/moods/daily_20261130
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/journals/journal_demo_x
+Authorization: Bearer {{token}}
+
+###
+GET {{baseUrl}}/activities/saved
+Authorization: Bearer {{token}}
+
+### 10c. Logout -> token ini langsung tidak berlaku (permintaan berikutnya 401)
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{token}}
+
 ### 11. Tanpa token -> 401
 GET {{baseUrl}}/moods

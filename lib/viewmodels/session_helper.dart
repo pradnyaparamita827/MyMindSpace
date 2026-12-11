@@ -41,6 +41,16 @@ class SessionHelper {
   final DailyCheckinViewModel _daily;
   final ActivityViewModel _activity;
 
+  /// Langkah pendukung (membersihkan data, mengisi data contoh) tidak boleh
+  /// menggagalkan seluruh sesi, tetapi kegagalannya selalu dicatat.
+  Future<void> _attempt(String what, Future<void> Function() action) async {
+    try {
+      await action();
+    } catch (e) {
+      debugPrint('SessionHelper: $what gagal: $e');
+    }
+  }
+
   /// Dipanggil setelah login/daftar berhasil.
   /// - Memuat data mood milik akun dari penyimpanan lokal.
   /// - [isNew]: akun baru, mulai dari data kosong.
@@ -58,18 +68,21 @@ class SessionHelper {
     await _reminder.switchUser(email); // juga menjadwalkan ulang notifikasi akun ini
     await _activity.switchUser(email);
     if (isNew) {
-      await _activity.clearAll();
-      await _mood.clearAll();
-      await _journal.clearAll();
-      await _reflection.clearAll();
-      await _reminder.clearAll();
+      await _attempt('membersihkan aktivitas', _activity.clearAll);
+      await _attempt('membersihkan check-in', _mood.clearAll);
+      await _attempt('membersihkan jurnal', _journal.clearAll);
+      await _attempt('membersihkan refleksi', _reflection.clearAll);
+      await _attempt('membersihkan pengingat', _reminder.clearAll);
     }
     if (isDemo) {
-      // Data contoh hanya diisi jika akun demo masih kosong (tidak menimpa data demo).
-      if (_mood.entries.isEmpty) await _mood.seedDemo();
-      if (_journal.items.isEmpty) await _journal.seedDemo();
-      if (_reflection.items.isEmpty) await _reflection.seedDemo();
+      // Data contoh dibuat oleh server dan hanya jika akun demo masih kosong.
+      if (_mood.entries.isEmpty) await _attempt('mengisi mood contoh', _mood.seedDemo);
+      if (_journal.items.isEmpty) await _attempt('mengisi jurnal contoh', _journal.seedDemo);
+      if (_reflection.items.isEmpty) await _attempt('mengisi refleksi contoh', _reflection.seedDemo);
     }
+    // Jika check-in gagal dimuat (mis. server baru menyala), coba sekali lagi
+    // sebelum memutuskan apakah Daily Check-in hari ini sudah ada.
+    if (_mood.error != null) await _mood.load();
     _nav.go(0);
     _daily.evaluate(hasTodayDaily: _mood.todayDaily != null);
   }
@@ -88,11 +101,11 @@ class SessionHelper {
 
   /// Menghapus semua data (hapus akun).
   Future<void> resetAll() async {
-    await _mood.clearAll();
-    await _journal.clearAll();
-    await _reflection.clearAll();
-    await _reminder.clearAll();
-    await _activity.clearAll();
+    await _attempt('membersihkan check-in', _mood.clearAll);
+    await _attempt('membersihkan jurnal', _journal.clearAll);
+    await _attempt('membersihkan refleksi', _reflection.clearAll);
+    await _attempt('membersihkan pengingat', _reminder.clearAll);
+    await _attempt('membersihkan aktivitas', _activity.clearAll);
     _nav.go(0);
     _daily.reset();
     await _mood.switchUser(null);

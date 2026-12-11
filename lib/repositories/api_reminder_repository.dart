@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../models/reminder.dart';
 import 'reminder_repository.dart';
@@ -33,9 +35,12 @@ class ApiReminderRepository extends ReminderRepository {
       _current = remote;
       try {
         await super.save(remote); // perbarui salinan lokal
-      } catch (_) {}
-    } catch (_) {
-      // Server tidak terjangkau: pakai salinan lokal.
+      } catch (e) {
+        debugPrint('ApiReminderRepository: salinan lokal gagal diperbarui: $e');
+      }
+    } catch (e) {
+      // Server tidak terjangkau: pakai salinan lokal (dicatat, bukan disembunyikan).
+      debugPrint('ApiReminderRepository: pengingat belum bisa dimuat dari server: $e');
     }
   }
 
@@ -57,22 +62,21 @@ class ApiReminderRepository extends ReminderRepository {
     _current = r;
     try {
       await super.save(r);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('ApiReminderRepository: salinan lokal gagal diperbarui: $e');
+    }
   }
 
+  /// Membersihkan salinan di memori dan di perangkat. Data di server tidak
+  /// disentuh: akun baru memang belum punya pengaturan, dan hapus akun sudah
+  /// menghapusnya (ON DELETE CASCADE). Menghapus pengaturan saja: DELETE /api/reminder.
   @override
   Future<void> clear() async {
     _current = const Reminder();
     try {
-      await super.save(const Reminder()); // bersihkan salinan lokal
-    } catch (_) {}
-    if (_user == null) return;
-    try {
-      await _api.send('PUT', '/reminder', body: {
-        'isEnabled': false,
-        'hour': 20,
-        'minute': 0,
-      });
-    } catch (_) {}
+      await super.save(const Reminder());
+    } catch (e) {
+      debugPrint('ApiReminderRepository: salinan lokal gagal dibersihkan: $e');
+    }
   }
 }

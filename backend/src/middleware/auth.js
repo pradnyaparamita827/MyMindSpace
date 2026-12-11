@@ -14,19 +14,30 @@ module.exports = async function requireAuth(req, res, next) {
   let payload;
   try {
     payload = verify(token);
-  } catch {
-    throw new AppError(401, 'Sesi berakhir. Silakan masuk lagi.');
+  } catch (err) {
+    if (err.name === 'TokenExpiredError') {
+      throw new AppError(401, 'Sesi berakhir. Silakan masuk lagi.');
+    }
+    throw new AppError(401, 'Token tidak valid. Silakan masuk lagi.');
   }
 
-  // Pastikan akunnya masih ada (misalnya belum dihapus).
+  // Satu query: akunnya masih ada? tokennya belum di-logout?
+  // (Token lama tanpa jti tidak bisa dibatalkan, tetapi tetap kedaluwarsa sendiri.)
   const { rows } = await db.query(
-    'SELECT id, name, email FROM users WHERE id = $1',
-    [payload.sub]
+    `SELECT u.id, u.name, u.email,
+            EXISTS (SELECT 1 FROM revoked_tokens r WHERE r.jti = $2) AS revoked
+       FROM users u WHERE u.id = $1`,
+    [payload.sub, payload.jti ?? null]
   );
   if (rows.length === 0) {
     throw new AppError(401, 'Akun tidak ditemukan. Silakan masuk lagi.');
   }
+  if (rows[0].revoked) {
+    throw new AppError(401, 'Sesi sudah berakhir. Silakan masuk lagi.');
+  }
 
-  req.user = rows[0];
+  const { revoked, ...user } = rows[0];
+  req.user = user;
+  req.token = { jti: payload.jti ?? null, exp: payload.exp };
   next();
 };

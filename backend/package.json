@@ -10,7 +10,8 @@
     "db:migrate": "node scripts/migrate-v2.js",
     "db:check": "node scripts/check-db.js",
     "db:seed-demo": "node scripts/seed-demo.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "test:integration": "node --test \"test/integration/*.integration.js\""
   },
   "license": "ISC",
   "dependencies": {

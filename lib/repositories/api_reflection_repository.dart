@@ -59,20 +59,18 @@ class ApiReflectionRepository extends ReflectionRepository {
     await _api.send('DELETE', '/reflections/${ApiClient.id(id)}');
   }
 
+  /// Tidak ada salinan lokal yang perlu dibersihkan, dan data di server TIDAK dihapus di sini:
+  /// akun baru memang kosong, dan hapus akun (DELETE /api/auth/me) sudah menghapus semua
+  /// data akun itu di database lewat ON DELETE CASCADE. (Menghapus semua data tanpa menghapus
+  /// akun tersedia di backend: DELETE /api/reflections.)
   @override
-  Future<void> clear() async {
-    if (_user == null) return;
-    try {
-      await _api.send('DELETE', '/reflections');
-    } catch (_) {}
-  }
+  Future<void> clear() async {}
 
   @override
   Future<void> seedDemo() async {
     if (_user == null) return;
-    try {
-      await _api.send('POST', '/demo/seed',
-          body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
-    } catch (_) {}
+    // Gagal = melempar ApiException; pemanggil (SessionHelper) yang mencatat/menanganinya.
+    await _api.send('POST', '/demo/seed',
+        body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
   }
 }

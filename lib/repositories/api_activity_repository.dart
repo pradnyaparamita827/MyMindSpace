@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../models/activity.dart';
 import 'activity_repository.dart';
@@ -38,19 +40,16 @@ class ApiActivityRepository extends ActivityRepository {
         updatedAt: ApiClient.parseTime(m['updatedAt'])!,
       );
 
+  /// Mengambil riwayat dari server. Melempar [ApiException] jika gagal.
   Future<void> _sync() async {
-    try {
-      final data = await _api.send('GET', '/activities');
-      _logs = <ActivityLog>[
-        for (final item in data['logs'] as List)
-          _logFromJson(Map<String, dynamic>.from(item as Map)),
-      ];
-      final saved = data['saved'];
-      _saved = saved is List ? saved.whereType<String>().toSet() : <String>{};
-      _synced = true;
-    } catch (_) {
-      _synced = false;
-    }
+    final data = await _api.send('GET', '/activities');
+    _logs = <ActivityLog>[
+      for (final item in data['logs'] as List)
+        _logFromJson(Map<String, dynamic>.from(item as Map)),
+    ];
+    final saved = data['saved'];
+    _saved = saved is List ? saved.whereType<String>().toSet() : <String>{};
+    _synced = true;
   }
 
   @override
@@ -59,7 +58,14 @@ class ApiActivityRepository extends ActivityRepository {
     _logs = [];
     _saved = {};
     _synced = false;
-    if (_user != null) await _sync();
+    if (_user == null) return;
+    try {
+      await _sync();
+    } catch (e) {
+      // Tidak boleh macet di awal sesi. Pembacaan berikutnya (getLogs/getSaved)
+      // mencoba lagi dan melempar error ke ActivityViewModel.load.
+      debugPrint('ApiActivityRepository: riwayat belum bisa dimuat: $e');
+    }
   }
 
   @override
@@ -108,13 +114,12 @@ class ApiActivityRepository extends ActivityRepository {
     }
   }
 
+  /// Membersihkan salinan di memori. Data di server tidak dihapus di sini
+  /// (hapus akun sudah menghapusnya lewat ON DELETE CASCADE; menghapus semua
+  /// riwayat saja: DELETE /api/activities).
   @override
   Future<void> clear() async {
     _logs = [];
     _saved = {};
-    if (_user == null) return;
-    try {
-      await _api.send('DELETE', '/activities');
-    } catch (_) {}
   }
 }

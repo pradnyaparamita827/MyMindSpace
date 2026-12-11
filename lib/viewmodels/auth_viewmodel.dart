@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
+import '../core/network/session_events.dart';
 import '../models/app_user.dart';
 import '../repositories/auth_repository.dart';
 
 class AuthViewModel extends ChangeNotifier {
   AuthViewModel(this._repo) {
+    // Server menjawab 401 (token kedaluwarsa / sudah di-logout) -> kembali ke login.
+    _expiredSub = SessionEvents.expired.listen((_) => _handleSessionExpired());
     restore();
   }
   final AuthRepository _repo;
+  StreamSubscription<void>? _expiredSub;
 
   AppUser? _user;
   bool _loading = false;
@@ -26,11 +32,30 @@ class AuthViewModel extends ChangeNotifier {
   Future<void> restore() async {
     try {
       _user = await _repo.restoreSession();
-    } catch (_) {
+    } on AuthException catch (e) {
+      // Mis. server belum menyala: tampilkan alasannya di layar login.
       _user = null;
+      _error = e.message;
+    } catch (e) {
+      debugPrint('AuthViewModel.restore gagal: $e');
+      _user = null;
+      _error = 'Sesi login belum bisa dipulihkan. Silakan masuk lagi.';
     }
     _restored = true;
     notifyListeners();
+  }
+
+  void _handleSessionExpired() {
+    if (_user == null) return; // sudah keluar
+    _user = null;
+    _error = 'Sesi berakhir. Silakan masuk lagi.';
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _expiredSub?.cancel();
+    super.dispose();
   }
 
   /// True sekali setelah registrasi, agar sesi baru dimulai dengan data kosong.
@@ -67,7 +92,8 @@ class AuthViewModel extends ChangeNotifier {
       await _repo.sendPasswordReset(email);
     } on AuthException catch (e) {
       message = e.message;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('AuthViewModel.sendPasswordReset gagal: $e');
       message = 'Terjadi kendala. Silakan coba lagi.';
     }
     _loading = false;
@@ -76,7 +102,12 @@ class AuthViewModel extends ChangeNotifier {
   }
 
   Future<void> logout() async {
-    await _repo.logout();
+    try {
+      await _repo.logout();
+    } catch (e) {
+      // Pengguna tetap keluar di perangkat ini; penyebabnya dicatat.
+      debugPrint('AuthViewModel.logout: $e');
+    }
     _user = null;
     _error = null;
     notifyListeners();
@@ -100,7 +131,8 @@ class AuthViewModel extends ChangeNotifier {
       return true;
     } on AuthException catch (e) {
       _error = e.message;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('AuthViewModel: aksi gagal: $e');
       _error = 'Terjadi kendala. Silakan coba lagi.';
     }
     _loading = false;

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../core/network/api_client.dart';
 import '../models/reminder.dart';
 import '../repositories/reminder_repository.dart';
 import '../services/notification_service.dart';
@@ -43,10 +44,10 @@ class ReminderViewModel extends ChangeNotifier {
     _reminder = _reminder.copyWith(isEnabled: value);
     try {
       await _repo.save(_reminder);
-    } catch (_) {
+    } catch (e) {
       _reminder = previous;
       notifyListeners();
-      return 'Pengaturan gagal disimpan. Silakan coba lagi.';
+      return describeError(e, 'Pengaturan gagal disimpan. Silakan coba lagi.');
     }
     await _apply();
     notifyListeners();
@@ -61,10 +62,10 @@ class ReminderViewModel extends ChangeNotifier {
     _reminder = _reminder.copyWith(hour: hour, minute: minute);
     try {
       await _repo.save(_reminder);
-    } catch (_) {
+    } catch (e) {
       _reminder = previous;
       notifyListeners();
-      return 'Pengaturan gagal disimpan. Silakan coba lagi.';
+      return describeError(e, 'Pengaturan gagal disimpan. Silakan coba lagi.');
     }
     await _apply();
     notifyListeners();

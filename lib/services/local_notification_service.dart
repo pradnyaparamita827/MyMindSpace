@@ -31,7 +31,8 @@ class LocalNotificationService implements NotificationService {
         settings: const InitializationSettings(android: android),
       );
       _supported = true;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('LocalNotificationService: $e');
       _supported = false;
     }
   }
@@ -44,7 +45,8 @@ class LocalNotificationService implements NotificationService {
           AndroidFlutterLocalNotificationsPlugin>();
       final granted = await android?.requestNotificationsPermission();
       return granted ?? false;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('LocalNotificationService: $e');
       return false;
     }
   }
@@ -82,7 +84,8 @@ class LocalNotificationService implements NotificationService {
         await _schedule(scheduled, details, AndroidScheduleMode.inexactAllowWhileIdle);
       }
       return true;
-    } catch (_) {
+    } catch (e) {
+      debugPrint('LocalNotificationService: $e');
       return false;
     }
   }
@@ -108,6 +111,8 @@ class LocalNotificationService implements NotificationService {
     if (!_supported) return;
     try {
       await _plugin.cancel(id: _notificationId);
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('LocalNotificationService: $e');
+    }
   }
 }

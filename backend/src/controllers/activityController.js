@@ -66,6 +66,25 @@ async function upsertLog(req, res) {
   res.status(rows[0].inserted ? 201 : 200).json({ log: logToJson(rows[0]) });
 }
 
+// GET /api/activities/saved   -> ['breathing', 'walk', ...]
+async function listSaved(req, res) {
+  const { rows } = await db.query(
+    'SELECT activity_id FROM saved_activities WHERE user_id = $1 ORDER BY saved_at',
+    [req.user.id]
+  );
+  res.json({ saved: rows.map((r) => r.activity_id) });
+}
+
+// DELETE /api/activities/logs/:id   -> hapus satu catatan aktivitas
+async function removeLog(req, res) {
+  const id = v.recordId(req.params.id);
+  const r = await db.query('DELETE FROM activity_logs WHERE user_id = $1 AND id = $2', [
+    req.user.id,
+    id,
+  ]);
+  res.json({ deleted: r.rowCount });
+}
+
 // PUT /api/activities/saved/:activityId     -> tandai tersimpan (aman diulang)
 async function save(req, res) {
   const activityId = v.activityId(req.params.activityId);
@@ -96,4 +115,4 @@ async function removeAll(req, res) {
   res.json({ message: 'Riwayat aktivitas dihapus.' });
 }
 
-module.exports = { list, upsertLog, save, unsave, removeAll };
+module.exports = { list, listSaved, removeLog, upsertLog, save, unsave, removeAll };

@@ -4,6 +4,7 @@
 // melihat dan mengubah datanya sendiri.
 const db = require('../config/db');
 const v = require('../utils/dataValidators');
+const firstOrNotFound = require('../utils/notFound');
 
 const COLUMNS = `id, entry_type, emotions, intensity, triggers, note,
                  date_key, created_at, updated_at`;
@@ -41,6 +42,16 @@ async function list(req, res) {
     params
   );
   res.json({ entries: rows.map(toJson) });
+}
+
+// GET /api/moods/:id   -> satu data (404 bila tidak ada / bukan milik akun ini)
+async function getOne(req, res) {
+  const id = v.recordId(req.params.id);
+  const result = await db.query(
+    `SELECT ${COLUMNS} FROM mood_entries WHERE user_id = $1 AND id = $2`,
+    [req.user.id, id]
+  );
+  res.json({ entry: toJson(firstOrNotFound(result, 'Check-in')) });
 }
 
 // PUT /api/moods/:id   -> simpan (baru) atau perbarui (id sama). Aman diulang.
@@ -102,4 +113,4 @@ async function removeAll(req, res) {
   res.json({ deleted });
 }
 
-module.exports = { list, upsert, remove, removeAll };
+module.exports = { list, getOne, upsert, remove, removeAll };

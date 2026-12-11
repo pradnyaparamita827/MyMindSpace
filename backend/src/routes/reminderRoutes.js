@@ -8,5 +8,6 @@ router.use(requireAuth);
 
 router.get('/', c.get);
 router.put('/', c.save);
+router.delete('/', c.remove);
 
 module.exports = router;

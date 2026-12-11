@@ -71,6 +71,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS mood_one_daily_per_day
   ON mood_entries (user_id, date_key) WHERE entry_type = 'daily';
 CREATE INDEX IF NOT EXISTS mood_user_created
   ON mood_entries (user_id, created_at DESC);
+-- Untuk filter GET /api/moods?from=&to= (berdasarkan tanggal)
+CREATE INDEX IF NOT EXISTS mood_user_date
+  ON mood_entries (user_id, date_key);
 
 -- ---------------------------------------------------------------------
 -- 3. activity_logs  (menggantikan ActivityRepository -> logs)
@@ -158,6 +161,19 @@ CREATE TABLE IF NOT EXISTS reminders (
   minute     SMALLINT NOT NULL DEFAULT 0  CHECK (minute BETWEEN 0 AND 59),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- ---------------------------------------------------------------------
+-- 8. revoked_tokens  (daftar token yang sudah di-LOGOUT)
+--    JWT bersifat stateless: tanpa tabel ini, token yang dibuang saat logout
+--    tetap berlaku sampai kedaluwarsa. Baris yang sudah kedaluwarsa
+--    dihapus otomatis setiap ada logout.
+-- ---------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS revoked_tokens (
+  jti        VARCHAR(64) PRIMARY KEY,   -- ID unik token (klaim "jti")
+  expires_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS revoked_tokens_expires
+  ON revoked_tokens (expires_at);
 
 -- ---------------------------------------------------------------------
 -- Trigger updated_at untuk semua tabel yang punya kolom tersebut
