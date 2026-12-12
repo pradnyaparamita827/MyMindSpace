@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_dimens.dart';
 
 /// Kartu standar myMindSpace: sudut membulat dan bayangan lembut.
@@ -25,7 +26,11 @@ class SoftCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: shape,
         boxShadow: const [
-          BoxShadow(color: Color(0x14000000), blurRadius: 18, offset: Offset(0, 6)),
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 18,
+            offset: Offset(0, 6),
+          ),
         ],
       ),
       child: Material(

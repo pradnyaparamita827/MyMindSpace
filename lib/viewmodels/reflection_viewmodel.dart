@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../core/constants/reflection_questions.dart';
 import '../core/utils/date_utils.dart';
@@ -22,7 +23,8 @@ class ReflectionViewModel extends ChangeNotifier {
   bool get loading => _loading;
   String? get error => _error;
 
-  ReflectionQuestion get todayQuestion => ReflectionQuestions.forDate(DateTime.now());
+  ReflectionQuestion get todayQuestion =>
+      ReflectionQuestions.forDate(DateTime.now());
 
   Reflection? get todayReflection {
     final key = AppDateUtils.dateKey(DateTime.now());
@@ -46,7 +48,9 @@ class ReflectionViewModel extends ChangeNotifier {
 
   String? _validate(String answer) {
     if (answer.trim().isEmpty) return 'Tulis jawabanmu dulu ya.';
-    if (answer.length > 2000) return 'Jawaban terlalu panjang (maksimal 2.000 karakter).';
+    if (answer.length > 2000) {
+      return 'Jawaban terlalu panjang (maksimal 2.000 karakter).';
+    }
     return null;
   }
 
@@ -58,15 +62,19 @@ class ReflectionViewModel extends ChangeNotifier {
     final existing = todayReflection;
     final q = todayQuestion;
     try {
-      await _repo.save(Reflection(
-        id: existing?.id ?? 'reflection_${now.microsecondsSinceEpoch}_${_idSeq++}',
-        questionId: q.id,
-        question: q.text,
-        answer: answer.trim(),
-        dateKey: existing?.dateKey ?? AppDateUtils.dateKey(now),
-        createdAt: existing?.createdAt ?? now,
-        updatedAt: now,
-      ));
+      await _repo.save(
+        Reflection(
+          id:
+              existing?.id ??
+              'reflection_${now.microsecondsSinceEpoch}_${_idSeq++}',
+          questionId: q.id,
+          question: q.text,
+          answer: answer.trim(),
+          dateKey: existing?.dateKey ?? AppDateUtils.dateKey(now),
+          createdAt: existing?.createdAt ?? now,
+          updatedAt: now,
+        ),
+      );
       await load();
       return null;
     } catch (e) {
@@ -78,15 +86,17 @@ class ReflectionViewModel extends ChangeNotifier {
     final error = _validate(answer);
     if (error != null) return error;
     try {
-      await _repo.save(Reflection(
-        id: old.id,
-        questionId: old.questionId,
-        question: old.question,
-        answer: answer.trim(),
-        dateKey: old.dateKey,
-        createdAt: old.createdAt,
-        updatedAt: DateTime.now(),
-      ));
+      await _repo.save(
+        Reflection(
+          id: old.id,
+          questionId: old.questionId,
+          question: old.question,
+          answer: answer.trim(),
+          dateKey: old.dateKey,
+          createdAt: old.createdAt,
+          updatedAt: DateTime.now(),
+        ),
+      );
       await load();
       return null;
     } catch (e) {

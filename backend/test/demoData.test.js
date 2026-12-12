@@ -1,6 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 process.env.JWT_SECRET = 'rahasia-untuk-pengujian-saja-1234567890';
+process.env.ENABLE_DEMO_ACCOUNT = 'true';
 const demo = require('../src/services/demoService');
 const v = require('../src/utils/dataValidators');
 

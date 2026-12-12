@@ -5,7 +5,11 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- allowBackup=false: pemulihan backup otomatis Android dapat merusak kunci
+         enkripsi token (flutter_secure_storage) dan menyalin data aplikasi ke akun Google. -->
     <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
         android:label="myMindSpace"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

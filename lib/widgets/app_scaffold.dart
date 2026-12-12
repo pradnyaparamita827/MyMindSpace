@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_dimens.dart';
 import 'gradient_background.dart';
 
@@ -23,14 +24,18 @@ class AppScaffold extends StatelessWidget {
     return GradientBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
-        appBar: title == null ? null : AppBar(title: Text(title!), actions: actions),
+        appBar: title == null
+            ? null
+            : AppBar(title: Text(title!), actions: actions),
         floatingActionButton: floatingActionButton,
         body: SafeArea(
           top: title == null,
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimens.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimens.maxContentWidth,
+              ),
               child: body,
             ),
           ),

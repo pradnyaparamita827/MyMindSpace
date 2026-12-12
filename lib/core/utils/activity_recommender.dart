@@ -8,7 +8,8 @@ class MoodFeedback {
   final String headline; // "Kamu sedang merasa Marah dengan intensitas 4/5."
   final String message; // kalimat empatik sesuai perasaan
   final String intensityNote; // catatan sesuai tingkat intensitas
-  final List<ActivityRecommendation> recommendations; // 2-4, yang pertama = utama
+  final List<ActivityRecommendation>
+  recommendations; // 2-4, yang pertama = utama
 
   const MoodFeedback({
     required this.headline,
@@ -71,27 +72,26 @@ class ActivityRecommender {
 
   /// Kalimat feedback empatik per perasaan.
   static const Map<String, String> _messages = {
-    'happy':
-        'Senang sekali kamu sedang merasakan hal positif hari ini! Yuk, nikmati dan abadikan momen baik ini.',
-    'calm':
-        'Bagus! Kamu sedang berada dalam suasana yang tenang. Manfaatkan momen ini untuk menjaga keseimbangan dirimu.',
-    'neutral':
-        'Tidak apa-apa jika hari ini terasa biasa saja. Kamu tidak harus selalu merasa bahagia atau sedih. Yuk, lakukan sesuatu yang menyenangkan untuk dirimu.',
-    'sad':
-        'Tidak apa-apa untuk merasa sedih. Berikan dirimu waktu untuk memahami perasaan yang sedang kamu alami. Kamu tidak harus memaksakan diri untuk selalu terlihat baik-baik saja.',
-    'anxious':
-        'Sepertinya ada sesuatu yang sedang membebani pikiranmu. Yuk, beri dirimu waktu sejenak untuk menenangkan diri dan fokus pada hal-hal yang ada di sekitarmu.',
-    'stressed':
-        'Kamu mungkin sedang menghadapi banyak hal sekaligus. Tidak apa-apa untuk berhenti sebentar dan memberikan ruang bagi dirimu untuk beristirahat.',
-    'angry':
-        'Sepertinya ada sesuatu yang membuatmu kesal. Perasaan marah adalah hal yang wajar. Berikan dirimu waktu untuk menenangkan diri sebelum merespons situasi.',
-    'tired':
-        'Sepertinya tubuh atau pikiranmu sedang membutuhkan istirahat. Ingat, beristirahat juga merupakan bagian dari menjaga dirimu.',
+    'happy': 'Senang sekali kamu sedang merasakan hal positif hari ini! Yuk, nikmati dan abadikan momen baik ini.',
+    'calm': 'Bagus! Kamu sedang berada dalam suasana yang tenang. Manfaatkan momen ini untuk menjaga keseimbangan dirimu.',
+    'neutral': 'Tidak apa-apa jika hari ini terasa biasa saja. Kamu tidak harus selalu merasa bahagia atau sedih. Yuk, lakukan sesuatu yang menyenangkan untuk dirimu.',
+    'sad': 'Tidak apa-apa untuk merasa sedih. Berikan dirimu waktu untuk memahami perasaan yang sedang kamu alami. Kamu tidak harus memaksakan diri untuk selalu terlihat baik-baik saja.',
+    'anxious': 'Sepertinya ada sesuatu yang sedang membebani pikiranmu. Yuk, beri dirimu waktu sejenak untuk menenangkan diri dan fokus pada hal-hal yang ada di sekitarmu.',
+    'stressed': 'Kamu mungkin sedang menghadapi banyak hal sekaligus. Tidak apa-apa untuk berhenti sebentar dan memberikan ruang bagi dirimu untuk beristirahat.',
+    'angry': 'Sepertinya ada sesuatu yang membuatmu kesal. Perasaan marah adalah hal yang wajar. Berikan dirimu waktu untuk menenangkan diri sebelum merespons situasi.',
+    'tired': 'Sepertinya tubuh atau pikiranmu sedang membutuhkan istirahat. Ingat, beristirahat juga merupakan bagian dari menjaga dirimu.',
   };
 
   /// Perasaan yang diutamakan untuk kalimat feedback jika ada beberapa.
   static const _feedbackPriority = [
-    'angry', 'anxious', 'stressed', 'sad', 'tired', 'neutral', 'calm', 'happy',
+    'angry',
+    'anxious',
+    'stressed',
+    'sad',
+    'tired',
+    'neutral',
+    'calm',
+    'happy',
   ];
 
   static const _highNote =
@@ -149,7 +149,9 @@ class ActivityRecommender {
       return c != 0 ? c : a.compareTo(b);
     });
 
-    final defaultMax = intensity >= 4 ? 3 : 4; // jangan membebani saat perasaan kuat
+    final defaultMax = intensity >= 4
+        ? 3
+        : 4; // jangan membebani saat perasaan kuat
     final max = limit ?? defaultMax;
     if (ids.length > max) ids = ids.sublist(0, max);
 
@@ -183,7 +185,9 @@ class ActivityRecommender {
     return MoodFeedback(
       headline: 'Kamu sedang merasa $joined dengan intensitas $intensity/5.',
       message: _messages[primaryEmotion] ?? _messages['neutral']!,
-      intensityNote: intensity >= 4 ? _highNote : (intensity == 3 ? _midNote : _lowNote),
+      intensityNote: intensity >= 4
+          ? _highNote
+          : (intensity == 3 ? _midNote : _lowNote),
       recommendations: forEntry(entry),
     );
   }

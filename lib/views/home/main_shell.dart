@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_dimens.dart';
 import '../../viewmodels/nav_viewmodel.dart';
 import '../../widgets/gradient_background.dart';
@@ -37,8 +38,9 @@ class MainShell extends StatelessWidget {
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints:
-                    const BoxConstraints(maxWidth: AppDimens.maxContentWidth),
+                constraints: const BoxConstraints(
+                  maxWidth: AppDimens.maxContentWidth,
+                ),
                 child: IndexedStack(index: nav.index, children: _pages),
               ),
             ),

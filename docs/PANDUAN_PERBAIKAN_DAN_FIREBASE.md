@@ -37,7 +37,7 @@ flutter test
 flutter run -d chrome
 ```
 
-Login demo: `demo@mymindspace.com` / `123456` (tombol "Use demo account").
+(Catatan: tombol akun demo sudah dihapus dari aplikasi. Gunakan Register untuk membuat akun.)
 
 Catatan: info `package:flutter/material.dart is deprecated` boleh diabaikan untuk
 sekarang. Itu hanya pemberitahuan, bukan error. Jangan migrasi import ke

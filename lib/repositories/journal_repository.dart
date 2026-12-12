@@ -27,24 +27,24 @@ class JournalRepository {
   Future<void> _persist() => _store.write(_items.map(_toJson).toList());
 
   Map<String, dynamic> _toJson(Journal j) => {
-        'id': j.id,
-        'title': j.title,
-        'content': j.content,
-        'moodEntryId': j.moodEntryId,
-        'activityLogId': j.activityLogId,
-        'createdAt': j.createdAt.toIso8601String(),
-        'updatedAt': j.updatedAt.toIso8601String(),
-      };
+    'id': j.id,
+    'title': j.title,
+    'content': j.content,
+    'moodEntryId': j.moodEntryId,
+    'activityLogId': j.activityLogId,
+    'createdAt': j.createdAt.toIso8601String(),
+    'updatedAt': j.updatedAt.toIso8601String(),
+  };
 
   Journal _fromJson(Map<String, dynamic> m) => Journal(
-        id: m['id'] as String,
-        title: m['title'] as String,
-        content: m['content'] as String,
-        moodEntryId: m['moodEntryId'] as String?,
-        activityLogId: m['activityLogId'] as String?,
-        createdAt: DateTime.parse(m['createdAt'] as String),
-        updatedAt: DateTime.parse(m['updatedAt'] as String),
-      );
+    id: m['id'] as String,
+    title: m['title'] as String,
+    content: m['content'] as String,
+    moodEntryId: m['moodEntryId'] as String?,
+    activityLogId: m['activityLogId'] as String?,
+    createdAt: DateTime.parse(m['createdAt'] as String),
+    updatedAt: DateTime.parse(m['updatedAt'] as String),
+  );
 
   Future<List<Journal>> getAll() async {
     final list = List<Journal>.of(_items)

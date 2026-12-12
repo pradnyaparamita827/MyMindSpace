@@ -27,24 +27,24 @@ class ReflectionRepository {
   Future<void> _persist() => _store.write(_items.map(_toJson).toList());
 
   Map<String, dynamic> _toJson(Reflection r) => {
-        'id': r.id,
-        'questionId': r.questionId,
-        'question': r.question,
-        'answer': r.answer,
-        'dateKey': r.dateKey,
-        'createdAt': r.createdAt.toIso8601String(),
-        'updatedAt': r.updatedAt.toIso8601String(),
-      };
+    'id': r.id,
+    'questionId': r.questionId,
+    'question': r.question,
+    'answer': r.answer,
+    'dateKey': r.dateKey,
+    'createdAt': r.createdAt.toIso8601String(),
+    'updatedAt': r.updatedAt.toIso8601String(),
+  };
 
   Reflection _fromJson(Map<String, dynamic> m) => Reflection(
-        id: m['id'] as String,
-        questionId: m['questionId'] as String,
-        question: m['question'] as String,
-        answer: m['answer'] as String,
-        dateKey: m['dateKey'] as String,
-        createdAt: DateTime.parse(m['createdAt'] as String),
-        updatedAt: DateTime.parse(m['updatedAt'] as String),
-      );
+    id: m['id'] as String,
+    questionId: m['questionId'] as String,
+    question: m['question'] as String,
+    answer: m['answer'] as String,
+    dateKey: m['dateKey'] as String,
+    createdAt: DateTime.parse(m['createdAt'] as String),
+    updatedAt: DateTime.parse(m['updatedAt'] as String),
+  );
 
   Future<List<Reflection>> getAll() async {
     final list = List<Reflection>.of(_items)
@@ -82,15 +82,17 @@ class ReflectionRepository {
     for (var i = 0; i < answers.length; i++) {
       final day = DateTime(today.year, today.month, today.day - (i + 1), 21);
       final q = ReflectionQuestions.forDate(day);
-      _items.add(Reflection(
-        id: 'reflection_demo_$i',
-        questionId: q.id,
-        question: q.text,
-        answer: answers[i],
-        dateKey: AppDateUtils.dateKey(day),
-        createdAt: day,
-        updatedAt: day,
-      ));
+      _items.add(
+        Reflection(
+          id: 'reflection_demo_$i',
+          questionId: q.id,
+          question: q.text,
+          answer: answers[i],
+          dateKey: AppDateUtils.dateKey(day),
+          createdAt: day,
+          updatedAt: day,
+        ),
+      );
     }
     try {
       await _persist();

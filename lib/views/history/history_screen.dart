@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -40,10 +41,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         final start = AppDateUtils.startOfWeek(s);
         return (start, DateTime(start.year, start.month, start.day + 6));
       default:
-        return (
-          DateTime(s.year, s.month, 1),
-          DateTime(s.year, s.month + 1, 0),
-        );
+        return (DateTime(s.year, s.month, 1), DateTime(s.year, s.month + 1, 0));
     }
   }
 
@@ -135,14 +133,20 @@ class _HistoryScreenState extends State<HistoryScreen> {
             headerStyle: const HeaderStyle(
               formatButtonVisible: false,
               titleCentered: true,
-              titleTextStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              titleTextStyle: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
             ),
             calendarStyle: const CalendarStyle(
               todayDecoration: BoxDecoration(
                 color: AppColors.primarySoft,
                 shape: BoxShape.circle,
               ),
-              todayTextStyle: TextStyle(fontWeight: FontWeight.w800, color: AppColors.ink),
+              todayTextStyle: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+              ),
               selectedDecoration: BoxDecoration(
                 color: AppColors.primary,
                 shape: BoxShape.circle,
@@ -152,13 +156,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
             calendarBuilders: CalendarBuilders<MoodEntry>(
               markerBuilder: (context, day, events) {
                 if (events.isEmpty) return const SizedBox.shrink();
-                final color = Emotions.byId(events.first.emotions.first).faceColor;
+                final color = Emotions.byId(events.first.emotions.first)
+                    .faceColor;
                 return Positioned(
                   bottom: 4,
                   child: Container(
                     width: 8,
                     height: 8,
-                    decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+                    decoration: BoxDecoration(
+                      color: color,
+                      shape: BoxShape.circle,
+                    ),
                   ),
                 );
               },
@@ -203,7 +211,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
         ),
         const SizedBox(height: 4),
         Text(
-          entries.isEmpty ? 'Tidak ada catatan' : '${entries.length} catatan pada periode ini',
+          entries.isEmpty
+              ? 'Tidak ada catatan'
+              : '${entries.length} catatan pada periode ini',
           textAlign: TextAlign.center,
           style: AppText.caption,
         ),
@@ -221,13 +231,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
           )
         else
-          for (final key in groups.keys.toList()..sort((a, b) => b.compareTo(a))) ...[
+          for (final key
+              in groups.keys.toList()..sort((a, b) => b.compareTo(a))) ...[
             if (_filter != 0)
               Padding(
                 padding: const EdgeInsets.fromLTRB(4, 8, 0, 8),
                 child: Text(
                   AppDateUtils.relativeDay(groups[key]!.first.createdAt),
-                  style: AppText.caption.copyWith(fontWeight: FontWeight.w800, fontSize: 13),
+                  style: AppText.caption.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13,
+                  ),
                 ),
               ),
             for (final e in groups[key]!)

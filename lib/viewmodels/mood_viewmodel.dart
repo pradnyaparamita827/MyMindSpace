@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../core/utils/date_utils.dart';
 import '../models/mood_entry.dart';
@@ -60,9 +61,14 @@ class MoodViewModel extends ChangeNotifier {
     return _entries.where((e) => e.dateKey == key).toList();
   }
 
-  List<MoodEntry> entriesInRange(DateTime start, DateTime endExclusive) => _entries
-      .where((e) => !e.createdAt.isBefore(start) && e.createdAt.isBefore(endExclusive))
-      .toList();
+  List<MoodEntry> entriesInRange(DateTime start, DateTime endExclusive) =>
+      _entries
+          .where(
+            (e) =>
+                !e.createdAt.isBefore(start) &&
+                e.createdAt.isBefore(endExclusive),
+          )
+          .toList();
 
   /// Entri dari [firstDay] sampai [lastDay] (keduanya termasuk), berdasarkan
   /// dateKey. Dipakai Home dan History agar kalender dan daftar konsisten.
@@ -70,7 +76,9 @@ class MoodViewModel extends ChangeNotifier {
     final a = AppDateUtils.dateKey(firstDay);
     final b = AppDateUtils.dateKey(lastDay);
     return _entries
-        .where((e) => e.dateKey.compareTo(a) >= 0 && e.dateKey.compareTo(b) <= 0)
+        .where(
+          (e) => e.dateKey.compareTo(a) >= 0 && e.dateKey.compareTo(b) <= 0,
+        )
         .toList();
   }
 
@@ -87,7 +95,10 @@ class MoodViewModel extends ChangeNotifier {
   /// Statistik dari [firstDay] sampai [lastDay] (keduanya termasuk),
   /// dihitung dari data aktual yang tersimpan. Data tidak valid diabaikan.
   PeriodStats statsBetween(DateTime firstDay, DateTime lastDay) {
-    final valid = entriesBetweenDays(firstDay, lastDay).where(isValidEntry).toList();
+    final valid = entriesBetweenDays(
+      firstDay,
+      lastDay,
+    ).where(isValidEntry).toList();
     return PeriodStats(count: valid.length, average: average(valid));
   }
 
@@ -102,7 +113,9 @@ class MoodViewModel extends ChangeNotifier {
   }) async {
     if (emotions.isEmpty) return 'Pilih minimal satu perasaan.';
     if (triggers.isEmpty) return 'Pilih minimal satu hal yang terkait.';
-    if (intensity < 1 || intensity > 5) return 'Intensitas harus antara 1 dan 5.';
+    if (intensity < 1 || intensity > 5) {
+      return 'Intensitas harus antara 1 dan 5.';
+    }
     final cleanNote = note?.trim();
     if (cleanNote != null && cleanNote.length > 500) {
       return 'Catatan terlalu panjang (maksimal 500 karakter).';
@@ -116,7 +129,8 @@ class MoodViewModel extends ChangeNotifier {
       existing = todayDaily; // satu daily per hari -> perbarui
     }
 
-    final id = existing?.id ??
+    final id =
+        existing?.id ??
         (entryType == 'daily'
             ? AppDateUtils.dailyEntryId(now)
             : 'quick_${now.microsecondsSinceEpoch}_${_idSeq++}');

@@ -162,10 +162,11 @@ Server menolak menyala bila schema masih versi lama, dengan pesan yang menyebut 
 - Kode status: 400 data tidak valid, 401 belum login, 403 bukan akun demo, 409 duplikat
   (mis. Daily Check-in ganda di hari yang sama), 503 database tidak terjangkau.
 
-## Akun demo
-Server membuat akun `demo@mymindspace.com` / `123456` otomatis saat menyala (matikan dengan
-`ENABLE_DEMO_ACCOUNT=false` di `.env`). Data contohnya (28 hari mood, 3 jurnal, 3 refleksi) kini
-tersimpan di PostgreSQL. Bisa juga diisi dari terminal: `npm run db:seed-demo`.
+## Akun demo (hanya pengembangan, MATI secara bawaan)
+Aplikasi tidak lagi memiliki tombol "Coba akun demo". Di server, akun demo hanya dibuat bila
+`ENABLE_DEMO_ACCOUNT=true` di `.env` (dan tidak pernah di `NODE_ENV=production`). Biarkan `false`.
+Jika akun `demo@mymindspace.com` sudah terlanjur ada di database, hapus lewat pgAdmin:
+`DELETE FROM users WHERE email = 'demo@mymindspace.com';` (semua datanya ikut terhapus oleh CASCADE).
 
 ## Mencoba
 Buka `api-tests/data.http` di VS Code (ekstensi REST Client). Hasil tersimpan bisa dicek di pgAdmin:
@@ -190,7 +191,7 @@ Buka `api-tests/data.http` di VS Code (ekstensi REST Client). Hasil tersimpan bi
   per 15 menit (login benar tidak dihitung), 40 gagal per IP; register 10 per IP per jam. Lewat batas = 429.
 - **Header keamanan** setara pengaturan dasar Helmet, `Cache-Control: no-store`, `x-powered-by` dimatikan.
 - **CORS dibatasi**: hanya localhost, atau daftar `CORS_ORIGINS` di `.env`. Aplikasi mobile tidak terpengaruh.
-- `JWT_SECRET` contoh bawaan ditolak saat server menyala. Akun demo otomatis **mati** bila `NODE_ENV=production`.
+- `JWT_SECRET` contoh bawaan ditolak saat server menyala. Akun demo **mati secara bawaan** (lihat bagian Akun demo).
 - Endpoint tambahan: `GET /api/moods/:id`, `/api/journals/:id`, `/api/reflections/:id` (404 bila bukan milik akun ini),
   `DELETE /api/reminder`, `GET /api/activities/saved`, `DELETE /api/activities/logs/:id`.
 - Indeks `mood_entries(user_id, date_key)` untuk filter tanggal.

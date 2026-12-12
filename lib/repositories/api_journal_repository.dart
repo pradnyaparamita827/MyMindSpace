@@ -20,14 +20,14 @@ class ApiJournalRepository extends JournalRepository {
   }
 
   Journal _fromJson(Map<String, dynamic> m) => Journal(
-        id: m['id'] as String,
-        title: m['title'] as String,
-        content: m['content'] as String,
-        moodEntryId: m['moodEntryId'] as String?,
-        activityLogId: m['activityLogId'] as String?,
-        createdAt: ApiClient.parseTime(m['createdAt'])!,
-        updatedAt: ApiClient.parseTime(m['updatedAt'])!,
-      );
+    id: m['id'] as String,
+    title: m['title'] as String,
+    content: m['content'] as String,
+    moodEntryId: m['moodEntryId'] as String?,
+    activityLogId: m['activityLogId'] as String?,
+    createdAt: ApiClient.parseTime(m['createdAt'])!,
+    updatedAt: ApiClient.parseTime(m['updatedAt'])!,
+  );
 
   @override
   Future<List<Journal>> getAll() async {
@@ -44,14 +44,18 @@ class ApiJournalRepository extends JournalRepository {
   @override
   Future<void> save(Journal j) async {
     if (_user == null) throw _noSession;
-    await _api.send('PUT', '/journals/${ApiClient.id(j.id)}', body: {
-      'title': j.title,
-      'content': j.content,
-      'moodEntryId': j.moodEntryId,
-      'activityLogId': j.activityLogId,
-      'createdAt': ApiClient.time(j.createdAt),
-      'updatedAt': ApiClient.time(j.updatedAt),
-    });
+    await _api.send(
+      'PUT',
+      '/journals/${ApiClient.id(j.id)}',
+      body: {
+        'title': j.title,
+        'content': j.content,
+        'moodEntryId': j.moodEntryId,
+        'activityLogId': j.activityLogId,
+        'createdAt': ApiClient.time(j.createdAt),
+        'updatedAt': ApiClient.time(j.updatedAt),
+      },
+    );
   }
 
   @override
@@ -72,7 +76,10 @@ class ApiJournalRepository extends JournalRepository {
   Future<void> seedDemo() async {
     if (_user == null) return;
     // Gagal = melempar ApiException; pemanggil (SessionHelper) yang mencatat/menanganinya.
-    await _api.send('POST', '/demo/seed',
-        body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
+    await _api.send(
+      'POST',
+      '/demo/seed',
+      body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes},
+    );
   }
 }

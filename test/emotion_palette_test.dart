@@ -14,12 +14,21 @@ void main() {
   test('kartu emosi: kotak, wajah, garis wajah, dan teks cukup kontras', () {
     expect(Emotions.all.length, 8);
     for (final e in Emotions.all) {
-      expect(contrast(e.boldColor, e.boldFace), greaterThanOrEqualTo(2.2),
-          reason: '${e.id}: kotak vs wajah');
-      expect(contrast(e.boldFace, e.boldFeature), greaterThanOrEqualTo(4.0),
-          reason: '${e.id}: wajah vs mulut/alis');
-      expect(contrast(e.boldColor, e.onBold), greaterThanOrEqualTo(4.5),
-          reason: '${e.id}: kotak vs teks');
+      expect(
+        contrast(e.boldColor, e.boldFace),
+        greaterThanOrEqualTo(2.2),
+        reason: '${e.id}: kotak vs wajah',
+      );
+      expect(
+        contrast(e.boldFace, e.boldFeature),
+        greaterThanOrEqualTo(4.0),
+        reason: '${e.id}: wajah vs mulut/alis',
+      );
+      expect(
+        contrast(e.boldColor, e.onBold),
+        greaterThanOrEqualTo(4.5),
+        reason: '${e.id}: kotak vs teks',
+      );
     }
   });
 

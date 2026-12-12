@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/activity_data.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_dimens.dart';
@@ -38,7 +39,11 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
     Navigator.pushNamed(
       context,
       AppRoutes.activityDetail,
-      arguments: ActivityDetailArgs(a.id, moodEntryId: moodEntryId, reason: reason),
+      arguments: ActivityDetailArgs(
+        a.id,
+        moodEntryId: moodEntryId,
+        reason: reason,
+      ),
     );
   }
 
@@ -54,7 +59,9 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
       for (final id in acts.savedIds)
         if (ActivityData.byId(id) != null) ActivityData.byId(id)!,
     ];
-    final shown = _category == null ? ActivityData.all : ActivityData.inCategory(_category!);
+    final shown = _category == null
+        ? ActivityData.all
+        : ActivityData.inCategory(_category!);
 
     return AppScaffold(
       title: 'Self-Care',
@@ -80,8 +87,7 @@ class _SelfCareScreenState extends State<SelfCareScreen> {
           ] else ...[
             const SectionTitle('Rekomendasi untukmu'),
             const InfoBanner(
-              message:
-                  'Belum ada rekomendasi untuk hari ini. Yuk, kenali perasaanmu melalui check-in terlebih dahulu.',
+              message: 'Belum ada rekomendasi untuk hari ini. Yuk, kenali perasaanmu melalui check-in terlebih dahulu.',
               kind: BannerKind.info,
             ),
             const SizedBox(height: 10),

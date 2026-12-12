@@ -92,7 +92,9 @@ class InsightCalculator {
     final daily = <DailyAverage>[];
     for (var i = 0; i < days; i++) {
       final d = DateTime(start.year, start.month, start.day + i);
-      final list = period.where((e) => AppDateUtils.isSameDay(e.createdAt, d)).toList();
+      final list = period
+          .where((e) => AppDateUtils.isSameDay(e.createdAt, d))
+          .toList();
       double? avg;
       if (list.isNotEmpty) {
         avg = list.fold<int>(0, (s, e) => s + e.intensity) / list.length;
@@ -101,7 +103,11 @@ class InsightCalculator {
     }
 
     final weekStart = AppDateUtils.startOfWeek(today);
-    final lastWeekStart = DateTime(weekStart.year, weekStart.month, weekStart.day - 7);
+    final lastWeekStart = DateTime(
+      weekStart.year,
+      weekStart.month,
+      weekStart.day - 7,
+    );
     final monthStart = DateTime(today.year, today.month, 1);
     final lastMonthStart = DateTime(today.year, today.month - 1, 1);
 

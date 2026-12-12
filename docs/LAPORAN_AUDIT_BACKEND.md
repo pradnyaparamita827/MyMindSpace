@@ -58,6 +58,23 @@ Pemeriksaan otomatis: semua `import` menunjuk file yang ada, semua paket terdaft
 | 17 | **Race condition**: jawaban 401 yang terlambat tiba dari akun lama bisa menghapus token akun yang baru login | Token dibuang hanya jika masih token yang dipakai request itu (+ tes) |
 | 18 | `drop.sql` tidak memuat tabel `revoked_tokens` | Ditambahkan |
 
+## Audit final (putaran ketiga)
+Kode sumber pada ZIP `untuk_check_revisi` identik dengan versi final sebelumnya (perbaikan `session_helper.dart` sudah masuk).
+`flutter pub get` dan `flutter analyze` pernah dijalankan pemilik proyek: 1 info, sudah diperbaiki. Backend: 31 tes lulus dan server terhubung ke PostgreSQL.
+
+| # | Temuan | Perbaikan |
+|---|---|---|
+| 19 | ZIP kiriman membawa `backend/.env`, `.dart_tool` (berisi profil Chrome + Cookies), `.git`, `node_modules`, `local.properties` | Dikeluarkan dari arsip final. Riwayat Git diperiksa: tidak ada rahasia pernah tercatat. Instruksi ganti `DB_PASSWORD` dan `JWT_SECRET` di `docs/PANDUAN_RELEASE_DAN_KEAMANAN.md` |
+| 20 | Build release bisa jatuh ke alamat `localhost` / `10.0.2.2` atau HTTP | `ApiConfig`: release **tanpa** alamat bawaan, wajib `API_BASE_URL` HTTPS non-lokal; jika tidak, pesan jelas dan tidak ada request (+ test) |
+| 21 | APK release ditandatangani kunci debug tanpa pilihan lain | Signing dibaca dari `android/key.properties` (tidak dibuat, tidak ikut Git/ZIP); tanpa file itu tetap memakai kunci debug agar bisa dicoba |
+| 22 | `allowBackup` aktif: pemulihan backup dapat merusak kunci enkripsi token dan menyalin data ke akun Google | `allowBackup=false` |
+| 23 | Daily Check-in hanya diperiksa saat kembali dari latar belakang, tidak saat aplikasi terbuka melewati tengah malam | Timer pada `AuthGate` memeriksa ulang tepat setelah 00:00 waktu lokal |
+| 24 | Teks Lupa Password masih menjanjikan "Kami akan mengirim tautan" walau fitur belum ada | Teks jujur: fitur belum tersedia. Tidak ada endpoint palsu |
+| 25 | `Row` teks yang bisa overflow pada layar sempit / font besar (Login, Register, onboarding) | `Wrap` / `Expanded` |
+
+Belum diubah dengan sengaja: `applicationId` (`com.example...`, pilihan nama ada padamu), reset password lewat email
+(butuh layanan email sungguhan di server), dan desain UI (tidak ada alasan teknis).
+
 ## Pemeriksaan sesuai daftar di prompt
 - **Auth**: register, login, logout (server + perangkat), `GET/PATCH/DELETE /api/auth/me`. Password bcrypt. User ID dari token.
 - **Mood**: simpan/ubah (`PUT /moods/:id`), riwayat (`GET /moods`), detail, hapus. "Mood hari ini" = `GET /moods?from=&to=` dengan tanggal lokal HP,

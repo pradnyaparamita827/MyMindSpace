@@ -29,11 +29,18 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('Katalog aktivitas', () {
-    test('setiap aktivitas punya ilustrasi lokal yang ada di folder assets', () {
-      for (final a in ActivityData.all) {
-        expect(File(a.assetPath).existsSync(), isTrue, reason: 'aset hilang: ${a.assetPath}');
-      }
-    });
+    test(
+      'setiap aktivitas punya ilustrasi lokal yang ada di folder assets',
+      () {
+        for (final a in ActivityData.all) {
+          expect(
+            File(a.assetPath).existsSync(),
+            isTrue,
+            reason: 'aset hilang: ${a.assetPath}',
+          );
+        }
+      },
+    );
 
     test('data lengkap dan id unik', () {
       final ids = ActivityData.all.map((a) => a.id).toSet();
@@ -51,7 +58,11 @@ void main() {
       for (final emotion in ActivityRecommender.plans.entries) {
         for (final level in emotion.value.entries) {
           for (final id in level.value) {
-            expect(ActivityData.byId(id), isNotNull, reason: '${emotion.key}/${level.key}: $id');
+            expect(
+              ActivityData.byId(id),
+              isNotNull,
+              reason: '${emotion.key}/${level.key}: $id',
+            );
           }
         }
       }
@@ -59,21 +70,30 @@ void main() {
   });
 
   group('Rekomendasi berbasis aturan', () {
-    test('kedelapan perasaan di semua intensitas menghasilkan 2-4 rekomendasi', () {
-      for (final e in Emotions.all) {
-        for (var i = 1; i <= 5; i++) {
-          final recs = ActivityRecommender.recommend([e.id], i);
-          expect(recs.length, inInclusiveRange(2, 4), reason: '${e.id} intensitas $i');
-          expect(recs.map((r) => r.activity.id).toSet().length, recs.length);
-          for (final r in recs) {
-            expect(r.reason, isNotEmpty);
+    test(
+      'kedelapan perasaan di semua intensitas menghasilkan 2-4 rekomendasi',
+      () {
+        for (final e in Emotions.all) {
+          for (var i = 1; i <= 5; i++) {
+            final recs = ActivityRecommender.recommend([e.id], i);
+            expect(
+              recs.length,
+              inInclusiveRange(2, 4),
+              reason: '${e.id} intensitas $i',
+            );
+            expect(recs.map((r) => r.activity.id).toSet().length, recs.length);
+            for (final r in recs) {
+              expect(r.reason, isNotEmpty);
+            }
           }
         }
-      }
-    });
+      },
+    );
 
     test('marah intensitas 2: menulis jurnal atau stretching didahulukan', () {
-      final ids = ActivityRecommender.recommend(['angry'], 2).map((r) => r.activity.id).toList();
+      final ids = ActivityRecommender.recommend([
+        'angry',
+      ], 2).map((r) => r.activity.id).toList();
       expect(ids.first, 'journal');
       expect(ids, contains('stretch'));
     });
@@ -85,25 +105,42 @@ void main() {
       expect(recs.map((r) => r.activity.id), isNot(contains('friends')));
     });
 
-    test('perasaan kuat/lelah tidak menyarankan aktivitas bertenaga tinggi', () {
-      final high = ActivityRecommender.recommend(['happy'], 5, limit: 8);
-      expect(high.map((r) => r.activity.id), isNot(contains('friends')));
-      final tired = ActivityRecommender.recommend(['happy', 'tired'], 2, limit: 8);
-      expect(tired.map((r) => r.activity.id), isNot(contains('friends')));
-    });
+    test(
+      'perasaan kuat/lelah tidak menyarankan aktivitas bertenaga tinggi',
+      () {
+        final high = ActivityRecommender.recommend(['happy'], 5, limit: 8);
+        expect(high.map((r) => r.activity.id), isNot(contains('friends')));
+        final tired = ActivityRecommender.recommend(
+          ['happy', 'tired'],
+          2,
+          limit: 8,
+        );
+        expect(tired.map((r) => r.activity.id), isNot(contains('friends')));
+      },
+    );
 
-    test('beberapa perasaan digabung tanpa duplikat dan dibatasi jumlahnya', () {
-      final recs = ActivityRecommender.recommend(['anxious', 'tired', 'sad'], 3);
-      final ids = recs.map((r) => r.activity.id).toList();
-      expect(ids.toSet().length, ids.length);
-      expect(ids.length, lessThanOrEqualTo(4));
-      expect(ids.length, greaterThanOrEqualTo(2));
-    });
+    test(
+      'beberapa perasaan digabung tanpa duplikat dan dibatasi jumlahnya',
+      () {
+        final recs = ActivityRecommender.recommend([
+          'anxious',
+          'tired',
+          'sad',
+        ], 3);
+        final ids = recs.map((r) => r.activity.id).toList();
+        expect(ids.toSet().length, ids.length);
+        expect(ids.length, lessThanOrEqualTo(4));
+        expect(ids.length, greaterThanOrEqualTo(2));
+      },
+    );
 
-    test('intensitas tinggi menambah pesan agar pelan-pelan dan boleh berhenti', () {
-      final recs = ActivityRecommender.recommend(['sad'], 5);
-      expect(recs.first.reason.contains('berhenti kapan pun'), isTrue);
-    });
+    test(
+      'intensitas tinggi menambah pesan agar pelan-pelan dan boleh berhenti',
+      () {
+        final recs = ActivityRecommender.recommend(['sad'], 5);
+        expect(recs.first.reason.contains('berhenti kapan pun'), isTrue);
+      },
+    );
 
     test('input kosong atau tidak dikenal tidak menyebabkan error', () {
       expect(ActivityRecommender.recommend([], 3), isEmpty);
@@ -141,21 +178,24 @@ void main() {
       return vm;
     }
 
-    test('belum dicoba -> sedang dilakukan -> selesai, tanpa catatan ganda', () async {
-      final vm = await newVm('a@mail.com');
-      expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.notTried);
+    test(
+      'belum dicoba -> sedang dilakukan -> selesai, tanpa catatan ganda',
+      () async {
+        final vm = await newVm('a@mail.com');
+        expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.notTried);
 
-      await vm.start('walk', 'daily_1');
-      expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.inProgress);
-      await vm.start('walk', 'daily_1'); // klik ulang
-      expect(vm.logs.length, 1);
+        await vm.start('walk', 'daily_1');
+        expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.inProgress);
+        await vm.start('walk', 'daily_1'); // klik ulang
+        expect(vm.logs.length, 1);
 
-      await vm.complete('walk', 'daily_1');
-      expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.done);
-      expect(vm.logs.length, 1);
-      expect(vm.logFor('walk', 'daily_1')!.completedAt, isNotNull);
-      expect(vm.logFor('walk', 'daily_1')!.moodEntryId, 'daily_1');
-    });
+        await vm.complete('walk', 'daily_1');
+        expect(vm.statusOf('walk', 'daily_1'), ActivityStatus.done);
+        expect(vm.logs.length, 1);
+        expect(vm.logFor('walk', 'daily_1')!.completedAt, isNotNull);
+        expect(vm.logFor('walk', 'daily_1')!.moodEntryId, 'daily_1');
+      },
+    );
 
     test('tandai selesai langsung tanpa mulai tetap tercatat', () async {
       final vm = await newVm('a@mail.com');
@@ -163,31 +203,41 @@ void main() {
       expect(vm.statusOf('breathing', 'daily_1'), ActivityStatus.done);
     });
 
-    test('perasaan setelah aktivitas hanya dari pengguna dan tidak otomatis', () async {
-      final vm = await newVm('a@mail.com');
-      await vm.complete('walk', 'daily_1');
-      expect(vm.logFor('walk', 'daily_1')!.afterFeeling, isNull);
+    test(
+      'perasaan setelah aktivitas hanya dari pengguna dan tidak otomatis',
+      () async {
+        final vm = await newVm('a@mail.com');
+        await vm.complete('walk', 'daily_1');
+        expect(vm.logFor('walk', 'daily_1')!.afterFeeling, isNull);
 
-      final id = vm.logFor('walk', 'daily_1')!.id;
-      await vm.saveAfterFeeling(id, feeling: 'calm', note: '  lebih ringan  ');
-      final log = vm.logFor('walk', 'daily_1')!;
-      expect(log.afterFeeling, 'calm');
-      expect(log.afterNote, 'lebih ringan');
-    });
+        final id = vm.logFor('walk', 'daily_1')!.id;
+        await vm.saveAfterFeeling(
+          id,
+          feeling: 'calm',
+          note: '  lebih ringan  ',
+        );
+        final log = vm.logFor('walk', 'daily_1')!;
+        expect(log.afterFeeling, 'calm');
+        expect(log.afterNote, 'lebih ringan');
+      },
+    );
 
-    test('riwayat dan aktivitas tersimpan bertahan setelah dibuka ulang, per akun', () async {
-      final a = await newVm('a@mail.com');
-      await a.complete('walk', 'daily_1');
-      await a.toggleSaved('music');
+    test(
+      'riwayat dan aktivitas tersimpan bertahan setelah dibuka ulang, per akun',
+      () async {
+        final a = await newVm('a@mail.com');
+        await a.complete('walk', 'daily_1');
+        await a.toggleSaved('music');
 
-      final reopened = await newVm('a@mail.com');
-      expect(reopened.statusOf('walk', 'daily_1'), ActivityStatus.done);
-      expect(reopened.isSaved('music'), isTrue);
+        final reopened = await newVm('a@mail.com');
+        expect(reopened.statusOf('walk', 'daily_1'), ActivityStatus.done);
+        expect(reopened.isSaved('music'), isTrue);
 
-      final other = await newVm('b@mail.com');
-      expect(other.logs, isEmpty);
-      expect(other.isSaved('music'), isFalse);
-    });
+        final other = await newVm('b@mail.com');
+        expect(other.logs, isEmpty);
+        expect(other.isSaved('music'), isFalse);
+      },
+    );
 
     test('statistik: jumlah selesai dan aktivitas paling sering', () async {
       final vm = await newVm('a@mail.com');

@@ -9,8 +9,8 @@ class Reminder {
       '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
 
   Reminder copyWith({bool? isEnabled, int? hour, int? minute}) => Reminder(
-        isEnabled: isEnabled ?? this.isEnabled,
-        hour: hour ?? this.hour,
-        minute: minute ?? this.minute,
-      );
+    isEnabled: isEnabled ?? this.isEnabled,
+    hour: hour ?? this.hour,
+    minute: minute ?? this.minute,
+  );
 }

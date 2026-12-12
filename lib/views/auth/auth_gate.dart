@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/daily_checkin_viewmodel.dart';
 import '../../repositories/auth_repository.dart';
@@ -36,10 +39,15 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   /// Mencegah pembersihan sesi berjalan dua kali.
   bool _endingSession = false;
 
+  /// Memeriksa ulang Daily Check-in tepat setelah tengah malam (waktu lokal)
+  /// untuk aplikasi yang dibiarkan terbuka melewati pergantian tanggal.
+  Timer? _midnightTimer;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _scheduleMidnightCheck();
     Future<void>.delayed(_splashDuration, () {
       if (mounted) setState(() => _splashDone = true);
     });
@@ -47,8 +55,20 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _midnightTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  void _scheduleMidnightCheck() {
+    _midnightTimer?.cancel();
+    final now = DateTime.now();
+    final nextMidnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 1);
+    _midnightTimer = Timer(nextMidnight.difference(now), () {
+      if (!mounted) return;
+      _recheckToday();
+      _scheduleMidnightCheck();
+    });
   }
 
   /// Saat aplikasi dibuka kembali (mis. besok harinya), periksa lagi apakah
@@ -56,6 +76,13 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed || !mounted) return;
+    _recheckToday();
+    // Timer bisa tertunda saat aplikasi di latar belakang: pasang ulang.
+    _scheduleMidnightCheck();
+  }
+
+  /// Menyamakan status onboarding harian dengan tanggal lokal saat ini.
+  void _recheckToday() {
     final loggedIn = context.read<AuthViewModel>().isLoggedIn;
     final daily = context.read<DailyCheckinViewModel>();
     if (!loggedIn || !daily.ready) return;
@@ -113,7 +140,9 @@ class _AuthGateState extends State<AuthGate> with WidgetsBindingObserver {
     final loggedIn = auth.isLoggedIn;
 
     // 1. Opening Screen (juga menunggu status onboarding selesai dibaca).
-    if (!_splashDone || !onboarding.loaded || !auth.restored) return const SplashScreen();
+    if (!_splashDone || !onboarding.loaded || !auth.restored) {
+      return const SplashScreen();
+    }
     // 2. Onboarding belum selesai -> onboarding.
     // 3. Belum login -> Login. 4. Belum check-in hari ini -> Check-in harian.
     // 5. Sudah check-in -> Beranda.
@@ -139,10 +168,7 @@ class _Splash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const GradientBackground(
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: LoadingView(),
-      ),
+      child: Scaffold(backgroundColor: Colors.transparent, body: LoadingView()),
     );
   }
 }

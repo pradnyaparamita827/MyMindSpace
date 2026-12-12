@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/routes/app_routes.dart';
 import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_colors.dart';
@@ -53,11 +54,17 @@ class ProfileScreen extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     try {
       await Clipboard.setData(ClipboardData(text: json));
-      messenger.showSnackBar(const SnackBar(
-        content: Text('Data disalin ke clipboard (format JSON). Tempel di aplikasi catatan untuk menyimpannya.'),
-      ));
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Data disalin ke clipboard (format JSON). Tempel di aplikasi catatan untuk menyimpannya.',
+          ),
+        ),
+      );
     } catch (_) {
-      messenger.showSnackBar(const SnackBar(content: Text('Data gagal disalin. Silakan coba lagi.')));
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Data gagal disalin. Silakan coba lagi.')),
+      );
     }
   }
 
@@ -82,7 +89,10 @@ class ProfileScreen extends StatelessWidget {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Tutup')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Tutup'),
+          ),
         ],
       ),
     );
@@ -102,7 +112,8 @@ class ProfileScreen extends StatelessWidget {
     } else if (reminderVm.isScheduled) {
       reminderSubtitle = 'Setiap hari pukul ${reminder.timeString}';
     } else {
-      reminderSubtitle = 'Tersimpan ${reminder.timeString} (notifikasi belum aktif)';
+      reminderSubtitle =
+          'Tersimpan ${reminder.timeString} (notifikasi belum aktif)';
     }
 
     return ListView(
@@ -117,13 +128,24 @@ class ProfileScreen extends StatelessWidget {
             child: Text(
               name.isNotEmpty ? name[0].toUpperCase() : '?',
               style: const TextStyle(
-                  fontSize: 38, color: Colors.white, fontWeight: FontWeight.w800),
+                fontSize: 38,
+                color: Colors.white,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         ),
         const SizedBox(height: 14),
-        Text(name, textAlign: TextAlign.center, style: AppText.h1.copyWith(fontSize: 24)),
-        Text(user?.email ?? '', textAlign: TextAlign.center, style: AppText.bodySoft),
+        Text(
+          name,
+          textAlign: TextAlign.center,
+          style: AppText.h1.copyWith(fontSize: 24),
+        ),
+        Text(
+          user?.email ?? '',
+          textAlign: TextAlign.center,
+          style: AppText.bodySoft,
+        ),
         if (isDemo) ...[
           const SizedBox(height: 16),
           const InfoBanner(

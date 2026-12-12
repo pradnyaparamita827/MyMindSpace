@@ -19,14 +19,14 @@ class ApiReflectionRepository extends ReflectionRepository {
   }
 
   Reflection _fromJson(Map<String, dynamic> m) => Reflection(
-        id: m['id'] as String,
-        questionId: m['questionId'] as String,
-        question: m['question'] as String,
-        answer: m['answer'] as String,
-        dateKey: m['dateKey'] as String,
-        createdAt: ApiClient.parseTime(m['createdAt'])!,
-        updatedAt: ApiClient.parseTime(m['updatedAt'])!,
-      );
+    id: m['id'] as String,
+    questionId: m['questionId'] as String,
+    question: m['question'] as String,
+    answer: m['answer'] as String,
+    dateKey: m['dateKey'] as String,
+    createdAt: ApiClient.parseTime(m['createdAt'])!,
+    updatedAt: ApiClient.parseTime(m['updatedAt'])!,
+  );
 
   @override
   Future<List<Reflection>> getAll() async {
@@ -43,14 +43,18 @@ class ApiReflectionRepository extends ReflectionRepository {
   @override
   Future<void> save(Reflection r) async {
     if (_user == null) throw _noSession;
-    await _api.send('PUT', '/reflections/${ApiClient.id(r.id)}', body: {
-      'questionId': r.questionId,
-      'question': r.question,
-      'answer': r.answer,
-      'dateKey': r.dateKey,
-      'createdAt': ApiClient.time(r.createdAt),
-      'updatedAt': ApiClient.time(r.updatedAt),
-    });
+    await _api.send(
+      'PUT',
+      '/reflections/${ApiClient.id(r.id)}',
+      body: {
+        'questionId': r.questionId,
+        'question': r.question,
+        'answer': r.answer,
+        'dateKey': r.dateKey,
+        'createdAt': ApiClient.time(r.createdAt),
+        'updatedAt': ApiClient.time(r.updatedAt),
+      },
+    );
   }
 
   @override
@@ -70,7 +74,10 @@ class ApiReflectionRepository extends ReflectionRepository {
   Future<void> seedDemo() async {
     if (_user == null) return;
     // Gagal = melempar ApiException; pemanggil (SessionHelper) yang mencatat/menanganinya.
-    await _api.send('POST', '/demo/seed',
-        body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
+    await _api.send(
+      'POST',
+      '/demo/seed',
+      body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes},
+    );
   }
 }

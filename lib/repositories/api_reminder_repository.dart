@@ -40,7 +40,9 @@ class ApiReminderRepository extends ReminderRepository {
       }
     } catch (e) {
       // Server tidak terjangkau: pakai salinan lokal (dicatat, bukan disembunyikan).
-      debugPrint('ApiReminderRepository: pengingat belum bisa dimuat dari server: $e');
+      debugPrint(
+        'ApiReminderRepository: pengingat belum bisa dimuat dari server: $e',
+      );
     }
   }
 
@@ -54,11 +56,11 @@ class ApiReminderRepository extends ReminderRepository {
     if (_user == null) {
       throw const ApiException(401, 'Sesi berakhir. Silakan masuk lagi.');
     }
-    await _api.send('PUT', '/reminder', body: {
-      'isEnabled': r.isEnabled,
-      'hour': r.hour,
-      'minute': r.minute,
-    });
+    await _api.send(
+      'PUT',
+      '/reminder',
+      body: {'isEnabled': r.isEnabled, 'hour': r.hour, 'minute': r.minute},
+    );
     _current = r;
     try {
       await super.save(r);

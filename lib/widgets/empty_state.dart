@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
 
@@ -49,7 +50,9 @@ class EmptyState extends StatelessWidget {
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: 20),
               ElevatedButton(
-                style: ElevatedButton.styleFrom(minimumSize: const Size(180, 48)),
+                style: ElevatedButton.styleFrom(
+                  minimumSize: const Size(180, 48),
+                ),
                 onPressed: onAction,
                 child: Text(actionLabel!),
               ),

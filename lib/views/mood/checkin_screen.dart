@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/constants/triggers.dart';
 import '../../core/routes/app_routes.dart';
@@ -135,14 +136,19 @@ class _CheckinScreenState extends State<CheckinScreen> {
     // Validasi sebelum menyimpan.
     setState(() => _attempted = true);
     if (_emotions.isEmpty || _triggers.isEmpty) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(_emotions.isEmpty
-            ? 'Pilih minimal satu perasaan dulu ya.'
-            : 'Pilih minimal satu hal yang terkait dengan perasaanmu.'),
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            _emotions.isEmpty
+                ? 'Pilih minimal satu perasaan dulu ya.'
+                : 'Pilih minimal satu hal yang terkait dengan perasaanmu.',
+          ),
+        ),
+      );
       return;
     }
-    final isUpdate = widget.editing != null || (_type == 'daily' && vm.todayDaily != null);
+    final isUpdate =
+        widget.editing != null || (_type == 'daily' && vm.todayDaily != null);
     setState(() => _saving = true);
 
     final error = await vm.saveEntry(
@@ -160,24 +166,30 @@ class _CheckinScreenState extends State<CheckinScreen> {
       messenger.showSnackBar(SnackBar(content: Text(error)));
       return;
     }
-    messenger.showSnackBar(SnackBar(
-      content: Text(isUpdate
-          ? 'Perubahan check-in berhasil disimpan.'
-          : 'Check-in tersimpan. Terima kasih sudah meluangkan waktu untuk dirimu.'),
-    ));
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          isUpdate ? 'Perubahan check-in berhasil disimpan.' : 'Check-in tersimpan. Terima kasih sudah meluangkan waktu untuk dirimu.',
+        ),
+      ),
+    );
     final saved = vm.lastSaved;
     if (widget.editing != null) {
       navigator.pop();
     } else if (widget.onboarding) {
       // AuthGate mengarahkan ke Beranda; halaman feedback tampil di atasnya.
-      if (saved != null) navigator.pushNamed(AppRoutes.moodFeedback, arguments: saved.id);
+      if (saved != null) {
+        navigator.pushNamed(AppRoutes.moodFeedback, arguments: saved.id);
+      }
       daily.markDone();
     } else {
       if (_type == 'daily') daily.markDone();
       if (_type == 'quick') setState(_clearForm);
       nav.go(0);
       // Feedback emosional + rekomendasi aktivitas untuk check-in yang baru disimpan.
-      if (saved != null) navigator.pushNamed(AppRoutes.moodFeedback, arguments: saved.id);
+      if (saved != null) {
+        navigator.pushNamed(AppRoutes.moodFeedback, arguments: saved.id);
+      }
     }
   }
 
@@ -188,22 +200,27 @@ class _CheckinScreenState extends State<CheckinScreen> {
     final isOnboarding = widget.onboarding;
     final hasDaily = mood.todayDaily != null;
     if (!isEditing) _syncWithDaily(mood.todayDaily);
-    final userName = context.select<AuthViewModel, String>((a) => a.user?.name ?? '');
+    final userName = context.select<AuthViewModel, String>(
+      (a) => a.user?.name ?? '',
+    );
 
     final hint = _type == 'daily'
         ? (hasDaily
-            ? 'Kamu sudah check-in harian hari ini. Ubah bila perasaanmu berubah, lalu simpan perubahan.'
-            : 'Catatan utama perasaanmu hari ini (satu kali per hari).')
+              ? 'Kamu sudah check-in harian hari ini. Ubah bila perasaanmu berubah, lalu simpan perubahan.'
+              : 'Catatan utama perasaanmu hari ini (satu kali per hari).')
         : 'Check-in tambahan yang bisa kamu buat kapan saja.';
 
     final buttonLabel = isEditing
         ? 'Simpan perubahan'
         : (isOnboarding
-            ? 'Simpan dan lanjut ke Beranda'
-            : (_type == 'daily' && hasDaily ? 'Simpan perubahan' : 'Simpan check-in'));
+              ? 'Simpan dan lanjut ke Beranda'
+              : (_type == 'daily' && hasDaily
+                    ? 'Simpan perubahan'
+                    : 'Simpan check-in'));
 
-    final selectedLabels =
-        _emotions.map((id) => Emotions.byId(id).label).toList();
+    final selectedLabels = _emotions
+        .map((id) => Emotions.byId(id).label)
+        .toList();
 
     final content = ListView(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
@@ -233,11 +250,11 @@ class _CheckinScreenState extends State<CheckinScreen> {
               ),
             )
           else
-          SegmentedPills(
-            labels: const ['Check-in harian', 'Check-in cepat'],
-            selectedIndex: _type == 'daily' ? 0 : 1,
-            onChanged: (i) => _setType(i == 0 ? 'daily' : 'quick'),
-          ),
+            SegmentedPills(
+              labels: const ['Check-in harian', 'Check-in cepat'],
+              selectedIndex: _type == 'daily' ? 0 : 1,
+              onChanged: (i) => _setType(i == 0 ? 'daily' : 'quick'),
+            ),
           if (!isOnboarding) ...[
             const SizedBox(height: 8),
             Padding(
@@ -271,8 +288,13 @@ class _CheckinScreenState extends State<CheckinScreen> {
         ),
         if (_attempted && _emotions.isEmpty) ...[
           const SizedBox(height: 8),
-          Text('Pilih minimal satu perasaan.',
-              style: AppText.caption.copyWith(color: AppColors.error, fontWeight: FontWeight.w700)),
+          Text(
+            'Pilih minimal satu perasaan.',
+            style: AppText.caption.copyWith(
+              color: AppColors.error,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
         const SizedBox(height: 12),
         AnimatedSwitcher(
@@ -313,15 +335,28 @@ class _CheckinScreenState extends State<CheckinScreen> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text('${_intensity.round()}',
-                      style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1)),
-                  Text(' / 5', style: AppText.bodySoft.copyWith(fontWeight: FontWeight.w700)),
+                  Text(
+                    '${_intensity.round()}',
+                    style: const TextStyle(
+                      fontSize: 34,
+                      fontWeight: FontWeight.w800,
+                      height: 1,
+                    ),
+                  ),
+                  Text(
+                    ' / 5',
+                    style: AppText.bodySoft.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       intensityLabels[_intensity.round() - 1],
                       style: const TextStyle(
-                          fontWeight: FontWeight.w800, color: AppColors.primaryDark),
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.primaryDark,
+                      ),
                     ),
                   ),
                 ],
@@ -336,7 +371,8 @@ class _CheckinScreenState extends State<CheckinScreen> {
                         level: level,
                         label: intensityLabels[level - 1],
                         selected: _intensity.round() == level,
-                        onTap: () => setState(() => _intensity = level.toDouble()),
+                        onTap: () =>
+                            setState(() => _intensity = level.toDouble()),
                       ),
                     ),
                 ],
@@ -381,8 +417,13 @@ class _CheckinScreenState extends State<CheckinScreen> {
         ),
         if (_attempted && _triggers.isEmpty) ...[
           const SizedBox(height: 8),
-          Text('Pilih minimal satu hal yang terkait.',
-              style: AppText.caption.copyWith(color: AppColors.error, fontWeight: FontWeight.w700)),
+          Text(
+            'Pilih minimal satu hal yang terkait.',
+            style: AppText.caption.copyWith(
+              color: AppColors.error,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
         const SectionTitle('4. Catatan (opsional)'),
         TextField(
@@ -390,7 +431,9 @@ class _CheckinScreenState extends State<CheckinScreen> {
           maxLines: 3,
           maxLength: 500,
           textCapitalization: TextCapitalization.sentences,
-          decoration: const InputDecoration(hintText: 'Tulis catatan singkat...'),
+          decoration: const InputDecoration(
+            hintText: 'Tulis catatan singkat...',
+          ),
         ),
         const SizedBox(height: 12),
         LoadingButton(label: buttonLabel, loading: _saving, onPressed: _save),
@@ -439,7 +482,9 @@ class _IntensityOption extends StatelessWidget {
                 shape: BoxShape.circle,
                 color: selected ? AppColors.primary : Colors.white,
                 border: Border.all(
-                  color: selected ? AppColors.primary : AppColors.inkSoft.withAlpha(120),
+                  color: selected
+                      ? AppColors.primary
+                      : AppColors.inkSoft.withAlpha(120),
                   width: 2,
                 ),
               ),

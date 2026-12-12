@@ -2,6 +2,7 @@
 // Tidak butuh PostgreSQL. Yang diuji: routing, token, validasi, urutan parameter SQL,
 // bentuk JSON, dan penanganan error. (Isi SQL diuji nyata hanya di PostgreSQL asli.)
 process.env.JWT_SECRET = 'rahasia-untuk-pengujian-saja-1234567890';
+process.env.ENABLE_DEMO_ACCOUNT = 'true'; // agar fitur data contoh tetap bisa diuji
 
 const path = require('path');
 

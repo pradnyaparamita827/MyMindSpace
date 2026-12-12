@@ -66,6 +66,9 @@ class ApiAuthRepository extends AuthRepository {
     Map<String, dynamic>? body,
     String? token,
   }) async {
+    final configProblem = ApiConfig.configProblem;
+    if (configProblem != null) throw AuthException(configProblem);
+
     final request = http.Request(method, Uri.parse('${ApiConfig.baseUrl}$path'))
       ..headers['Content-Type'] = 'application/json';
     if (token != null) request.headers['Authorization'] = 'Bearer $token';
@@ -88,7 +91,9 @@ class ApiAuthRepository extends AuthRepository {
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is Map<String, dynamic>) data = decoded;
     } on FormatException catch (e) {
-      debugPrint('ApiAuthRepository: respons ${response.statusCode} bukan JSON: ${e.message}');
+      debugPrint(
+        'ApiAuthRepository: respons ${response.statusCode} bukan JSON: ${e.message}',
+      );
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) return data;
@@ -120,7 +125,8 @@ class ApiAuthRepository extends AuthRepository {
       return _parseUser(data);
     } on _ApiException catch (e) {
       if (e.status == 401) {
-        await TokenStore.instance.clear(); // token kedaluwarsa / sudah di-logout / akun dihapus
+        await TokenStore.instance
+            .clear(); // token kedaluwarsa / sudah di-logout / akun dihapus
         return null;
       }
       rethrow;
@@ -131,21 +137,26 @@ class ApiAuthRepository extends AuthRepository {
 
   @override
   Future<AppUser> login(String email, String password) async {
-    final data = await _request('POST', '/auth/login', body: {
-      'email': email.trim().toLowerCase(),
-      'password': password,
-    });
+    final data = await _request(
+      'POST',
+      '/auth/login',
+      body: {'email': email.trim().toLowerCase(), 'password': password},
+    );
     await _saveToken(data['token'] as String);
     return _parseUser(data);
   }
 
   @override
   Future<AppUser> register(String name, String email, String password) async {
-    final data = await _request('POST', '/auth/register', body: {
-      'name': name.trim(),
-      'email': email.trim().toLowerCase(),
-      'password': password,
-    });
+    final data = await _request(
+      'POST',
+      '/auth/register',
+      body: {
+        'name': name.trim(),
+        'email': email.trim().toLowerCase(),
+        'password': password,
+      },
+    );
     await _saveToken(data['token'] as String);
     return _parseUser(data);
   }
@@ -184,7 +195,9 @@ class ApiAuthRepository extends AuthRepository {
       try {
         await _request('POST', '/auth/logout', token: token);
       } on AuthException catch (e) {
-        debugPrint('ApiAuthRepository: token belum bisa dibatalkan di server: ${e.message}');
+        debugPrint(
+          'ApiAuthRepository: token belum bisa dibatalkan di server: ${e.message}',
+        );
       }
     }
     await TokenStore.instance.clear();

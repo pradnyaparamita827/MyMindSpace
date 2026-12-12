@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/constants/emotions.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
@@ -16,7 +17,9 @@ class MoodTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final first = Emotions.byId(entry.emotions.first);
-    final title = entry.emotions.map((id) => Emotions.byId(id).label).join(' & ');
+    final title = entry.emotions
+        .map((id) => Emotions.byId(id).label)
+        .join(' & ');
     final type = entry.isDaily ? 'Harian' : 'Cepat';
     return SoftCard(
       onTap: onTap,

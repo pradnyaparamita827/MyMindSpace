@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_text.dart';
@@ -28,7 +29,9 @@ class _JournalListScreenState extends State<JournalListScreen> {
   @override
   void initState() {
     super.initState();
-    _searchCtrl = TextEditingController(text: context.read<JournalViewModel>().query);
+    _searchCtrl = TextEditingController(
+      text: context.read<JournalViewModel>().query,
+    );
   }
 
   @override
@@ -117,7 +120,10 @@ class _JournalListScreenState extends State<JournalListScreen> {
               padding: const EdgeInsets.fromLTRB(4, 14, 0, 8),
               child: Text(
                 AppDateUtils.relativeDay(groups[key]!.first.createdAt),
-                style: AppText.caption.copyWith(fontWeight: FontWeight.w800, fontSize: 13),
+                style: AppText.caption.copyWith(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 13,
+                ),
               ),
             ),
             for (final j in groups[key]!)
@@ -185,9 +191,11 @@ class _JournalListScreenState extends State<JournalListScreen> {
                     children: [
                       ActionChip(
                         avatar: const Icon(Icons.event, size: 18),
-                        label: Text(vm.filterDate == null
-                            ? 'Semua tanggal'
-                            : AppDateUtils.formatFull(vm.filterDate!)),
+                        label: Text(
+                          vm.filterDate == null
+                              ? 'Semua tanggal'
+                              : AppDateUtils.formatFull(vm.filterDate!),
+                        ),
                         onPressed: _pickDate,
                       ),
                       if (vm.filterDate != null)
@@ -230,8 +238,12 @@ class _JournalCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(journal.title,
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.title.copyWith(fontSize: 17)),
+                child: Text(
+                  journal.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.title.copyWith(fontSize: 17),
+                ),
               ),
               PopupMenuButton<String>(
                 tooltip: 'Opsi jurnal',
@@ -249,8 +261,12 @@ class _JournalCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(right: 12),
-            child: Text(journal.content,
-                maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.body),
+            child: Text(
+              journal.content,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: AppText.body,
+            ),
           ),
           const SizedBox(height: 10),
           Wrap(
@@ -261,29 +277,52 @@ class _JournalCard extends StatelessWidget {
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.schedule, size: 14, color: AppColors.inkSoft),
+                  const Icon(
+                    Icons.schedule,
+                    size: 14,
+                    color: AppColors.inkSoft,
+                  ),
                   const SizedBox(width: 4),
-                  Text(AppDateUtils.formatTime(journal.createdAt), style: AppText.caption),
+                  Text(
+                    AppDateUtils.formatTime(journal.createdAt),
+                    style: AppText.caption,
+                  ),
                 ],
               ),
               if (journal.activityLogId != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.spa_outlined, size: 14, color: AppColors.primaryDark),
+                    const Icon(
+                      Icons.spa_outlined,
+                      size: 14,
+                      color: AppColors.primaryDark,
+                    ),
                     const SizedBox(width: 2),
-                    Text('Terkait aktivitas',
-                        style: AppText.caption.copyWith(color: AppColors.primaryDark)),
+                    Text(
+                      'Terkait aktivitas',
+                      style: AppText.caption.copyWith(
+                        color: AppColors.primaryDark,
+                      ),
+                    ),
                   ],
                 ),
               if (journal.moodEntryId != null)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.link, size: 14, color: AppColors.primaryDark),
+                    const Icon(
+                      Icons.link,
+                      size: 14,
+                      color: AppColors.primaryDark,
+                    ),
                     const SizedBox(width: 2),
-                    Text('Terhubung dengan check-in',
-                        style: AppText.caption.copyWith(color: AppColors.primaryDark)),
+                    Text(
+                      'Terhubung dengan check-in',
+                      style: AppText.caption.copyWith(
+                        color: AppColors.primaryDark,
+                      ),
+                    ),
                   ],
                 ),
             ],

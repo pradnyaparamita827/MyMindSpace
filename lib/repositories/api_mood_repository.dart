@@ -30,16 +30,16 @@ class ApiMoodRepository extends MoodRepository {
   }
 
   MoodEntry _fromJson(Map<String, dynamic> m) => MoodEntry(
-        id: m['id'] as String,
-        entryType: m['type'] as String,
-        emotions: List<String>.from(m['emotions'] as List),
-        intensity: m['intensity'] as int,
-        triggers: List<String>.from(m['triggers'] as List),
-        note: m['note'] as String?,
-        dateKey: m['dateKey'] as String,
-        createdAt: ApiClient.parseTime(m['createdAt'])!,
-        updatedAt: ApiClient.parseTime(m['updatedAt'])!,
-      );
+    id: m['id'] as String,
+    entryType: m['type'] as String,
+    emotions: List<String>.from(m['emotions'] as List),
+    intensity: m['intensity'] as int,
+    triggers: List<String>.from(m['triggers'] as List),
+    note: m['note'] as String?,
+    dateKey: m['dateKey'] as String,
+    createdAt: ApiClient.parseTime(m['createdAt'])!,
+    updatedAt: ApiClient.parseTime(m['updatedAt'])!,
+  );
 
   @override
   Future<List<MoodEntry>> getAll() async {
@@ -58,16 +58,20 @@ class ApiMoodRepository extends MoodRepository {
   @override
   Future<void> save(MoodEntry entry) async {
     if (_user == null) throw _noSession;
-    await _api.send('PUT', '/moods/${ApiClient.id(entry.id)}', body: {
-      'type': entry.entryType,
-      'emotions': entry.emotions,
-      'intensity': entry.intensity,
-      'triggers': entry.triggers,
-      'note': entry.note,
-      'dateKey': entry.dateKey,
-      'createdAt': ApiClient.time(entry.createdAt),
-      'updatedAt': ApiClient.time(entry.updatedAt),
-    });
+    await _api.send(
+      'PUT',
+      '/moods/${ApiClient.id(entry.id)}',
+      body: {
+        'type': entry.entryType,
+        'emotions': entry.emotions,
+        'intensity': entry.intensity,
+        'triggers': entry.triggers,
+        'note': entry.note,
+        'dateKey': entry.dateKey,
+        'createdAt': ApiClient.time(entry.createdAt),
+        'updatedAt': ApiClient.time(entry.updatedAt),
+      },
+    );
   }
 
   @override
@@ -88,7 +92,10 @@ class ApiMoodRepository extends MoodRepository {
   Future<void> seedDemo() async {
     if (_user == null) return;
     // Gagal = melempar ApiException; pemanggil (SessionHelper) yang mencatat/menanganinya.
-    await _api.send('POST', '/demo/seed',
-        body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes});
+    await _api.send(
+      'POST',
+      '/demo/seed',
+      body: {'tzOffsetMinutes': ApiClient.tzOffsetMinutes},
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
 import '../core/utils/date_utils.dart';
@@ -55,7 +56,8 @@ class _IdDateDialogState extends State<_IdDateDialog> {
             focusedDay: _focused,
             startingDayOfWeek: StartingDayOfWeek.monday,
             availableCalendarFormats: const {CalendarFormat.month: 'Bulan'},
-            selectedDayPredicate: (d) => _selected != null && isSameDay(d, _selected),
+            selectedDayPredicate: (d) =>
+                _selected != null && isSameDay(d, _selected),
             onDaySelected: (selected, focused) => setState(() {
               _selected = selected;
               _focused = focused;
@@ -66,14 +68,20 @@ class _IdDateDialogState extends State<_IdDateDialog> {
             headerStyle: const HeaderStyle(
               formatButtonVisible: false,
               titleCentered: true,
-              titleTextStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+              titleTextStyle: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+              ),
             ),
             calendarStyle: const CalendarStyle(
               todayDecoration: BoxDecoration(
                 color: AppColors.primarySoft,
                 shape: BoxShape.circle,
               ),
-              todayTextStyle: TextStyle(fontWeight: FontWeight.w800, color: AppColors.ink),
+              todayTextStyle: TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+              ),
               selectedDecoration: BoxDecoration(
                 color: AppColors.primary,
                 shape: BoxShape.circle,
@@ -90,7 +98,8 @@ class _IdDateDialogState extends State<_IdDateDialog> {
         TextButton(
           onPressed: _selected == null
               ? null
-              : () => Navigator.pop(context, AppDateUtils.startOfDay(_selected!)),
+              : () =>
+                    Navigator.pop(context, AppDateUtils.startOfDay(_selected!)),
           child: const Text('Pilih'),
         ),
       ],
@@ -167,7 +176,8 @@ class _IdTimeDialogState extends State<_IdTimeDialog> {
           child: const Text('Batal'),
         ),
         TextButton(
-          onPressed: () => Navigator.pop(context, TimeOfDay(hour: _hour, minute: _minute)),
+          onPressed: () =>
+              Navigator.pop(context, TimeOfDay(hour: _hour, minute: _minute)),
           child: const Text('Pilih'),
         ),
       ],

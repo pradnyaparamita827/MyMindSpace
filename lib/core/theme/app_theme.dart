@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import 'app_colors.dart';
 import 'app_dimens.dart';
 
@@ -36,16 +37,17 @@ class AppTheme {
   }
 
   static ThemeData get light {
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      secondary: AppColors.peach,
-      onSurface: AppColors.ink,
-      error: AppColors.error,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: AppColors.primary,
+          onPrimary: Colors.white,
+          secondary: AppColors.peach,
+          onSurface: AppColors.ink,
+          error: AppColors.error,
+        );
 
     final base = ThemeData(
       useMaterial3: true,
@@ -81,7 +83,10 @@ class AppTheme {
           minimumSize: const Size.fromHeight(AppDimens.buttonHeight),
           elevation: 0,
           shape: const StadiumBorder(),
-          textStyle: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w800),
+          textStyle: GoogleFonts.nunito(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -90,7 +95,10 @@ class AppTheme {
           minimumSize: const Size.fromHeight(AppDimens.buttonHeight),
           shape: const StadiumBorder(),
           side: const BorderSide(color: AppColors.ink, width: 1.2),
-          textStyle: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w700),
+          textStyle: GoogleFonts.nunito(
+            fontSize: 16,
+            fontWeight: FontWeight.w700,
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -102,7 +110,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: 16,
+        ),
         hintStyle: const TextStyle(color: AppColors.inkSoft),
         prefixIconColor: AppColors.inkSoft,
         suffixIconColor: AppColors.inkSoft,
@@ -129,12 +140,17 @@ class AppTheme {
         checkmarkColor: AppColors.primary,
         side: BorderSide.none,
         shape: const StadiumBorder(),
-        labelStyle: GoogleFonts.nunito(fontWeight: FontWeight.w700, color: AppColors.ink),
+        labelStyle: GoogleFonts.nunito(
+          fontWeight: FontWeight.w700,
+          color: AppColors.ink,
+        ),
       ),
-      progressIndicatorTheme:
-          const ProgressIndicatorThemeData(color: AppColors.primary),
-      textSelectionTheme:
-          const TextSelectionThemeData(cursorColor: AppColors.primary),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.primary,
+      ),
+      textSelectionTheme: const TextSelectionThemeData(
+        cursorColor: AppColors.primary,
+      ),
       sliderTheme: SliderThemeData(
         activeTrackColor: AppColors.primary,
         inactiveTrackColor: AppColors.primary.withAlpha(50),
@@ -144,7 +160,10 @@ class AppTheme {
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
         backgroundColor: AppColors.ink,
-        contentTextStyle: GoogleFonts.nunito(color: Colors.white, fontWeight: FontWeight.w600),
+        contentTextStyle: GoogleFonts.nunito(
+          color: Colors.white,
+          fontWeight: FontWeight.w600,
+        ),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       ),
       navigationBarTheme: NavigationBarThemeData(

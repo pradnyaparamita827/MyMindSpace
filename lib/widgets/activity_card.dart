@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_dimens.dart';
 import '../core/theme/app_text.dart';
@@ -7,7 +8,11 @@ import '../models/activity.dart';
 /// Ilustrasi aktivitas dari aset lokal (tersedia offline).
 /// Jika aset belum terdaftar di pubspec.yaml, tampil ikon pengganti (tidak crash).
 class ActivityIllustration extends StatelessWidget {
-  const ActivityIllustration({super.key, required this.activity, this.size = 100});
+  const ActivityIllustration({
+    super.key,
+    required this.activity,
+    this.size = 100,
+  });
 
   final Activity activity;
   final double size;
@@ -23,8 +28,15 @@ class ActivityIllustration extends StatelessWidget {
       errorBuilder: (context, error, stack) => Container(
         width: size * 0.8,
         height: size * 0.8,
-        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-        child: Icon(Icons.spa_outlined, size: size * 0.4, color: AppColors.primary),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          Icons.spa_outlined,
+          size: size * 0.4,
+          color: AppColors.primary,
+        ),
       ),
     );
   }
@@ -58,7 +70,11 @@ class ActivityCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: shape,
           boxShadow: const [
-            BoxShadow(color: Color(0x14000000), blurRadius: 16, offset: Offset(0, 6)),
+            BoxShadow(
+              color: Color(0x14000000),
+              blurRadius: 16,
+              offset: Offset(0, 6),
+            ),
           ],
         ),
         child: Material(
@@ -77,14 +93,27 @@ class ActivityCard extends StatelessWidget {
                     width: double.infinity,
                     child: Stack(
                       children: [
-                        Center(child: ActivityIllustration(activity: activity, size: 100)),
+                        Center(
+                          child: ActivityIllustration(
+                            activity: activity,
+                            size: 100,
+                          ),
+                        ),
                         if (status != ActivityStatus.notTried)
-                          Positioned(top: 0, left: 0, child: _StatusBadge(status: status)),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            child: _StatusBadge(status: status),
+                          ),
                         if (saved)
                           const Positioned(
                             top: 0,
                             right: 0,
-                            child: Icon(Icons.bookmark, size: 20, color: AppColors.primaryDark),
+                            child: Icon(
+                              Icons.bookmark,
+                              size: 20,
+                              color: AppColors.primaryDark,
+                            ),
                           ),
                       ],
                     ),
@@ -107,19 +136,32 @@ class ActivityCard extends StatelessWidget {
                   ),
                   Row(
                     children: [
-                      const Icon(Icons.timer_outlined, size: 15, color: AppColors.ink),
+                      const Icon(
+                        Icons.timer_outlined,
+                        size: 15,
+                        color: AppColors.ink,
+                      ),
                       const SizedBox(width: 4),
-                      Text('${activity.minutes} mnt',
-                          style: AppText.caption.copyWith(
-                              color: AppColors.ink, fontWeight: FontWeight.w700)),
+                      Text(
+                        '${activity.minutes} mnt',
+                        style: AppText.caption.copyWith(
+                          color: AppColors.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                       const Spacer(),
                       Container(
                         width: 28,
                         height: 28,
                         decoration: const BoxDecoration(
-                            color: Colors.white, shape: BoxShape.circle),
-                        child: const Icon(Icons.arrow_forward_rounded,
-                            size: 16, color: AppColors.ink),
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.arrow_forward_rounded,
+                          size: 16,
+                          color: AppColors.ink,
+                        ),
                       ),
                     ],
                   ),
@@ -149,15 +191,20 @@ class _StatusBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(done ? Icons.check_circle : Icons.play_circle_fill,
-              size: 13, color: done ? AppColors.success : AppColors.warning),
+          Icon(
+            done ? Icons.check_circle : Icons.play_circle_fill,
+            size: 13,
+            color: done ? AppColors.success : AppColors.warning,
+          ),
           const SizedBox(width: 3),
-          Text(status.label,
-              style: TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w800,
-                color: done ? AppColors.success : AppColors.warning,
-              )),
+          Text(
+            status.label,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              color: done ? AppColors.success : AppColors.warning,
+            ),
+          ),
         ],
       ),
     );
@@ -183,8 +230,9 @@ class ActivityGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     // Bagian tetap (ilustrasi + padding) 132, bagian teks 120 yang ikut membesar
     // bila pengguna memperbesar ukuran huruf di perangkat.
-    final textScale =
-        (MediaQuery.textScalerOf(context).scale(10) / 10).clamp(1.0, 1.6).toDouble();
+    final textScale = (MediaQuery.textScalerOf(context).scale(10) / 10)
+        .clamp(1.0, 1.6)
+        .toDouble();
     return GridView.builder(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),

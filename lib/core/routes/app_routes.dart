@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../views/activity/activity_detail_screen.dart';
 import '../../views/auth/auth_gate.dart';
 import '../../views/auth/forgot_password_screen.dart';
@@ -17,7 +18,8 @@ class AppRoutes {
   static const root = '/';
   static const register = '/register';
   static const forgotPassword = '/forgot-password';
-  static const activityDetail = '/activity-detail'; // argumen: ActivityDetailArgs
+  static const activityDetail =
+      '/activity-detail'; // argumen: ActivityDetailArgs
   static const moodFeedback = '/mood-feedback'; // argumen: String entryId
   static const onboarding = '/onboarding'; // dibuka ulang dari Profil
   static const history = '/history';
@@ -44,7 +46,9 @@ class AppRoutes {
         page = const HistoryScreen();
         break;
       case activityDetail:
-        page = ActivityDetailScreen(args: settings.arguments as ActivityDetailArgs);
+        page = ActivityDetailScreen(
+          args: settings.arguments as ActivityDetailArgs,
+        );
         break;
       case moodFeedback:
         page = MoodFeedbackScreen(entryId: settings.arguments as String);

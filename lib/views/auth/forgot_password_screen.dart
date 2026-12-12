@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_text.dart';
 import '../../core/utils/validators.dart';
 import '../../repositories/auth_repository.dart';
@@ -57,8 +58,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             children: [
               const PageHeading(light: 'Atur ulang', bold: 'password'),
               const SizedBox(height: 8),
-              const Text(
-                'Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru.',
+              Text(
+                AuthRepository.supportsPasswordReset
+                    ? 'Masukkan email akunmu. Kami akan mengirim tautan untuk membuat password baru.'
+                    : 'Atur ulang password lewat email belum tersedia di versi ini.',
                 style: AppText.bodySoft,
               ),
               if (!AuthRepository.supportsPasswordReset) ...[
@@ -66,8 +69,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const InfoBanner(
                   title: 'Belum tersedia',
                   message:
-                      'Pengiriman email reset akan aktif setelah layanan akun online terhubung. '
-                      'Untuk akun demo, password-nya adalah 123456.',
+                      'Pengiriman email reset akan aktif setelah server memiliki layanan email. '
+                      'Sementara itu, jika lupa password, silakan buat akun baru.',
                   kind: BannerKind.warning,
                 ),
               ],
@@ -90,7 +93,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               if (_sent) ...[
                 const SizedBox(height: 12),
                 const InfoBanner(
-                  message: 'Tautan reset sudah dikirim. Cek kotak masuk emailmu.',
+                  message:
+                      'Tautan reset sudah dikirim. Cek kotak masuk emailmu.',
                   kind: BannerKind.success,
                 ),
               ],

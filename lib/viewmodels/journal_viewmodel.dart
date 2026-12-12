@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../core/utils/date_utils.dart';
 import '../models/journal.dart';
@@ -56,6 +57,7 @@ class JournalViewModel extends ChangeNotifier {
     _filterDate = null;
     notifyListeners();
   }
+
   bool get loading => _loading;
   String? get error => _error;
 
@@ -78,7 +80,9 @@ class JournalViewModel extends ChangeNotifier {
     if (t.isEmpty) return 'Judul wajib diisi.';
     if (t.length > 100) return 'Judul maksimal 100 karakter.';
     if (content.trim().isEmpty) return 'Tulis sesuatu di jurnalmu dulu ya.';
-    if (content.length > 10000) return 'Jurnal terlalu panjang (maksimal 10.000 karakter).';
+    if (content.length > 10000) {
+      return 'Jurnal terlalu panjang (maksimal 10.000 karakter).';
+    }
     return null;
   }
 
@@ -92,15 +96,17 @@ class JournalViewModel extends ChangeNotifier {
     if (error != null) return error;
     final now = DateTime.now();
     try {
-      await _repo.save(Journal(
-        id: 'journal_${now.microsecondsSinceEpoch}_${_idSeq++}',
-        title: title.trim(),
-        content: content.trim(),
-        moodEntryId: moodEntryId,
-        activityLogId: activityLogId,
-        createdAt: now,
-        updatedAt: now,
-      ));
+      await _repo.save(
+        Journal(
+          id: 'journal_${now.microsecondsSinceEpoch}_${_idSeq++}',
+          title: title.trim(),
+          content: content.trim(),
+          moodEntryId: moodEntryId,
+          activityLogId: activityLogId,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
       await load();
       return null;
     } catch (e) {
@@ -108,19 +114,25 @@ class JournalViewModel extends ChangeNotifier {
     }
   }
 
-  Future<String?> update(Journal old, {required String title, required String content}) async {
+  Future<String?> update(
+    Journal old, {
+    required String title,
+    required String content,
+  }) async {
     final error = _validate(title, content);
     if (error != null) return error;
     try {
-      await _repo.save(Journal(
-        id: old.id,
-        title: title.trim(),
-        content: content.trim(),
-        moodEntryId: old.moodEntryId,
-        activityLogId: old.activityLogId,
-        createdAt: old.createdAt,
-        updatedAt: DateTime.now(),
-      ));
+      await _repo.save(
+        Journal(
+          id: old.id,
+          title: title.trim(),
+          content: content.trim(),
+          moodEntryId: old.moodEntryId,
+          activityLogId: old.activityLogId,
+          createdAt: old.createdAt,
+          updatedAt: DateTime.now(),
+        ),
+      );
       await load();
       return null;
     } catch (e) {

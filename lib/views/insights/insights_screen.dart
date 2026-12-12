@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/activity_data.dart';
 import '../../core/constants/emotions.dart';
 import '../../core/constants/triggers.dart';
@@ -35,7 +36,9 @@ class InsightsScreen extends StatelessWidget {
     final vm = context.watch<InsightsViewModel>();
 
     if (mood.loading) return const LoadingView();
-    if (mood.error != null) return ErrorState(message: mood.error!, onRetry: mood.load);
+    if (mood.error != null) {
+      return ErrorState(message: mood.error!, onRetry: mood.load);
+    }
 
     final data = vm.build(mood.entries);
     final periodText = vm.days == 7 ? '7 hari' : '30 hari';
@@ -179,7 +182,9 @@ class _SummaryGrid extends StatelessWidget {
               color: AppColors.butter,
               textColor: AppColors.ink,
               title: 'Rata-rata',
-              value: data.average == null ? '-' : data.average!.toStringAsFixed(1),
+              value: data.average == null
+                  ? '-'
+                  : data.average!.toStringAsFixed(1),
               caption: 'intensitas (1-5)',
             ),
           ),
@@ -228,21 +233,33 @@ class _Tile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title,
-              style: TextStyle(color: textColor, fontWeight: FontWeight.w700, fontSize: 12)),
+          Text(
+            title,
+            style: TextStyle(
+              color: textColor,
+              fontWeight: FontWeight.w700,
+              fontSize: 12,
+            ),
+          ),
           const SizedBox(height: 10),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
-            child: Text(value,
-                style: TextStyle(
-                    color: textColor,
-                    fontSize: small ? 20 : 30,
-                    fontWeight: FontWeight.w800,
-                    height: 1.1)),
+            child: Text(
+              value,
+              style: TextStyle(
+                color: textColor,
+                fontSize: small ? 20 : 30,
+                fontWeight: FontWeight.w800,
+                height: 1.1,
+              ),
+            ),
           ),
           const SizedBox(height: 2),
-          Text(caption, style: TextStyle(color: textColor.withAlpha(220), fontSize: 11)),
+          Text(
+            caption,
+            style: TextStyle(color: textColor.withAlpha(220), fontSize: 11),
+          ),
         ],
       ),
     );
@@ -258,7 +275,8 @@ class _IntensityLineChart extends StatelessWidget {
     final n = data.daily.length;
     final spots = <FlSpot>[
       for (var i = 0; i < n; i++)
-        if (data.daily[i].average != null) FlSpot(i.toDouble(), data.daily[i].average!),
+        if (data.daily[i].average != null)
+          FlSpot(i.toDouble(), data.daily[i].average!),
     ];
     const labelStyle = TextStyle(fontSize: 11, color: AppColors.inkSoft);
 
@@ -268,8 +286,13 @@ class _IntensityLineChart extends StatelessWidget {
       final show = n <= 7 || i % 5 == 0 || i == n - 1;
       if (!show) return const SizedBox.shrink();
       final d = data.daily[i].day;
-      final text = n <= 7 ? AppDateUtils.formatWeekdayShort(d) : '${d.day}/${d.month}';
-      return SideTitleWidget(meta: meta, child: Text(text, style: labelStyle));
+      final text = n <= 7
+          ? AppDateUtils.formatWeekdayShort(d)
+          : '${d.day}/${d.month}';
+      return SideTitleWidget(
+        meta: meta,
+        child: Text(text, style: labelStyle),
+      );
     }
 
     return LineChart(
@@ -285,8 +308,12 @@ class _IntensityLineChart extends StatelessWidget {
         ),
         borderData: FlBorderData(show: false),
         titlesData: FlTitlesData(
-          topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
-          rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+          topTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
+          rightTitles: const AxisTitles(
+            sideTitles: SideTitles(showTitles: false),
+          ),
           leftTitles: AxisTitles(
             sideTitles: SideTitles(
               showTitles: true,
@@ -452,9 +479,14 @@ class _CompareCard extends StatelessWidget {
               color: AppColors.primarySoft,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: Text('$current',
-                style: const TextStyle(
-                    fontSize: 26, fontWeight: FontWeight.w800, color: AppColors.primaryDark)),
+            child: Text(
+              '$current',
+              style: const TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryDark,
+              ),
+            ),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -524,7 +556,11 @@ class _InsightSentences extends StatelessWidget {
                 children: [
                   const Padding(
                     padding: EdgeInsets.only(top: 6, right: 10),
-                    child: Icon(Icons.circle, size: 7, color: AppColors.primaryDark),
+                    child: Icon(
+                      Icons.circle,
+                      size: 7,
+                      color: AppColors.primaryDark,
+                    ),
                   ),
                   Expanded(child: Text(l, style: AppText.body)),
                 ],
@@ -547,7 +583,8 @@ class _ActivityInsight extends StatelessWidget {
   Widget build(BuildContext context) {
     final acts = context.watch<ActivityViewModel>();
     final mood = context.watch<MoodViewModel>();
-    final from = AppDateUtils.startOfDay(DateTime.now()).subtract(Duration(days: days - 1));
+    final from = AppDateUtils.startOfDay(DateTime.now())
+        .subtract(Duration(days: days - 1));
     final done = acts.completedSince(from);
 
     if (done.isEmpty) {
@@ -570,71 +607,99 @@ class _ActivityInsight extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text('${done.length}',
-                  style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w800, height: 1)),
+              Text(
+                '${done.length}',
+                style: const TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.w800,
+                  height: 1,
+                ),
+              ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text('aktivitas diselesaikan dalam $periodText terakhir',
-                    style: AppText.bodySoft),
+                child: Text(
+                  'aktivitas diselesaikan dalam $periodText terakhir',
+                  style: AppText.bodySoft,
+                ),
               ),
             ],
           ),
           if (top != null) ...[
             const SizedBox(height: 10),
-            Text('Paling sering: ${top.title} ($topCount kali)',
-                style: AppText.title.copyWith(fontSize: 14)),
+            Text(
+              'Paling sering: ${top.title} ($topCount kali)',
+              style: AppText.title.copyWith(fontSize: 14),
+            ),
           ],
           const SizedBox(height: 14),
           const Text('Riwayat terbaru', style: AppText.caption),
           const SizedBox(height: 6),
           for (final log in done.take(5))
-            Builder(builder: (context) {
-              final a = ActivityData.byId(log.activityId);
-              if (a == null) return const SizedBox.shrink();
-              final before = log.moodEntryId == null ? null : mood.byId(log.moodEntryId!);
-              final beforeText =
-                  before?.emotions.map((id) => Emotions.byId(id).label).join(' & ');
-              final afterText =
-                  log.afterFeeling == null ? null : Emotions.byId(log.afterFeeling!).label;
-              return Padding(
-                padding: const EdgeInsets.symmetric(vertical: 6),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: a.color,
-                        borderRadius: BorderRadius.circular(14),
+            Builder(
+              builder: (context) {
+                final a = ActivityData.byId(log.activityId);
+                if (a == null) return const SizedBox.shrink();
+                final before = log.moodEntryId == null
+                    ? null
+                    : mood.byId(log.moodEntryId!);
+                final beforeText = before?.emotions
+                    .map((id) => Emotions.byId(id).label)
+                    .join(' & ');
+                final afterText = log.afterFeeling == null
+                    ? null
+                    : Emotions.byId(log.afterFeeling!).label;
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          color: a.color,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Center(
+                          child: ActivityIllustration(activity: a, size: 40),
+                        ),
                       ),
-                      child: Center(child: ActivityIllustration(activity: a, size: 40)),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(a.title, style: AppText.title.copyWith(fontSize: 14)),
-                          Text(AppDateUtils.formatDateTime(log.completedAt ?? log.updatedAt),
-                              style: AppText.caption),
-                          if (beforeText != null || afterText != null)
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Text(
-                              [
-                                if (beforeText != null) 'Sebelum: $beforeText',
-                                if (afterText != null) 'Sesudah (catatanmu): $afterText',
-                              ].join('  |  '),
-                              style: AppText.caption.copyWith(color: AppColors.ink),
+                              a.title,
+                              style: AppText.title.copyWith(fontSize: 14),
                             ),
-                        ],
+                            Text(
+                              AppDateUtils.formatDateTime(
+                                log.completedAt ?? log.updatedAt,
+                              ),
+                              style: AppText.caption,
+                            ),
+                            if (beforeText != null || afterText != null)
+                              Text(
+                                [
+                                  if (beforeText != null)
+                                    'Sebelum: $beforeText',
+                                  if (afterText != null)
+                                    'Sesudah (catatanmu): $afterText',
+                                ].join('  |  '),
+                                style: AppText.caption.copyWith(
+                                  color: AppColors.ink,
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            }),
+                    ],
+                  ),
+                );
+              },
+            ),
         ],
       ),
     );
   }
 }
-

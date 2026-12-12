@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../viewmodels/reflection_viewmodel.dart';
@@ -47,7 +48,11 @@ class _ReflectionScreenState extends State<ReflectionScreen> {
     if (!mounted) return;
     setState(() => _saving = false);
     messenger.showSnackBar(
-      SnackBar(content: Text(error ?? 'Refleksi tersimpan. Terima kasih sudah meluangkan waktu.')),
+      SnackBar(
+        content: Text(
+          error ?? 'Refleksi tersimpan. Terima kasih sudah meluangkan waktu.',
+        ),
+      ),
     );
   }
 
@@ -74,7 +79,10 @@ class _ReflectionScreenState extends State<ReflectionScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(Icons.wb_twilight_rounded, color: AppColors.primaryDark),
+                const Icon(
+                  Icons.wb_twilight_rounded,
+                  color: AppColors.primaryDark,
+                ),
                 const SizedBox(height: 10),
                 Text(
                   vm.todayQuestion.text,
@@ -99,7 +107,9 @@ class _ReflectionScreenState extends State<ReflectionScreen> {
             maxLength: 2000,
             textCapitalization: TextCapitalization.sentences,
             style: AppText.body.copyWith(fontSize: 15, height: 1.5),
-            decoration: const InputDecoration(hintText: 'Tulis jawabanmu di sini...'),
+            decoration: const InputDecoration(
+              hintText: 'Tulis jawabanmu di sini...',
+            ),
           ),
           const SizedBox(height: 12),
           LoadingButton(

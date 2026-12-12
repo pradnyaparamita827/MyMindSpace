@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../models/activity.dart';
 import '../repositories/activity_repository.dart';
@@ -28,7 +29,10 @@ class ActivityViewModel extends ChangeNotifier {
       _error = null;
     } catch (e) {
       debugPrint('ActivityViewModel.load gagal: $e');
-      _error = describeError(e, 'Riwayat aktivitas belum bisa dimuat. Coba lagi.');
+      _error = describeError(
+        e,
+        'Riwayat aktivitas belum bisa dimuat. Coba lagi.',
+      );
     }
     notifyListeners();
   }
@@ -74,18 +78,22 @@ class ActivityViewModel extends ChangeNotifier {
   /// Mengembalikan pesan jika gagal, atau null jika berhasil.
   Future<String?> start(String activityId, String? moodEntryId) async {
     final existing = logFor(activityId, moodEntryId);
-    if (existing != null && existing.status == ActivityStatus.inProgress) return null;
+    if (existing != null && existing.status == ActivityStatus.inProgress) {
+      return null;
+    }
     final now = DateTime.now();
     try {
-      await _repo.saveLog(ActivityLog(
-        id: 'act_${now.microsecondsSinceEpoch}_${_idSeq++}',
-        activityId: activityId,
-        moodEntryId: moodEntryId,
-        status: ActivityStatus.inProgress,
-        startedAt: now,
-        createdAt: now,
-        updatedAt: now,
-      ));
+      await _repo.saveLog(
+        ActivityLog(
+          id: 'act_${now.microsecondsSinceEpoch}_${_idSeq++}',
+          activityId: activityId,
+          moodEntryId: moodEntryId,
+          status: ActivityStatus.inProgress,
+          startedAt: now,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      );
     } catch (e) {
       return describeError(e, 'Aktivitas gagal disimpan. Silakan coba lagi.');
     }
@@ -100,21 +108,25 @@ class ActivityViewModel extends ChangeNotifier {
     final existing = logFor(activityId, moodEntryId);
     try {
       if (existing != null && existing.status == ActivityStatus.inProgress) {
-        await _repo.saveLog(existing.copyWith(
-          status: ActivityStatus.done,
-          completedAt: now,
-          updatedAt: now,
-        ));
+        await _repo.saveLog(
+          existing.copyWith(
+            status: ActivityStatus.done,
+            completedAt: now,
+            updatedAt: now,
+          ),
+        );
       } else {
-        await _repo.saveLog(ActivityLog(
-          id: 'act_${now.microsecondsSinceEpoch}_${_idSeq++}',
-          activityId: activityId,
-          moodEntryId: moodEntryId,
-          status: ActivityStatus.done,
-          completedAt: now,
-          createdAt: now,
-          updatedAt: now,
-        ));
+        await _repo.saveLog(
+          ActivityLog(
+            id: 'act_${now.microsecondsSinceEpoch}_${_idSeq++}',
+            activityId: activityId,
+            moodEntryId: moodEntryId,
+            status: ActivityStatus.done,
+            completedAt: now,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
       }
     } catch (e) {
       return describeError(e, 'Aktivitas gagal disimpan. Silakan coba lagi.');
@@ -124,15 +136,23 @@ class ActivityViewModel extends ChangeNotifier {
   }
 
   /// Menyimpan perasaan setelah aktivitas (opsional, diisi pengguna).
-  Future<String?> saveAfterFeeling(String logId, {String? feeling, String? note}) async {
+  Future<String?> saveAfterFeeling(
+    String logId, {
+    String? feeling,
+    String? note,
+  }) async {
     final log = logById(logId);
     if (log == null) return 'Catatan aktivitas tidak ditemukan.';
     final cleanNote = note?.trim();
     try {
-      await _repo.saveLog(log.copyWith(
-        afterFeeling: feeling,
-        afterNote: (cleanNote == null || cleanNote.isEmpty) ? null : cleanNote,
-      ));
+      await _repo.saveLog(
+        log.copyWith(
+          afterFeeling: feeling,
+          afterNote: (cleanNote == null || cleanNote.isEmpty)
+              ? null
+              : cleanNote,
+        ),
+      );
     } catch (e) {
       return describeError(e, 'Gagal menyimpan. Silakan coba lagi.');
     }
@@ -153,10 +173,12 @@ class ActivityViewModel extends ChangeNotifier {
   // ---------- statistik deskriptif (untuk Insight) ----------
 
   List<ActivityLog> completedSince(DateTime from) => _logs
-      .where((l) =>
-          l.status == ActivityStatus.done &&
-          l.completedAt != null &&
-          !l.completedAt!.isBefore(from))
+      .where(
+        (l) =>
+            l.status == ActivityStatus.done &&
+            l.completedAt != null &&
+            !l.completedAt!.isBefore(from),
+      )
       .toList();
 
   /// ID aktivitas yang paling sering diselesaikan (null jika belum ada).

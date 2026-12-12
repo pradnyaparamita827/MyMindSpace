@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
+
 import '../models/reminder.dart';
 import 'notification_service.dart';
 
@@ -13,7 +14,8 @@ class LocalNotificationService implements NotificationService {
   static const _notificationId = 1001;
   static const _channelId = 'daily_checkin_reminder';
 
-  final FlutterLocalNotificationsPlugin _plugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
   bool _supported = false;
   bool _initStarted = false;
 
@@ -41,8 +43,10 @@ class LocalNotificationService implements NotificationService {
   Future<bool> requestPermission() async {
     if (!_supported) return false;
     try {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
+      final android = _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
       final granted = await android?.requestNotificationsPermission();
       return granted ?? false;
     } catch (e) {
@@ -57,7 +61,13 @@ class LocalNotificationService implements NotificationService {
     try {
       // Jadwal terdekat menurut waktu lokal perangkat.
       final now = DateTime.now();
-      var next = DateTime(now.year, now.month, now.day, reminder.hour, reminder.minute);
+      var next = DateTime(
+        now.year,
+        now.month,
+        now.day,
+        reminder.hour,
+        reminder.minute,
+      );
       if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
       // Disimpan sebagai titik waktu absolut (UTC) lalu diulang setiap hari pada
       // jam yang sama (matchDateTimeComponents.time). Untuk zona waktu tanpa DST
@@ -77,11 +87,19 @@ class LocalNotificationService implements NotificationService {
       // Jadwalkan ulang dari nol agar jadwal lama tidak tertinggal.
       await _plugin.cancel(id: _notificationId);
       try {
-        await _schedule(scheduled, details, AndroidScheduleMode.exactAllowWhileIdle);
+        await _schedule(
+          scheduled,
+          details,
+          AndroidScheduleMode.exactAllowWhileIdle,
+        );
       } on PlatformException {
         // Izin alarm presisi tidak diberikan: pakai jadwal tidak presisi
         // (bisa terlambat beberapa menit), tetap berulang setiap hari.
-        await _schedule(scheduled, details, AndroidScheduleMode.inexactAllowWhileIdle);
+        await _schedule(
+          scheduled,
+          details,
+          AndroidScheduleMode.inexactAllowWhileIdle,
+        );
       }
       return true;
     } catch (e) {

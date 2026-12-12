@@ -18,7 +18,9 @@ class ActivityRepository {
       if (logs is List) {
         for (final item in logs) {
           try {
-            _logs.add(ActivityLog.fromJson(Map<String, dynamic>.from(item as Map)));
+            _logs.add(
+              ActivityLog.fromJson(Map<String, dynamic>.from(item as Map)),
+            );
           } catch (_) {
             // lewati data rusak
           }
@@ -30,9 +32,9 @@ class ActivityRepository {
   }
 
   Future<void> _persist() => _store.write({
-        'logs': _logs.map((l) => l.toJson()).toList(),
-        'saved': _saved.toList(),
-      });
+    'logs': _logs.map((l) => l.toJson()).toList(),
+    'saved': _saved.toList(),
+  });
 
   Future<List<ActivityLog>> getLogs() async {
     final list = List<ActivityLog>.of(_logs)

@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/app_strings.dart';
 import '../../core/routes/app_routes.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/utils/validators.dart';
-import '../../repositories/auth_repository.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../widgets/app_scaffold.dart';
 import '../../widgets/app_logo.dart';
 import '../../widgets/info_banner.dart';
 import '../../widgets/loading_button.dart';
-import '../../widgets/soft_card.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -40,12 +38,6 @@ class _LoginScreenState extends State<LoginScreen> {
     // Setelah login berhasil, AuthGate otomatis memulai sesi akun
     // (memuat data akun, lalu check-in harian atau Beranda).
     await vm.login(email, _passCtrl.text);
-  }
-
-  void _fillDemo() {
-    context.read<AuthViewModel>().clearError();
-    _emailCtrl.text = AuthRepository.demoEmail;
-    _passCtrl.text = AuthRepository.demoPassword;
   }
 
   @override
@@ -101,10 +93,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       hintText: 'Password',
                       prefixIcon: const Icon(Icons.lock_outline),
                       suffixIcon: IconButton(
-                        tooltip: _obscure ? 'Tampilkan password' : 'Sembunyikan password',
-                        icon: Icon(_obscure
-                            ? Icons.visibility_off_outlined
-                            : Icons.visibility_outlined),
+                        tooltip: _obscure
+                            ? 'Tampilkan password'
+                            : 'Sembunyikan password',
+                        icon: Icon(
+                          _obscure
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                        ),
                         onPressed: () => setState(() => _obscure = !_obscure),
                       ),
                     ),
@@ -114,8 +110,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
-                      onPressed: () =>
-                          Navigator.pushNamed(context, AppRoutes.forgotPassword),
+                      onPressed: () => Navigator.pushNamed(
+                        context,
+                        AppRoutes.forgotPassword,
+                      ),
                       child: const Text('Lupa password?'),
                     ),
                   ),
@@ -123,10 +121,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     InfoBanner(message: vm.error!, kind: BannerKind.error),
                     const SizedBox(height: 12),
                   ],
-                  LoadingButton(label: 'Masuk', loading: vm.loading, onPressed: _submit),
+                  LoadingButton(
+                    label: 'Masuk',
+                    loading: vm.loading,
+                    onPressed: _submit,
+                  ),
                   const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       const Text('Belum punya akun?'),
                       TextButton(
@@ -135,30 +138,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: const Text('Daftar'),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 8),
-                  SoftCard(
-                    color: AppColors.butter.withAlpha(170),
-                    onTap: _fillDemo,
-                    child: Row(
-                      children: [
-                        const Icon(Icons.science_outlined, color: AppColors.ink),
-                        const SizedBox(width: 12),
-                        const Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Coba akun demo', style: AppText.title),
-                              Text(
-                                'Berisi data contoh agar kamu bisa melihat semua fitur. '
-                                'Ketuk untuk mengisi form.',
-                                style: AppText.caption,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                 ],
               ),

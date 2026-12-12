@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/network/api_client.dart';
 import '../models/reminder.dart';
 import '../repositories/reminder_repository.dart';
@@ -7,7 +8,7 @@ import '../services/notification_service.dart';
 /// Menyimpan pengaturan pengingat (per akun) dan menjadwalkan notifikasi lokal.
 class ReminderViewModel extends ChangeNotifier {
   ReminderViewModel(this._repo, [NotificationService? service])
-      : _service = service ?? const NoopNotificationService();
+    : _service = service ?? const NoopNotificationService();
   final ReminderRepository _repo;
   final NotificationService _service;
 

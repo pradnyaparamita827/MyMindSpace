@@ -20,14 +20,11 @@ const REFLECTION_QUESTIONS = [
   ['q_learned', 'Apa yang kamu pelajari tentang dirimu hari ini?'],
 ];
 
-// Akun demo memakai password yang diketahui umum, jadi otomatis MATI saat
-// NODE_ENV=production kecuali ENABLE_DEMO_ACCOUNT=true diisi dengan sengaja.
-const enabled = () => {
-  const flag = process.env.ENABLE_DEMO_ACCOUNT;
-  if (flag === 'true') return true;
-  if (flag === 'false') return false;
-  return process.env.NODE_ENV !== 'production';
-};
+// Akun demo memakai password yang diketahui umum, jadi MATI secara bawaan.
+// Aplikasi sudah tidak memiliki tombol demo. Hidupkan hanya untuk keperluan
+// pengembangan dengan ENABLE_DEMO_ACCOUNT=true di .env (dan tidak di production).
+const enabled = () =>
+  process.env.ENABLE_DEMO_ACCOUNT === 'true' && process.env.NODE_ENV !== 'production';
 
 // ---------- pembuat data contoh (fungsi murni, mudah diuji) ----------
 

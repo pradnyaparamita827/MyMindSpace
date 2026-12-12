@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_text.dart';
 import '../../core/utils/validators.dart';
 import '../../viewmodels/auth_viewmodel.dart';
@@ -45,7 +46,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     if (!_formKey.currentState!.validate()) return;
     final vm = context.read<AuthViewModel>();
     final navigator = Navigator.of(context);
-    final ok = await vm.register(_nameCtrl.text, _emailCtrl.text, _passCtrl.text);
+    final ok = await vm.register(
+      _nameCtrl.text,
+      _emailCtrl.text,
+      _passCtrl.text,
+    );
     // AuthGate memulai sesi akun baru (data kosong) setelah halaman ini ditutup.
     if (ok) navigator.popUntil((r) => r.isFirst);
   }
@@ -103,10 +108,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     hintText: 'Password (minimal 6 karakter)',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
-                      tooltip: _obscure ? 'Tampilkan password' : 'Sembunyikan password',
-                      icon: Icon(_obscure
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined),
+                      tooltip: _obscure
+                          ? 'Tampilkan password'
+                          : 'Sembunyikan password',
+                      icon: Icon(
+                        _obscure
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                      ),
                       onPressed: () => setState(() => _obscure = !_obscure),
                     ),
                   ),
@@ -122,17 +131,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     hintText: 'Ulangi password',
                     prefixIcon: Icon(Icons.lock_outline),
                   ),
-                  validator: (v) => Validators.confirmPassword(v, _passCtrl.text),
+                  validator: (v) =>
+                      Validators.confirmPassword(v, _passCtrl.text),
                 ),
                 if (vm.error != null) ...[
                   const SizedBox(height: 12),
                   InfoBanner(message: vm.error!, kind: BannerKind.error),
                 ],
                 const SizedBox(height: 24),
-                LoadingButton(label: 'Buat akun', loading: vm.loading, onPressed: _submit),
+                LoadingButton(
+                  label: 'Buat akun',
+                  loading: vm.loading,
+                  onPressed: _submit,
+                ),
                 const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     const Text('Sudah punya akun?'),
                     TextButton(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../viewmodels/auth_viewmodel.dart';
@@ -26,9 +27,11 @@ class PrivacyScreen extends StatelessWidget {
     // Hapus akun dulu; jika berhasil, hapus seluruh data milik akun itu.
     final deleted = await auth.deleteAccount();
     if (!deleted) {
-      messenger.showSnackBar(SnackBar(
-        content: Text(auth.error ?? 'Akun gagal dihapus. Silakan coba lagi.'),
-      ));
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(auth.error ?? 'Akun gagal dihapus. Silakan coba lagi.'),
+        ),
+      );
       return;
     }
     await session.resetAll();
@@ -38,12 +41,21 @@ class PrivacyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const points = [
-      (Icons.lock_outline, 'Catatanmu bersifat pribadi',
-          'Check-in, jurnal, dan refleksi hanya ditampilkan di dalam akunmu.'),
-      (Icons.notifications_off_outlined, 'Notifikasi tidak menampilkan isi catatan',
-          'Pengingat tidak pernah menampilkan isi catatan atau jurnalmu.'),
-      (Icons.health_and_safety_outlined, 'Bukan alat medis',
-          'myMindSpace membantumu berefleksi. Aplikasi ini tidak mendiagnosis atau mengobati apa pun.'),
+      (
+        Icons.lock_outline,
+        'Catatanmu bersifat pribadi',
+        'Check-in, jurnal, dan refleksi hanya ditampilkan di dalam akunmu.',
+      ),
+      (
+        Icons.notifications_off_outlined,
+        'Notifikasi tidak menampilkan isi catatan',
+        'Pengingat tidak pernah menampilkan isi catatan atau jurnalmu.',
+      ),
+      (
+        Icons.health_and_safety_outlined,
+        'Bukan alat medis',
+        'myMindSpace membantumu berefleksi. Aplikasi ini tidak mendiagnosis atau mengobati apa pun.',
+      ),
     ];
 
     return AppScaffold(
@@ -76,7 +88,10 @@ class PrivacyScreen extends StatelessWidget {
                         children: [
                           Text(p.$2, style: AppText.title),
                           const SizedBox(height: 2),
-                          Text(p.$3, style: AppText.body.copyWith(fontSize: 13)),
+                          Text(
+                            p.$3,
+                            style: AppText.body.copyWith(fontSize: 13),
+                          ),
                         ],
                       ),
                     ),
@@ -142,8 +157,9 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
           child: const Text('Batal'),
         ),
         TextButton(
-          onPressed:
-              _ctrl.text.trim().toUpperCase() == 'HAPUS' ? () => Navigator.pop(context, true) : null,
+          onPressed: _ctrl.text.trim().toUpperCase() == 'HAPUS'
+              ? () => Navigator.pop(context, true)
+              : null,
           child: const Text('Hapus', style: TextStyle(color: AppColors.error)),
         ),
       ],

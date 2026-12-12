@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_text.dart';
 import '../../core/utils/date_utils.dart';
 import '../../models/reflection.dart';
@@ -45,9 +46,17 @@ class ReflectionHistoryScreen extends StatelessWidget {
               children: [
                 Text(r.question, style: AppText.title.copyWith(height: 1.3)),
                 const SizedBox(height: 6),
-                Text(r.answer, maxLines: 3, overflow: TextOverflow.ellipsis, style: AppText.body),
+                Text(
+                  r.answer,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body,
+                ),
                 const SizedBox(height: 8),
-                Text(AppDateUtils.formatDateTime(r.createdAt), style: AppText.caption),
+                Text(
+                  AppDateUtils.formatDateTime(r.createdAt),
+                  style: AppText.caption,
+                ),
               ],
             ),
           );
@@ -78,7 +87,9 @@ class ReflectionHistoryScreen extends StatelessWidget {
             return;
           }
           if (ctx.mounted) Navigator.pop(ctx);
-          messenger.showSnackBar(const SnackBar(content: Text('Refleksi diperbarui')));
+          messenger.showSnackBar(
+            const SnackBar(content: Text('Refleksi diperbarui')),
+          );
         },
         onDelete: () async {
           final ok = await showConfirmDialog(
@@ -91,7 +102,9 @@ class ReflectionHistoryScreen extends StatelessWidget {
           if (!ok) return;
           final error = await vm.delete(r.id);
           if (error == null && ctx.mounted) Navigator.pop(ctx);
-          messenger.showSnackBar(SnackBar(content: Text(error ?? 'Refleksi dihapus')));
+          messenger.showSnackBar(
+            SnackBar(content: Text(error ?? 'Refleksi dihapus')),
+          );
         },
       ),
     );

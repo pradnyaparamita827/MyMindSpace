@@ -25,20 +25,20 @@ class ApiActivityRepository extends ActivityRepository {
       const ApiException(401, 'Sesi berakhir. Silakan masuk lagi.');
 
   ActivityLog _logFromJson(Map<String, dynamic> m) => ActivityLog(
-        id: m['id'] as String,
-        activityId: m['activityId'] as String,
-        moodEntryId: m['moodEntryId'] as String?,
-        status: ActivityStatus.values.firstWhere(
-          (s) => s.name == m['status'],
-          orElse: () => ActivityStatus.notTried,
-        ),
-        startedAt: ApiClient.parseTime(m['startedAt']),
-        completedAt: ApiClient.parseTime(m['completedAt']),
-        afterFeeling: m['afterFeeling'] as String?,
-        afterNote: m['afterNote'] as String?,
-        createdAt: ApiClient.parseTime(m['createdAt'])!,
-        updatedAt: ApiClient.parseTime(m['updatedAt'])!,
-      );
+    id: m['id'] as String,
+    activityId: m['activityId'] as String,
+    moodEntryId: m['moodEntryId'] as String?,
+    status: ActivityStatus.values.firstWhere(
+      (s) => s.name == m['status'],
+      orElse: () => ActivityStatus.notTried,
+    ),
+    startedAt: ApiClient.parseTime(m['startedAt']),
+    completedAt: ApiClient.parseTime(m['completedAt']),
+    afterFeeling: m['afterFeeling'] as String?,
+    afterNote: m['afterNote'] as String?,
+    createdAt: ApiClient.parseTime(m['createdAt'])!,
+    updatedAt: ApiClient.parseTime(m['updatedAt'])!,
+  );
 
   /// Mengambil riwayat dari server. Melempar [ApiException] jika gagal.
   Future<void> _sync() async {
@@ -85,17 +85,25 @@ class ApiActivityRepository extends ActivityRepository {
   @override
   Future<void> saveLog(ActivityLog log) async {
     if (_user == null) throw _noSession;
-    await _api.send('PUT', '/activities/logs/${ApiClient.id(log.id)}', body: {
-      'activityId': log.activityId,
-      'moodEntryId': log.moodEntryId,
-      'status': log.status.name,
-      'startedAt': log.startedAt == null ? null : ApiClient.time(log.startedAt!),
-      'completedAt': log.completedAt == null ? null : ApiClient.time(log.completedAt!),
-      'afterFeeling': log.afterFeeling,
-      'afterNote': log.afterNote,
-      'createdAt': ApiClient.time(log.createdAt),
-      'updatedAt': ApiClient.time(log.updatedAt),
-    });
+    await _api.send(
+      'PUT',
+      '/activities/logs/${ApiClient.id(log.id)}',
+      body: {
+        'activityId': log.activityId,
+        'moodEntryId': log.moodEntryId,
+        'status': log.status.name,
+        'startedAt': log.startedAt == null
+            ? null
+            : ApiClient.time(log.startedAt!),
+        'completedAt': log.completedAt == null
+            ? null
+            : ApiClient.time(log.completedAt!),
+        'afterFeeling': log.afterFeeling,
+        'afterNote': log.afterNote,
+        'createdAt': ApiClient.time(log.createdAt),
+        'updatedAt': ApiClient.time(log.updatedAt),
+      },
+    );
     _logs = [
       for (final l in _logs)
         if (l.id != log.id) l,
@@ -106,7 +114,10 @@ class ApiActivityRepository extends ActivityRepository {
   @override
   Future<void> setSaved(String activityId, bool saved) async {
     if (_user == null) throw _noSession;
-    await _api.send(saved ? 'PUT' : 'DELETE', '/activities/saved/${ApiClient.id(activityId)}');
+    await _api.send(
+      saved ? 'PUT' : 'DELETE',
+      '/activities/saved/${ApiClient.id(activityId)}',
+    );
     if (saved) {
       _saved.add(activityId);
     } else {

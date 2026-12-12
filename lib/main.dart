@@ -48,16 +48,29 @@ class MyMindSpaceApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => OnboardingViewModel(OnboardingRepository())),
+        ChangeNotifierProvider(
+          create: (_) => OnboardingViewModel(OnboardingRepository()),
+        ),
         ChangeNotifierProvider(create: (_) => NavViewModel()),
         ChangeNotifierProvider(create: (_) => DailyCheckinViewModel()),
-        ChangeNotifierProvider(create: (_) => ActivityViewModel(ApiActivityRepository())),
-        ChangeNotifierProvider(create: (_) => AuthViewModel(ApiAuthRepository())),
-        ChangeNotifierProvider(create: (_) => MoodViewModel(ApiMoodRepository())),
-        ChangeNotifierProvider(create: (_) => JournalViewModel(ApiJournalRepository())),
-        ChangeNotifierProvider(create: (_) => ReflectionViewModel(ApiReflectionRepository())),
         ChangeNotifierProvider(
-          create: (_) => ReminderViewModel(ApiReminderRepository(), notifications),
+          create: (_) => ActivityViewModel(ApiActivityRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => AuthViewModel(ApiAuthRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => MoodViewModel(ApiMoodRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => JournalViewModel(ApiJournalRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) => ReflectionViewModel(ApiReflectionRepository()),
+        ),
+        ChangeNotifierProvider(
+          create: (_) =>
+              ReminderViewModel(ApiReminderRepository(), notifications),
         ),
         ChangeNotifierProvider(create: (_) => InsightsViewModel()),
       ],

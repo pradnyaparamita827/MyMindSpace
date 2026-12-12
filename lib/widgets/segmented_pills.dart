@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_colors.dart';
 
 /// Tab pil seperti "Hari / Minggu / Bulan".
@@ -40,7 +41,9 @@ class SegmentedPills extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: i == selectedIndex ? AppColors.primary : Colors.transparent,
+                      color: i == selectedIndex
+                          ? AppColors.primary
+                          : Colors.transparent,
                       borderRadius: BorderRadius.circular(26),
                     ),
                     child: Text(
@@ -48,7 +51,9 @@ class SegmentedPills extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        color: i == selectedIndex ? Colors.white : AppColors.inkSoft,
+                        color: i == selectedIndex
+                            ? Colors.white
+                            : AppColors.inkSoft,
                       ),
                     ),
                   ),

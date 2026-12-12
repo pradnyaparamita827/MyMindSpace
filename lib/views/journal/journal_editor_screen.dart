@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -47,7 +48,8 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
   void initState() {
     super.initState();
     _titleCtrl = TextEditingController(
-        text: widget.journal?.title ?? widget.initialTitle ?? '');
+      text: widget.journal?.title ?? widget.initialTitle ?? '',
+    );
     _contentCtrl = TextEditingController(text: widget.journal?.content ?? '');
   }
 
@@ -81,7 +83,11 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
         activityLogId: widget.activityLogId,
       );
     } else {
-      error = await vm.update(old, title: _titleCtrl.text, content: _contentCtrl.text);
+      error = await vm.update(
+        old,
+        title: _titleCtrl.text,
+        content: _contentCtrl.text,
+      );
     }
 
     if (!mounted) return;
@@ -124,7 +130,9 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
     final actLog = activityLogId == null
         ? null
         : context.watch<ActivityViewModel>().logById(activityLogId);
-    final linkedActivity = actLog == null ? null : ActivityData.byId(actLog.activityId);
+    final linkedActivity = actLog == null
+        ? null
+        : ActivityData.byId(actLog.activityId);
 
     return AppScaffold(
       title: isEditing ? 'Ubah jurnal' : 'Jurnal baru',
@@ -161,11 +169,16 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.spa_outlined, color: AppColors.primaryDark),
+                      const Icon(
+                        Icons.spa_outlined,
+                        color: AppColors.primaryDark,
+                      ),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text('Terkait aktivitas: ${linkedActivity.title}',
-                            style: AppText.title.copyWith(fontSize: 14)),
+                        child: Text(
+                          'Terkait aktivitas: ${linkedActivity.title}',
+                          style: AppText.title.copyWith(fontSize: 14),
+                        ),
                       ),
                     ],
                   ),
@@ -190,8 +203,9 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                 textInputAction: TextInputAction.next,
                 style: AppText.title.copyWith(fontSize: 18),
                 decoration: const InputDecoration(hintText: 'Judul'),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Judul wajib diisi.' : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'Judul wajib diisi.'
+                    : null,
               ),
               const SizedBox(height: 8),
               TextFormField(
@@ -206,8 +220,9 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                   hintText: 'Tulis apa yang ada di pikiranmu...',
                   alignLabelWithHint: true,
                 ),
-                validator: (v) =>
-                    (v == null || v.trim().isEmpty) ? 'Isi jurnal wajib diisi.' : null,
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'Isi jurnal wajib diisi.'
+                    : null,
               ),
               if (canLink)
                 SwitchListTile(
@@ -217,7 +232,11 @@ class _JournalEditorScreenState extends State<JournalEditorScreen> {
                   onChanged: (v) => setState(() => _link = v),
                 ),
               const SizedBox(height: 16),
-              LoadingButton(label: 'Simpan jurnal', loading: _saving, onPressed: _save),
+              LoadingButton(
+                label: 'Simpan jurnal',
+                loading: _saving,
+                onPressed: _save,
+              ),
             ],
           ),
         ),
@@ -235,7 +254,9 @@ class _LinkedMoodCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final first = Emotions.byId(entry.emotions.first);
-    final names = entry.emotions.map((id) => Emotions.byId(id).label).join(' & ');
+    final names = entry.emotions
+        .map((id) => Emotions.byId(id).label)
+        .join(' & ');
     return SoftCard(
       color: first.cardColor,
       onTap: onTap,
@@ -248,7 +269,10 @@ class _LinkedMoodCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Mood terkait: $names', style: AppText.title.copyWith(fontSize: 14)),
+                Text(
+                  'Mood terkait: $names',
+                  style: AppText.title.copyWith(fontSize: 14),
+                ),
                 Text(
                   'Intensitas ${entry.intensity}/5 | '
                   '${AppDateUtils.formatDateTime(entry.createdAt)}',
@@ -263,4 +287,3 @@ class _LinkedMoodCard extends StatelessWidget {
     );
   }
 }
-

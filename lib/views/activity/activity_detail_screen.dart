@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/activity_data.dart';
 import '../../core/constants/emotions.dart';
 import '../../core/theme/app_colors.dart';
@@ -50,19 +51,25 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
   Future<void> _start() async {
     if (_busy) return;
     setState(() => _busy = true);
-    final error = await context
-        .read<ActivityViewModel>()
-        .start(widget.args.activityId, widget.args.moodEntryId);
+    final error = await context.read<ActivityViewModel>().start(
+      widget.args.activityId,
+      widget.args.moodEntryId,
+    );
     if (!mounted) return;
     setState(() => _busy = false);
-    _toast(error ?? 'Aktivitas dimulai. Lakukan dengan santai, kamu boleh berhenti kapan saja.');
+    _toast(
+      error ?? 'Aktivitas dimulai. Lakukan dengan santai, kamu boleh berhenti kapan saja.',
+    );
   }
 
   Future<void> _complete() async {
     if (_busy) return;
     final acts = context.read<ActivityViewModel>();
     setState(() => _busy = true);
-    final error = await acts.complete(widget.args.activityId, widget.args.moodEntryId);
+    final error = await acts.complete(
+      widget.args.activityId,
+      widget.args.moodEntryId,
+    );
     if (!mounted) return;
     setState(() => _busy = false);
     if (error != null) {
@@ -88,7 +95,12 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
     final wasSaved = acts.isSaved(widget.args.activityId);
     final error = await acts.toggleSaved(widget.args.activityId);
     if (!mounted) return;
-    _toast(error ?? (wasSaved ? 'Aktivitas dihapus dari tersimpan.' : 'Aktivitas disimpan.'));
+    _toast(
+      error ??
+          (wasSaved
+              ? 'Aktivitas dihapus dari tersimpan.'
+              : 'Aktivitas disimpan.'),
+    );
   }
 
   void _writeJournal(Activity activity, ActivityLog log) {
@@ -129,8 +141,11 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
 
     var reason = widget.args.reason ?? activity.reasonDefault;
     if (entry != null) {
-      final names = entry.emotions.map((id) => Emotions.byId(id).label).join(' & ');
-      reason = 'Berdasarkan check-in-mu ($names, intensitas ${entry.intensity}/5): $reason';
+      final names = entry.emotions
+          .map((id) => Emotions.byId(id).label)
+          .join(' & ');
+      reason =
+          'Berdasarkan check-in-mu ($names, intensitas ${entry.intensity}/5): $reason';
     }
 
     return AppScaffold(
@@ -144,7 +159,9 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
               color: activity.color,
               borderRadius: BorderRadius.circular(AppDimens.radiusTile + 6),
             ),
-            child: Center(child: ActivityIllustration(activity: activity, size: 210)),
+            child: Center(
+              child: ActivityIllustration(activity: activity, size: 210),
+            ),
           ),
           const SizedBox(height: 16),
           Text(activity.title, style: AppText.h1.copyWith(fontSize: 24)),
@@ -153,9 +170,15 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
             spacing: 8,
             runSpacing: 8,
             children: [
-              _InfoChip(icon: Icons.timer_outlined, text: '${activity.minutes} menit'),
+              _InfoChip(
+                icon: Icons.timer_outlined,
+                text: '${activity.minutes} menit',
+              ),
               _InfoChip(icon: category.icon, text: category.label),
-              _InfoChip(icon: Icons.bolt_outlined, text: 'Tingkat: ${activity.energy.label}'),
+              _InfoChip(
+                icon: Icons.bolt_outlined,
+                text: 'Tingkat: ${activity.energy.label}',
+              ),
               _InfoChip(
                 icon: status == ActivityStatus.done
                     ? Icons.check_circle_outline
@@ -165,7 +188,8 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
               ),
             ],
           ),
-          if (status == ActivityStatus.inProgress && log?.startedAt != null) ...[
+          if (status == ActivityStatus.inProgress &&
+              log?.startedAt != null) ...[
             const SizedBox(height: 12),
             InfoBanner(
               message:
@@ -192,7 +216,9 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
             ],
           ],
           const SectionTitle('Mengapa aktivitas ini direkomendasikan?'),
-          SoftCard(child: Text(reason, style: AppText.body.copyWith(height: 1.5))),
+          SoftCard(
+            child: Text(reason, style: AppText.body.copyWith(height: 1.5)),
+          ),
           const SectionTitle('Cara melakukan aktivitas'),
           SoftCard(
             child: Column(
@@ -208,17 +234,25 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
                           height: 26,
                           alignment: Alignment.center,
                           decoration: const BoxDecoration(
-                              color: AppColors.primary, shape: BoxShape.circle),
-                          child: Text('${i + 1}',
-                              style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 13)),
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            '${i + 1}',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 13,
+                            ),
+                          ),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
-                            child: Text(activity.steps[i],
-                                style: AppText.body.copyWith(height: 1.4))),
+                          child: Text(
+                            activity.steps[i],
+                            style: AppText.body.copyWith(height: 1.4),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -235,9 +269,18 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Icon(Icons.check_circle, size: 20, color: AppColors.success),
+                        const Icon(
+                          Icons.check_circle,
+                          size: 20,
+                          color: AppColors.success,
+                        ),
                         const SizedBox(width: 10),
-                        Expanded(child: Text(b, style: AppText.body.copyWith(height: 1.4))),
+                        Expanded(
+                          child: Text(
+                            b,
+                            style: AppText.body.copyWith(height: 1.4),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -255,13 +298,16 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
             )
           else
             LoadingButton(
-              label: status == ActivityStatus.done ? 'Mulai Lagi' : 'Mulai Aktivitas',
+              label: status == ActivityStatus.done
+                  ? 'Mulai Lagi'
+                  : 'Mulai Aktivitas',
               icon: Icons.play_arrow_rounded,
               loading: _busy,
               onPressed: _start,
             ),
           const SizedBox(height: 10),
-          if (status != ActivityStatus.inProgress && status != ActivityStatus.done)
+          if (status != ActivityStatus.inProgress &&
+              status != ActivityStatus.done)
             OutlinedButton.icon(
               onPressed: _busy ? null : _complete,
               icon: const Icon(Icons.check_rounded),
@@ -294,7 +340,11 @@ class _ActivityDetailScreenState extends State<ActivityDetailScreen> {
 }
 
 class _InfoChip extends StatelessWidget {
-  const _InfoChip({required this.icon, required this.text, this.highlight = false});
+  const _InfoChip({
+    required this.icon,
+    required this.text,
+    this.highlight = false,
+  });
   final IconData icon;
   final String text;
   final bool highlight;
@@ -312,7 +362,13 @@ class _InfoChip extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: AppColors.primaryDark),
           const SizedBox(width: 5),
-          Text(text, style: AppText.caption.copyWith(color: AppColors.ink, fontWeight: FontWeight.w700)),
+          Text(
+            text,
+            style: AppText.caption.copyWith(
+              color: AppColors.ink,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ],
       ),
     );
@@ -358,25 +414,37 @@ class _AfterFeelingSheetState extends State<_AfterFeelingSheet> {
       return;
     }
     navigator.pop();
-    messenger.showSnackBar(const SnackBar(
-      content: Text('Terima kasih sudah berbagi. Catatan ini hanya milikmu.'),
-    ));
+    messenger.showSnackBar(
+      const SnackBar(
+        content: Text('Terima kasih sudah berbagi. Catatan ini hanya milikmu.'),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final canSave = _feeling != null || _noteCtrl.text.trim().isNotEmpty;
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 20, 20, MediaQuery.of(context).viewInsets.bottom + 20),
+      padding: EdgeInsets.fromLTRB(
+        20,
+        20,
+        20,
+        MediaQuery.of(context).viewInsets.bottom + 20,
+      ),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Bagaimana perasaanmu setelah melakukan aktivitas ini?',
-                style: AppText.h2),
+            const Text(
+              'Bagaimana perasaanmu setelah melakukan aktivitas ini?',
+              style: AppText.h2,
+            ),
             const SizedBox(height: 4),
-            const Text('Opsional. Kamu boleh melewatinya.', style: AppText.caption),
+            const Text(
+              'Opsional. Kamu boleh melewatinya.',
+              style: AppText.caption,
+            ),
             const SizedBox(height: 14),
             Wrap(
               spacing: 8,
@@ -387,7 +455,8 @@ class _AfterFeelingSheetState extends State<_AfterFeelingSheet> {
                     avatar: EmotionFace(emotion: e, size: 22),
                     label: Text(e.label),
                     selected: _feeling == e.id,
-                    onSelected: (s) => setState(() => _feeling = s ? e.id : null),
+                    onSelected: (s) =>
+                        setState(() => _feeling = s ? e.id : null),
                   ),
               ],
             ),
@@ -397,7 +466,9 @@ class _AfterFeelingSheetState extends State<_AfterFeelingSheet> {
               maxLines: 2,
               maxLength: 200,
               onChanged: (_) => setState(() {}),
-              decoration: const InputDecoration(hintText: 'Catatan singkat (opsional)'),
+              decoration: const InputDecoration(
+                hintText: 'Catatan singkat (opsional)',
+              ),
             ),
             const SizedBox(height: 8),
             LoadingButton(

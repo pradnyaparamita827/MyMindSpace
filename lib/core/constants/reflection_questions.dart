@@ -6,12 +6,27 @@ class ReflectionQuestion {
 
 class ReflectionQuestions {
   static const all = <ReflectionQuestion>[
-    ReflectionQuestion('q_memorable', 'Apa momen yang paling berkesan hari ini?'),
-    ReflectionQuestion('q_comfort', 'Apa yang membuatmu merasa nyaman hari ini?'),
-    ReflectionQuestion('q_challenge', 'Tantangan apa yang kamu hadapi hari ini?'),
-    ReflectionQuestion('q_improve', 'Apa yang ingin kamu lakukan lebih baik besok?'),
+    ReflectionQuestion(
+      'q_memorable',
+      'Apa momen yang paling berkesan hari ini?',
+    ),
+    ReflectionQuestion(
+      'q_comfort',
+      'Apa yang membuatmu merasa nyaman hari ini?',
+    ),
+    ReflectionQuestion(
+      'q_challenge',
+      'Tantangan apa yang kamu hadapi hari ini?',
+    ),
+    ReflectionQuestion(
+      'q_improve',
+      'Apa yang ingin kamu lakukan lebih baik besok?',
+    ),
     ReflectionQuestion('q_grateful', 'Apa yang kamu syukuri hari ini?'),
-    ReflectionQuestion('q_learned', 'Apa yang kamu pelajari tentang dirimu hari ini?'),
+    ReflectionQuestion(
+      'q_learned',
+      'Apa yang kamu pelajari tentang dirimu hari ini?',
+    ),
   ];
 
   /// Pertanyaan berganti setiap hari.

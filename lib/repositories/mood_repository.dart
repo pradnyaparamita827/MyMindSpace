@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../core/utils/date_utils.dart';
 import '../models/mood_entry.dart';
 
@@ -54,28 +56,28 @@ class MoodRepository {
   }
 
   Map<String, dynamic> _toJson(MoodEntry e) => {
-        'id': e.id,
-        'type': e.entryType,
-        'emotions': e.emotions,
-        'intensity': e.intensity,
-        'triggers': e.triggers,
-        'note': e.note,
-        'dateKey': e.dateKey,
-        'createdAt': e.createdAt.toIso8601String(),
-        'updatedAt': e.updatedAt.toIso8601String(),
-      };
+    'id': e.id,
+    'type': e.entryType,
+    'emotions': e.emotions,
+    'intensity': e.intensity,
+    'triggers': e.triggers,
+    'note': e.note,
+    'dateKey': e.dateKey,
+    'createdAt': e.createdAt.toIso8601String(),
+    'updatedAt': e.updatedAt.toIso8601String(),
+  };
 
   MoodEntry _fromJson(Map<String, dynamic> m) => MoodEntry(
-        id: m['id'] as String,
-        entryType: m['type'] as String,
-        emotions: List<String>.from(m['emotions'] as List),
-        intensity: m['intensity'] as int,
-        triggers: List<String>.from(m['triggers'] as List),
-        note: m['note'] as String?,
-        dateKey: m['dateKey'] as String,
-        createdAt: DateTime.parse(m['createdAt'] as String),
-        updatedAt: DateTime.parse(m['updatedAt'] as String),
-      );
+    id: m['id'] as String,
+    entryType: m['type'] as String,
+    emotions: List<String>.from(m['emotions'] as List),
+    intensity: m['intensity'] as int,
+    triggers: List<String>.from(m['triggers'] as List),
+    note: m['note'] as String?,
+    dateKey: m['dateKey'] as String,
+    createdAt: DateTime.parse(m['createdAt'] as String),
+    updatedAt: DateTime.parse(m['updatedAt'] as String),
+  );
 
   Future<List<MoodEntry>> getAll() async {
     final list = List<MoodEntry>.of(_entries)
@@ -104,12 +106,27 @@ class MoodRepository {
     _entries.clear();
     final rng = Random(42);
     const pools = <List<String>>[
-      ['happy'], ['calm'], ['neutral'], ['tired'], ['anxious'], ['stressed'],
-      ['sad'], ['angry'], ['calm', 'happy'], ['anxious', 'tired'],
-      ['stressed', 'tired'], ['neutral', 'tired'],
+      ['happy'],
+      ['calm'],
+      ['neutral'],
+      ['tired'],
+      ['anxious'],
+      ['stressed'],
+      ['sad'],
+      ['angry'],
+      ['calm', 'happy'],
+      ['anxious', 'tired'],
+      ['stressed', 'tired'],
+      ['neutral', 'tired'],
     ];
     const triggerIds = [
-      'academic', 'work', 'family', 'social', 'health', 'personal', 'other'
+      'academic',
+      'work',
+      'family',
+      'social',
+      'health',
+      'personal',
+      'other',
     ];
     const notes = <String?>[
       'Hari yang sibuk tapi masih terkendali.',
@@ -142,18 +159,36 @@ class MoodRepository {
     final today = AppDateUtils.startOfDay(DateTime.now());
     for (var offset = 1; offset <= 28; offset++) {
       final day = DateTime(today.year, today.month, today.day - offset);
-      if (offset > 2 && rng.nextDouble() < 0.2) continue; // beberapa hari kosong
-      _entries.add(make(
-        AppDateUtils.dailyEntryId(day),
-        'daily',
-        DateTime(day.year, day.month, day.day, 8 + rng.nextInt(3), rng.nextInt(60)),
-      ));
+      if (offset > 2 && rng.nextDouble() < 0.2) {
+        continue; // beberapa hari kosong
+      }
+      _entries.add(
+        make(
+          AppDateUtils.dailyEntryId(day),
+          'daily',
+          DateTime(
+            day.year,
+            day.month,
+            day.day,
+            8 + rng.nextInt(3),
+            rng.nextInt(60),
+          ),
+        ),
+      );
       if (rng.nextDouble() < 0.35) {
-        _entries.add(make(
-          'quick_${day.millisecondsSinceEpoch}',
-          'quick',
-          DateTime(day.year, day.month, day.day, 14 + rng.nextInt(6), rng.nextInt(60)),
-        ));
+        _entries.add(
+          make(
+            'quick_${day.millisecondsSinceEpoch}',
+            'quick',
+            DateTime(
+              day.year,
+              day.month,
+              day.day,
+              14 + rng.nextInt(6),
+              rng.nextInt(60),
+            ),
+          ),
+        );
       }
     }
     await _persist();

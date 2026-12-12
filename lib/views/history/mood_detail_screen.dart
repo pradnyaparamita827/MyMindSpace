@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/constants/triggers.dart';
 import '../../core/theme/app_colors.dart';
@@ -32,7 +33,9 @@ class MoodDetailScreen extends StatelessWidget {
     );
     if (!ok) return;
     final error = await vm.deleteEntry(entryId);
-    messenger.showSnackBar(SnackBar(content: Text(error ?? 'Check-in dihapus')));
+    messenger.showSnackBar(
+      SnackBar(content: Text(error ?? 'Check-in dihapus')),
+    );
     if (error == null) navigator.pop();
   }
 
@@ -124,7 +127,9 @@ class MoodDetailScreen extends StatelessWidget {
           ),
           if (entry.note != null) ...[
             const SectionTitle('Catatan'),
-            SoftCard(child: Text(entry.note!, style: const TextStyle(height: 1.4))),
+            SoftCard(
+              child: Text(entry.note!, style: const TextStyle(height: 1.4)),
+            ),
           ],
           if (linked.isNotEmpty) ...[
             const SectionTitle('Jurnal terkait'),
@@ -132,15 +137,19 @@ class MoodDetailScreen extends StatelessWidget {
               SoftCard(
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => JournalEditorScreen(journal: j)),
+                  MaterialPageRoute(
+                    builder: (_) => JournalEditorScreen(journal: j),
+                  ),
                 ),
                 child: Row(
                   children: [
                     const Icon(Icons.book_outlined, color: AppColors.primary),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(j.title,
-                          style: const TextStyle(fontWeight: FontWeight.w800)),
+                      child: Text(
+                        j.title,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
                     ),
                     const Icon(Icons.chevron_right, color: AppColors.inkSoft),
                   ],

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+
 import '../core/network/session_events.dart';
 import '../models/app_user.dart';
 import '../repositories/auth_repository.dart';
@@ -78,9 +79,9 @@ class AuthViewModel extends ChangeNotifier {
       _run(() async => _user = await _repo.updateName(_user!.id, name));
 
   Future<bool> deleteAccount() => _run(() async {
-        await _repo.deleteAccount(_user!.id);
-        _user = null;
-      });
+    await _repo.deleteAccount(_user!.id);
+    _user = null;
+  });
 
   /// Mengembalikan pesan (String) jika gagal/belum tersedia, atau null jika berhasil.
   Future<String?> sendPasswordReset(String email) async {

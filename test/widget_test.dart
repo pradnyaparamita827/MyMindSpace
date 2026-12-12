@@ -43,32 +43,54 @@ void main() {
 
     test('awal minggu = Senin', () {
       // 27 Nov 2026 adalah hari Jumat -> Senin 23 Nov 2026
-      expect(AppDateUtils.startOfWeek(DateTime(2026, 11, 27)),
-          DateTime(2026, 11, 23));
+      expect(
+        AppDateUtils.startOfWeek(DateTime(2026, 11, 27)),
+        DateTime(2026, 11, 23),
+      );
     });
   });
 
   group('InsightCalculator', () {
-    MoodEntry entry(String id, DateTime at, List<String> emotions, int intensity,
-            List<String> triggers) =>
-        MoodEntry(
-          id: id,
-          entryType: 'quick',
-          emotions: emotions,
-          intensity: intensity,
-          triggers: triggers,
-          dateKey: AppDateUtils.dateKey(at),
-          createdAt: at,
-          updatedAt: at,
-        );
+    MoodEntry entry(
+      String id,
+      DateTime at,
+      List<String> emotions,
+      int intensity,
+      List<String> triggers,
+    ) => MoodEntry(
+      id: id,
+      entryType: 'quick',
+      emotions: emotions,
+      intensity: intensity,
+      triggers: triggers,
+      dateKey: AppDateUtils.dateKey(at),
+      createdAt: at,
+      updatedAt: at,
+    );
 
     test('menghitung emosi teratas dan rata-rata intensitas', () {
       final now = DateTime(2026, 11, 27, 12);
-      final data = InsightCalculator.calculate([
-        entry('a', DateTime(2026, 11, 27, 8), ['anxious', 'tired'], 4, ['academic']),
-        entry('b', DateTime(2026, 11, 26, 9), ['anxious'], 2, ['academic', 'work']),
-        entry('c', DateTime(2026, 11, 25, 9), ['happy'], 3, ['social']),
-      ], 7, now: now);
+      final data = InsightCalculator.calculate(
+        [
+          entry(
+            'a',
+            DateTime(2026, 11, 27, 8),
+            ['anxious', 'tired'],
+            4,
+            ['academic'],
+          ),
+          entry(
+            'b',
+            DateTime(2026, 11, 26, 9),
+            ['anxious'],
+            2,
+            ['academic', 'work'],
+          ),
+          entry('c', DateTime(2026, 11, 25, 9), ['happy'], 3, ['social']),
+        ],
+        7,
+        now: now,
+      );
 
       expect(data.total, 3);
       expect(data.topEmotionId, 'anxious');
@@ -79,7 +101,11 @@ void main() {
     });
 
     test('periode kosong tidak error', () {
-      final data = InsightCalculator.calculate([], 7, now: DateTime(2026, 11, 27));
+      final data = InsightCalculator.calculate(
+        [],
+        7,
+        now: DateTime(2026, 11, 27),
+      );
       expect(data.total, 0);
       expect(data.average, isNull);
       expect(data.topEmotionId, isNull);
@@ -89,19 +115,29 @@ void main() {
   group('Teks dan konstanta', () {
     test('sapaan sesuai jam', () {
       expect(AppDateUtils.greeting(DateTime(2026, 11, 27, 8)), 'Selamat pagi');
-      expect(AppDateUtils.greeting(DateTime(2026, 11, 27, 13)), 'Selamat siang');
+      expect(
+        AppDateUtils.greeting(DateTime(2026, 11, 27, 13)),
+        'Selamat siang',
+      );
       expect(AppDateUtils.greeting(DateTime(2026, 11, 27, 16)), 'Selamat sore');
-      expect(AppDateUtils.greeting(DateTime(2026, 11, 27, 21)), 'Selamat malam');
+      expect(
+        AppDateUtils.greeting(DateTime(2026, 11, 27, 21)),
+        'Selamat malam',
+      );
     });
 
     test('pertanyaan refleksi konsisten untuk tanggal yang sama', () {
       final d = DateTime(2026, 11, 27);
-      expect(ReflectionQuestions.forDate(d).id, ReflectionQuestions.forDate(d).id);
+      expect(
+        ReflectionQuestions.forDate(d).id,
+        ReflectionQuestions.forDate(d).id,
+      );
     });
 
     test('catatan intensitas 5 dengan emosi berat dihitung', () {
       final now = DateTime(2026, 11, 27, 12);
-      MoodEntry e(String id, int day, String emotion, int intensity) => MoodEntry(
+      MoodEntry e(String id, int day, String emotion, int intensity) =>
+          MoodEntry(
             id: id,
             entryType: 'quick',
             emotions: [emotion],
@@ -111,11 +147,15 @@ void main() {
             createdAt: DateTime(2026, 11, day, 9),
             updatedAt: DateTime(2026, 11, day, 9),
           );
-      final data = InsightCalculator.calculate([
-        e('a', 27, 'sad', 5),
-        e('b', 26, 'anxious', 5),
-        e('c', 25, 'happy', 5),
-      ], 7, now: now);
+      final data = InsightCalculator.calculate(
+        [
+          e('a', 27, 'sad', 5),
+          e('b', 26, 'anxious', 5),
+          e('c', 25, 'happy', 5),
+        ],
+        7,
+        now: now,
+      );
       expect(data.heavyHighCount, 2);
     });
   });
@@ -129,73 +169,94 @@ void main() {
       return vm;
     }
 
-    test('menyimpan lalu mengubah daily hari ini tidak membuat duplikat', () async {
-      final vm = await newVm('a@mail.com');
-      expect(vm.todayDaily, isNull);
+    test(
+      'menyimpan lalu mengubah daily hari ini tidak membuat duplikat',
+      () async {
+        final vm = await newVm('a@mail.com');
+        expect(vm.todayDaily, isNull);
 
-      var err = await vm.saveEntry(
-        entryType: 'daily',
-        emotions: ['happy'],
-        intensity: 3,
-        triggers: ['personal'],
-      );
-      expect(err, isNull);
-      expect(vm.todayDaily, isNotNull);
+        var err = await vm.saveEntry(
+          entryType: 'daily',
+          emotions: ['happy'],
+          intensity: 3,
+          triggers: ['personal'],
+        );
+        expect(err, isNull);
+        expect(vm.todayDaily, isNotNull);
 
-      err = await vm.saveEntry(
-        entryType: 'daily',
-        emotions: ['sad', 'tired'],
-        intensity: 4,
-        triggers: ['academic'],
-        note: 'berubah',
-      );
-      expect(err, isNull);
+        err = await vm.saveEntry(
+          entryType: 'daily',
+          emotions: ['sad', 'tired'],
+          intensity: 4,
+          triggers: ['academic'],
+          note: 'berubah',
+        );
+        expect(err, isNull);
 
-      final dailies = vm.entries.where((e) => e.isDaily).toList();
-      expect(dailies.length, 1);
-      expect(dailies.first.emotions, ['sad', 'tired']);
-      expect(dailies.first.intensity, 4);
-      expect(dailies.first.note, 'berubah');
-    });
+        final dailies = vm.entries.where((e) => e.isDaily).toList();
+        expect(dailies.length, 1);
+        expect(dailies.first.emotions, ['sad', 'tired']);
+        expect(dailies.first.intensity, 4);
+        expect(dailies.first.note, 'berubah');
+      },
+    );
 
     test('check-in cepat tidak mengganggu daily', () async {
       final vm = await newVm('a@mail.com');
       await vm.saveEntry(
-          entryType: 'daily', emotions: ['calm'], intensity: 2, triggers: ['work']);
+        entryType: 'daily',
+        emotions: ['calm'],
+        intensity: 2,
+        triggers: ['work'],
+      );
       await vm.saveEntry(
-          entryType: 'quick', emotions: ['angry'], intensity: 5, triggers: ['work']);
+        entryType: 'quick',
+        emotions: ['angry'],
+        intensity: 5,
+        triggers: ['work'],
+      );
       expect(vm.entries.length, 2);
       expect(vm.entries.where((e) => e.isDaily).length, 1);
     });
 
-    test('status daily tersimpan setelah aplikasi dibuka ulang (per akun)', () async {
-      final vm1 = await newVm('a@mail.com');
-      await vm1.saveEntry(
-          entryType: 'daily', emotions: ['happy'], intensity: 3, triggers: ['social']);
+    test(
+      'status daily tersimpan setelah aplikasi dibuka ulang (per akun)',
+      () async {
+        final vm1 = await newVm('a@mail.com');
+        await vm1.saveEntry(
+          entryType: 'daily',
+          emotions: ['happy'],
+          intensity: 3,
+          triggers: ['social'],
+        );
 
-      // "Buka ulang aplikasi": ViewModel dan repository baru, akun yang sama.
-      final vm2 = await newVm('a@mail.com');
-      expect(vm2.todayDaily, isNotNull);
-      expect(vm2.todayDaily!.emotions, ['happy']);
+        // "Buka ulang aplikasi": ViewModel dan repository baru, akun yang sama.
+        final vm2 = await newVm('a@mail.com');
+        expect(vm2.todayDaily, isNotNull);
+        expect(vm2.todayDaily!.emotions, ['happy']);
 
-      // Akun lain tidak melihat data akun pertama.
-      final vm3 = await newVm('b@mail.com');
-      expect(vm3.todayDaily, isNull);
-    });
+        // Akun lain tidak melihat data akun pertama.
+        final vm3 = await newVm('b@mail.com');
+        expect(vm3.todayDaily, isNull);
+      },
+    );
 
-    test('DailyCheckinViewModel: pending hanya jika belum check-in hari ini', () {
-      final d = DailyCheckinViewModel();
-      expect(d.ready, isFalse);
-      d.evaluate(hasTodayDaily: false);
-      expect(d.ready, isTrue);
-      expect(d.pending, isTrue);
-      d.markDone();
-      expect(d.pending, isFalse);
-      d.evaluate(hasTodayDaily: true);
-      expect(d.pending, isFalse);
-      d.reset();
-      expect(d.ready, isFalse);
-    });
+    test(
+      'DailyCheckinViewModel: pending hanya jika belum check-in hari ini',
+      () {
+        final d = DailyCheckinViewModel();
+        expect(d.ready, isFalse);
+        d.evaluate(hasTodayDaily: false);
+        expect(d.ready, isTrue);
+        expect(d.pending, isTrue);
+        d.markDone();
+        expect(d.pending, isFalse);
+        d.evaluate(hasTodayDaily: true);
+        expect(d.pending, isFalse);
+        d.reset();
+        expect(d.ready, isFalse);
+      },
+    );
   });
 
   test('tagline aplikasi persis sesuai permintaan', () {
@@ -212,7 +273,11 @@ void main() {
       return vm;
     }
 
-    Future<void> checkin(MoodViewModel vm, int intensity, List<String> emotions) async {
+    Future<void> checkin(
+      MoodViewModel vm,
+      int intensity,
+      List<String> emotions,
+    ) async {
       final err = await vm.saveEntry(
         entryType: 'quick',
         emotions: emotions,
@@ -250,31 +315,38 @@ void main() {
       expect(s.average!.toStringAsFixed(1), '4.0');
     });
 
-    test('satu sesi dengan banyak perasaan tetap dihitung satu check-in', () async {
-      final vm = await newVm();
-      final today = DateTime.now();
-      await checkin(vm, 2, ['happy', 'calm', 'tired']);
-      expect(vm.statsBetween(today, today).count, 1);
-    });
+    test(
+      'satu sesi dengan banyak perasaan tetap dihitung satu check-in',
+      () async {
+        final vm = await newVm();
+        final today = DateTime.now();
+        await checkin(vm, 2, ['happy', 'calm', 'tired']);
+        expect(vm.statsBetween(today, today).count, 1);
+      },
+    );
 
     test('filter periode memakai tanggal entri', () async {
       final repo = MoodRepository();
       await repo.switchUser('p@mail.com');
       final now = DateTime.now();
       MoodEntry at(String id, DateTime d, int intensity) => MoodEntry(
-            id: id,
-            entryType: 'quick',
-            emotions: const ['happy'],
-            intensity: intensity,
-            triggers: const ['personal'],
-            dateKey: AppDateUtils.dateKey(d),
-            createdAt: d,
-            updatedAt: d,
-          );
+        id: id,
+        entryType: 'quick',
+        emotions: const ['happy'],
+        intensity: intensity,
+        triggers: const ['personal'],
+        dateKey: AppDateUtils.dateKey(d),
+        createdAt: d,
+        updatedAt: d,
+      );
       final today = AppDateUtils.startOfDay(now);
       await repo.save(at('a', now, 2));
-      await repo.save(at('b', DateTime(today.year, today.month, today.day - 3, 9), 4));
-      await repo.save(at('c', DateTime(today.year, today.month, today.day - 20, 9), 5));
+      await repo.save(
+        at('b', DateTime(today.year, today.month, today.day - 3, 9), 4),
+      );
+      await repo.save(
+        at('c', DateTime(today.year, today.month, today.day - 20, 9), 5),
+      );
 
       final vm = MoodViewModel(repo);
       await vm.load();
@@ -289,16 +361,20 @@ void main() {
     test('data tidak valid diabaikan dari rata-rata', () {
       final now = DateTime.now();
       MoodEntry e(int intensity, List<String> emotions) => MoodEntry(
-            id: '$intensity${emotions.length}',
-            entryType: 'quick',
-            emotions: emotions,
-            intensity: intensity,
-            triggers: const ['other'],
-            dateKey: AppDateUtils.dateKey(now),
-            createdAt: now,
-            updatedAt: now,
-          );
-      final avg = MoodViewModel.average([e(4, ['happy']), e(9, ['happy']), e(3, [])]);
+        id: '$intensity${emotions.length}',
+        entryType: 'quick',
+        emotions: emotions,
+        intensity: intensity,
+        triggers: const ['other'],
+        dateKey: AppDateUtils.dateKey(now),
+        createdAt: now,
+        updatedAt: now,
+      );
+      final avg = MoodViewModel.average([
+        e(4, ['happy']),
+        e(9, ['happy']),
+        e(3, []),
+      ]);
       expect(avg, 4.0);
     });
   });

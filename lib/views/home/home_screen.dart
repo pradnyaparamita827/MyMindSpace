@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/routes/app_routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -37,7 +38,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final nav = context.read<NavViewModel>();
 
     if (mood.loading) return const LoadingView();
-    if (mood.error != null) return ErrorState(message: mood.error!, onRetry: mood.load);
+    if (mood.error != null) {
+      return ErrorState(message: mood.error!, onRetry: mood.load);
+    }
 
     final now = DateTime.now();
     final today = AppDateUtils.startOfDay(now);
@@ -52,7 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final periodLabel = ['hari ini', '7 hari terakhir', 'bulan ini'][_period];
 
     final todayEntries = mood.entriesOn(now);
-    final MoodEntry? todayMood = todayEntries.isEmpty ? null : todayEntries.first;
+    final MoodEntry? todayMood = todayEntries.isEmpty
+        ? null
+        : todayEntries.first;
     final answered = reflection.todayReflection != null;
     final name = user?.name ?? '';
 
@@ -68,7 +73,10 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Text(
                 name.isNotEmpty ? name[0].toUpperCase() : '?',
                 style: const TextStyle(
-                    color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800),
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
             const SizedBox(width: 12),
@@ -103,8 +111,11 @@ class _HomeScreenState extends State<HomeScreen> {
           onCheckin: () => nav.go(1),
           onOpen: todayMood == null
               ? null
-              : () => Navigator.pushNamed(context, AppRoutes.moodDetail,
-                  arguments: todayMood.id),
+              : () => Navigator.pushNamed(
+                  context,
+                  AppRoutes.moodDetail,
+                  arguments: todayMood.id,
+                ),
         ),
         if (todayMood == null && mood.latest != null) ...[
           const SizedBox(height: 10),
@@ -135,7 +146,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   textColor: Colors.white,
                   title: 'Check-in',
                   value: '${stats.count}',
-                  caption: stats.count == 0 ? 'belum ada check-in' : 'tercatat $periodLabel',
+                  caption: stats.count == 0
+                      ? 'belum ada check-in'
+                      : 'tercatat $periodLabel',
                   decoration: const _MiniBars(),
                 ),
               ),
@@ -146,7 +159,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   textColor: AppColors.ink,
                   title: 'Rata-rata intensitas',
                   value: avg == null ? '--' : avg.toStringAsFixed(1),
-                  caption: avg == null ? 'Belum ada data' : 'dari skala 5 ($periodLabel)',
+                  caption: avg == null
+                      ? 'Belum ada data'
+                      : 'dari skala 5 ($periodLabel)',
                 ),
               ),
             ],
@@ -228,8 +243,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(reflection.todayQuestion.text,
-                        style: AppText.title.copyWith(height: 1.3)),
+                    Text(
+                      reflection.todayQuestion.text,
+                      style: AppText.title.copyWith(height: 1.3),
+                    ),
                     const SizedBox(height: 8),
                     Text(
                       answered
@@ -244,7 +261,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               const SizedBox(width: 12),
               Icon(
-                answered ? Icons.check_circle : Icons.arrow_circle_right_outlined,
+                answered
+                    ? Icons.check_circle
+                    : Icons.arrow_circle_right_outlined,
                 color: AppColors.primary,
                 size: 32,
                 semanticLabel: answered ? 'Sudah dijawab' : 'Belum dijawab',
@@ -258,7 +277,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ActivityRecommendationSection(
           entry: todayEntries.isEmpty
               ? null
-              : todayEntries.reduce((a, b) => a.updatedAt.isAfter(b.updatedAt) ? a : b),
+              : todayEntries.reduce(
+                  (a, b) => a.updatedAt.isAfter(b.updatedAt) ? a : b,
+                ),
         ),
       ],
     );
@@ -266,7 +287,11 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _TodayMoodCard extends StatelessWidget {
-  const _TodayMoodCard({required this.entry, required this.onCheckin, this.onOpen});
+  const _TodayMoodCard({
+    required this.entry,
+    required this.onCheckin,
+    this.onOpen,
+  });
 
   final MoodEntry? entry;
   final VoidCallback onCheckin;
@@ -282,7 +307,7 @@ class _TodayMoodCard extends StatelessWidget {
     final desc = e == null
         ? 'Check-in singkat membantumu mengenali perasaan hari ini.'
         : (e.note ??
-            'Intensitas ${e.intensity}/5, ${intensityLabels[e.intensity - 1].toLowerCase()}.');
+              'Intensitas ${e.intensity}/5, ${intensityLabels[e.intensity - 1].toLowerCase()}.');
 
     return Material(
       color: AppColors.darkCard,
@@ -299,7 +324,10 @@ class _TodayMoodCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: AppColors.primary,
                         borderRadius: BorderRadius.circular(20),
@@ -309,7 +337,10 @@ class _TodayMoodCard extends StatelessWidget {
                             ? 'Belum ada mood hari ini'
                             : 'Mood hari ini | ${AppDateUtils.formatTime(e.updatedAt)}',
                         style: const TextStyle(
-                            color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -329,12 +360,18 @@ class _TodayMoodCard extends StatelessWidget {
                       desc,
                       maxLines: 3,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.35),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 13,
+                        height: 1.35,
+                      ),
                     ),
                     if (e == null) ...[
                       const SizedBox(height: 14),
                       ElevatedButton(
-                        style: ElevatedButton.styleFrom(minimumSize: const Size(150, 46)),
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(150, 46),
+                        ),
                         onPressed: onCheckin,
                         child: const Text('Check-in sekarang'),
                       ),
@@ -382,19 +419,33 @@ class _StatCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(title,
-              style: TextStyle(color: textColor, fontWeight: FontWeight.w700, fontSize: 13)),
+          Text(
+            title,
+            style: TextStyle(
+              color: textColor,
+              fontWeight: FontWeight.w700,
+              fontSize: 13,
+            ),
+          ),
           const SizedBox(height: 10),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ?decoration,
-              Text(value,
-                  style: TextStyle(
-                      color: textColor, fontSize: 34, fontWeight: FontWeight.w800, height: 1)),
+              Text(
+                value,
+                style: TextStyle(
+                  color: textColor,
+                  fontSize: 34,
+                  fontWeight: FontWeight.w800,
+                  height: 1,
+                ),
+              ),
               const SizedBox(height: 2),
-              Text(caption,
-                  style: TextStyle(color: textColor.withAlpha(220), fontSize: 12)),
+              Text(
+                caption,
+                style: TextStyle(color: textColor.withAlpha(220), fontSize: 12),
+              ),
             ],
           ),
         ],
@@ -459,10 +510,12 @@ class _QuickTile extends StatelessWidget {
             Icon(icon, color: AppColors.ink, size: AppDimens.iconMd),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: AppText.title.copyWith(fontSize: 15)),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.title.copyWith(fontSize: 15),
+              ),
             ),
           ],
         ),

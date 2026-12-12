@@ -48,6 +48,9 @@ class ApiClient {
     String path, {
     Map<String, dynamic>? body,
   }) async {
+    final configProblem = ApiConfig.configProblem;
+    if (configProblem != null) throw ApiException(0, configProblem);
+
     final token = await TokenStore.instance.read();
     if (token == null) {
       throw const ApiException(401, 'Sesi berakhir. Silakan masuk lagi.');
@@ -63,7 +66,10 @@ class ApiClient {
       final streamed = await _client.send(request).timeout(_timeout);
       response = await http.Response.fromStream(streamed);
     } on TimeoutException {
-      throw const ApiException(0, 'Server tidak merespons. Coba lagi sebentar.');
+      throw const ApiException(
+        0,
+        'Server tidak merespons. Coba lagi sebentar.',
+      );
     } on http.ClientException {
       throw const ApiException(
         0,
@@ -76,7 +82,9 @@ class ApiClient {
       final decoded = jsonDecode(utf8.decode(response.bodyBytes));
       if (decoded is Map<String, dynamic>) data = decoded;
     } on FormatException catch (e) {
-      debugPrint('ApiClient: respons ${response.statusCode} bukan JSON: ${e.message}');
+      debugPrint(
+        'ApiClient: respons ${response.statusCode} bukan JSON: ${e.message}',
+      );
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) return data;

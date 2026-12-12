@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+
 import '../core/theme/app_dimens.dart';
 import '../core/theme/app_text.dart';
 
@@ -13,7 +15,10 @@ class PageHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = math.min(MediaQuery.sizeOf(context).width, AppDimens.maxContentWidth);
+    final width = math.min(
+      MediaQuery.sizeOf(context).width,
+      AppDimens.maxContentWidth,
+    );
     final size = (width * 0.068).clamp(22.0, 28.0).toDouble();
 
     return Semantics(
@@ -25,8 +30,14 @@ class PageHeading extends StatelessWidget {
           style: AppText.h1.copyWith(fontSize: size, height: 1.2),
           children: [
             if (light.isNotEmpty)
-              TextSpan(text: '$light\n', style: const TextStyle(fontWeight: FontWeight.w300)),
-            TextSpan(text: bold, style: const TextStyle(fontWeight: FontWeight.w800)),
+              TextSpan(
+                text: '$light\n',
+                style: const TextStyle(fontWeight: FontWeight.w300),
+              ),
+            TextSpan(
+              text: bold,
+              style: const TextStyle(fontWeight: FontWeight.w800),
+            ),
           ],
         ),
       ),

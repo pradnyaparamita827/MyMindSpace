@@ -7,7 +7,8 @@ import 'dart:async';
 class SessionEvents {
   SessionEvents._();
 
-  static final StreamController<void> _controller = StreamController<void>.broadcast();
+  static final StreamController<void> _controller =
+      StreamController<void>.broadcast();
 
   static Stream<void> get expired => _controller.stream;
 

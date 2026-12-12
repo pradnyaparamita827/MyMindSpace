@@ -1,7 +1,9 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import '../core/utils/validators.dart';
 import '../models/app_user.dart';
 
@@ -27,16 +29,21 @@ class _Account {
   final String salt;
   final String hash;
 
-  Map<String, dynamic> toJson() =>
-      {'id': id, 'name': name, 'email': email, 'salt': salt, 'hash': hash};
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'name': name,
+    'email': email,
+    'salt': salt,
+    'hash': hash,
+  };
 
   factory _Account.fromJson(Map<String, dynamic> m) => _Account(
-        id: m['id'] as String,
-        name: m['name'] as String,
-        email: m['email'] as String,
-        salt: m['salt'] as String,
-        hash: m['hash'] as String,
-      );
+    id: m['id'] as String,
+    name: m['name'] as String,
+    email: m['email'] as String,
+    salt: m['salt'] as String,
+    hash: m['hash'] as String,
+  );
 }
 
 /// Autentikasi LOKAL (di perangkat) sebagai pengganti sementara.
@@ -55,9 +62,11 @@ class AuthRepository {
 
   Map<String, _Account>? _accounts;
 
-  Future<void> _delay() => Future<void>.delayed(const Duration(milliseconds: 350));
+  Future<void> _delay() =>
+      Future<void>.delayed(const Duration(milliseconds: 350));
 
-  AppUser _toUser(_Account a) => AppUser(id: a.id, name: a.name, email: a.email);
+  AppUser _toUser(_Account a) =>
+      AppUser(id: a.id, name: a.name, email: a.email);
 
   // ---------- hashing ----------
   static String _newSalt() {
@@ -84,7 +93,9 @@ class AuthRepository {
       if (raw != null) {
         final decoded = jsonDecode(raw) as Map<String, dynamic>;
         decoded.forEach((email, value) {
-          map[email] = _Account.fromJson(Map<String, dynamic>.from(value as Map));
+          map[email] = _Account.fromJson(
+            Map<String, dynamic>.from(value as Map),
+          );
         });
       }
     } catch (_) {
@@ -112,7 +123,9 @@ class AuthRepository {
         _accountsKey,
         jsonEncode(accounts.map((k, v) => MapEntry(k, v.toJson()))),
       );
-      if (!ok) throw const AuthException('Data akun gagal disimpan di perangkat.');
+      if (!ok) {
+        throw const AuthException('Data akun gagal disimpan di perangkat.');
+      }
     } on AuthException {
       rethrow;
     } catch (_) {
@@ -157,7 +170,9 @@ class AuthRepository {
     }
     final accounts = await _load();
     final account = accounts[key];
-    if (account == null) throw const AuthException('Akun dengan email ini tidak ditemukan.');
+    if (account == null) {
+      throw const AuthException('Akun dengan email ini tidak ditemukan.');
+    }
     if (_hash(password, account.salt) != account.hash) {
       throw const AuthException('Password salah. Coba lagi.');
     }
@@ -176,7 +191,9 @@ class AuthRepository {
     }
     final accounts = await _load();
     if (accounts.containsKey(key)) {
-      throw const AuthException('Email ini sudah terdaftar. Coba masuk atau gunakan email lain.');
+      throw const AuthException(
+        'Email ini sudah terdaftar. Coba masuk atau gunakan email lain.',
+      );
     }
     final salt = _newSalt();
     final account = _Account(

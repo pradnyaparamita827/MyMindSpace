@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../repositories/onboarding_repository.dart';
 
 class OnboardingViewModel extends ChangeNotifier {

@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:provider/provider.dart';
+
 import 'activity_viewmodel.dart';
 import 'daily_checkin_viewmodel.dart';
 import 'journal_viewmodel.dart';
@@ -24,14 +25,14 @@ class SessionHelper {
   );
 
   factory SessionHelper.of(BuildContext context) => SessionHelper._(
-        context.read<MoodViewModel>(),
-        context.read<JournalViewModel>(),
-        context.read<ReflectionViewModel>(),
-        context.read<ReminderViewModel>(),
-        context.read<NavViewModel>(),
-        context.read<DailyCheckinViewModel>(),
-        context.read<ActivityViewModel>(),
-      );
+    context.read<MoodViewModel>(),
+    context.read<JournalViewModel>(),
+    context.read<ReflectionViewModel>(),
+    context.read<ReminderViewModel>(),
+    context.read<NavViewModel>(),
+    context.read<DailyCheckinViewModel>(),
+    context.read<ActivityViewModel>(),
+  );
 
   final MoodViewModel _mood;
   final JournalViewModel _journal;
@@ -65,7 +66,9 @@ class SessionHelper {
     await _mood.switchUser(email);
     await _journal.switchUser(email);
     await _reflection.switchUser(email);
-    await _reminder.switchUser(email); // juga menjadwalkan ulang notifikasi akun ini
+    await _reminder.switchUser(
+      email,
+    ); // juga menjadwalkan ulang notifikasi akun ini
     await _activity.switchUser(email);
     if (isNew) {
       await _attempt('membersihkan aktivitas', _activity.clearAll);
@@ -76,9 +79,15 @@ class SessionHelper {
     }
     if (isDemo) {
       // Data contoh dibuat oleh server dan hanya jika akun demo masih kosong.
-      if (_mood.entries.isEmpty) await _attempt('mengisi mood contoh', _mood.seedDemo);
-      if (_journal.items.isEmpty) await _attempt('mengisi jurnal contoh', _journal.seedDemo);
-      if (_reflection.items.isEmpty) await _attempt('mengisi refleksi contoh', _reflection.seedDemo);
+      if (_mood.entries.isEmpty) {
+        await _attempt('mengisi mood contoh', _mood.seedDemo);
+      }
+      if (_journal.items.isEmpty) {
+        await _attempt('mengisi jurnal contoh', _journal.seedDemo);
+      }
+      if (_reflection.items.isEmpty) {
+        await _attempt('mengisi refleksi contoh', _reflection.seedDemo);
+      }
     }
     // Jika check-in gagal dimuat (mis. server baru menyala), coba sekali lagi
     // sebelum memutuskan apakah Daily Check-in hari ini sudah ada.

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../core/utils/insight_calculator.dart';
 import '../models/mood_entry.dart';
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_dimens.dart';
 import '../viewmodels/nav_viewmodel.dart';
@@ -33,7 +34,9 @@ class PageHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppDimens.gapSm),
-        Expanded(child: PageHeading(light: light, bold: bold)),
+        Expanded(
+          child: PageHeading(light: light, bold: bold),
+        ),
       ],
     );
   }

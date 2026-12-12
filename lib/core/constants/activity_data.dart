@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/activity.dart';
 
 /// Katalog aktivitas self-care. Semua teks bersifat umum dan aman, bukan saran
@@ -64,7 +65,8 @@ class ActivityData {
         'Memberi jeda yang menyenangkan dari rutinitas.',
         'Dapat membantu mengalihkan perhatian dengan cara yang sehat.',
       ],
-      reasonDefault: 'Melakukan hal yang kamu sukai dapat memberi jeda yang menyenangkan.',
+      reasonDefault:
+          'Melakukan hal yang kamu sukai dapat memberi jeda yang menyenangkan.',
       reasons: {
         'happy': 'Perasaan positifmu bisa dinikmati lebih lama lewat hal yang kamu sukai.',
         'sad': 'Melakukan hal yang kamu sukai dapat memberi jeda yang lembut dari perasaan sedih.',
@@ -88,7 +90,8 @@ class ActivityData {
         'Melatih kita memperhatikan hal baik di sekitar.',
         'Menyimpan momen yang bisa dilihat kembali nanti.',
       ],
-      reasonDefault: 'Mengabadikan momen membantu kita memperhatikan hal baik di sekitar.',
+      reasonDefault:
+          'Mengabadikan momen membantu kita memperhatikan hal baik di sekitar.',
       reasons: {
         'happy': 'Momen yang membuatmu senang layak diabadikan agar bisa dikenang lagi.',
       },
@@ -202,7 +205,8 @@ class ActivityData {
         'Memberi suasana berbeda dari ruangan tertutup.',
         'Dapat membuat pikiran terasa lebih lapang.',
       ],
-      reasonDefault: 'Berada di tempat terbuka dapat memberi suasana yang lebih lapang.',
+      reasonDefault:
+          'Berada di tempat terbuka dapat memberi suasana yang lebih lapang.',
       reasons: {
         'calm': 'Menikmati alam dapat melengkapi suasana tenang yang sedang kamu rasakan.',
       },
@@ -225,7 +229,8 @@ class ActivityData {
         'Dapat membantu tubuh terasa lebih rileks.',
         'Mudah dilakukan di mana saja.',
       ],
-      reasonDefault: 'Peregangan ringan dapat membantu tubuh terasa lebih rileks.',
+      reasonDefault:
+          'Peregangan ringan dapat membantu tubuh terasa lebih rileks.',
       reasons: {
         'calm': 'Peregangan ringan membantu menjaga tubuh tetap nyaman saat suasana hatimu tenang.',
         'stressed': 'Peregangan ringan dapat membantu melepas ketegangan di tubuh saat banyak hal terasa menumpuk.',
@@ -250,11 +255,14 @@ class ActivityData {
         'Dapat menemani dan menenangkan suasana.',
         'Mudah diakses dan bisa dilakukan sambil beristirahat.',
       ],
-      reasonDefault: 'Musik yang nyaman dapat menemani dan menenangkan suasana hati.',
+      reasonDefault:
+          'Musik yang nyaman dapat menemani dan menenangkan suasana hati.',
       reasons: {
-        'calm': 'Musik yang menenangkan dapat membantu menjaga suasana tenangmu.',
+        'calm':
+            'Musik yang menenangkan dapat membantu menjaga suasana tenangmu.',
         'sad': 'Musik yang nyaman dapat menemanimu melewati perasaan sedih tanpa memaksa diri.',
-        'stressed': 'Mendengarkan musik dapat memberi jeda singkat dari tekanan.',
+        'stressed':
+            'Mendengarkan musik dapat memberi jeda singkat dari tekanan.',
       },
     ),
     Activity(
@@ -275,7 +283,8 @@ class ActivityData {
         'Memberi sedikit warna baru pada hari yang terasa biasa.',
         'Membuka kemungkinan minat baru.',
       ],
-      reasonDefault: 'Mencoba hal baru dapat memberi warna pada hari yang terasa biasa.',
+      reasonDefault:
+          'Mencoba hal baru dapat memberi warna pada hari yang terasa biasa.',
       reasons: {
         'neutral': 'Saat hari terasa biasa saja, hal baru yang kecil dapat memberi sedikit warna.',
       },
@@ -325,7 +334,8 @@ class ActivityData {
         'Menambah wawasan dengan santai.',
         'Memberi teman bicara tanpa harus membalas.',
       ],
-      reasonDefault: 'Mendengarkan topik ringan dapat memberi suasana baru dengan santai.',
+      reasonDefault:
+          'Mendengarkan topik ringan dapat memberi suasana baru dengan santai.',
       reasons: {
         'neutral': 'Podcast ringan bisa menambah sedikit hal menarik di hari yang biasa saja.',
       },
@@ -348,7 +358,8 @@ class ActivityData {
         'Membuat hari terasa lebih terarah.',
         'Memberi rasa selesai dari langkah-langkah kecil.',
       ],
-      reasonDefault: 'Rencana sederhana dapat membuat hari terasa lebih terarah.',
+      reasonDefault:
+          'Rencana sederhana dapat membuat hari terasa lebih terarah.',
       reasons: {
         'neutral': 'Rencana harian yang sederhana dapat memberi arah pada hari yang terasa biasa.',
       },
@@ -371,7 +382,8 @@ class ActivityData {
         'Memberi ruang mengekspresikan diri.',
         'Tidak ada hasil yang benar atau salah.',
       ],
-      reasonDefault: 'Aktivitas kreatif memberi ruang untuk mengekspresikan diri.',
+      reasonDefault:
+          'Aktivitas kreatif memberi ruang untuk mengekspresikan diri.',
       reasons: {
         'neutral': 'Kegiatan kreatif dapat membuat hari yang biasa saja terasa lebih berwarna.',
       },
@@ -490,7 +502,8 @@ class ActivityData {
         'Membuat pikiran yang berputar terasa lebih jelas.',
         'Membantu membedakan hal yang bisa dan belum bisa dikendalikan.',
       ],
-      reasonDefault: 'Menuliskan kekhawatiran dapat membuat pikiran terasa lebih jelas.',
+      reasonDefault:
+          'Menuliskan kekhawatiran dapat membuat pikiran terasa lebih jelas.',
       reasons: {
         'anxious': 'Memindahkan kekhawatiran ke kertas dapat meringankan pikiran yang berputar.',
       },
@@ -513,7 +526,8 @@ class ActivityData {
         'Membuat tugas terasa lebih bisa dijalani.',
         'Memberi rasa maju lewat langkah kecil.',
       ],
-      reasonDefault: 'Langkah kecil membuat hal yang besar terasa lebih bisa dijalani.',
+      reasonDefault:
+          'Langkah kecil membuat hal yang besar terasa lebih bisa dijalani.',
       reasons: {
         'anxious': 'Membagi pekerjaan menjadi langkah kecil dapat mengurangi rasa kewalahan.',
       },
@@ -560,7 +574,8 @@ class ActivityData {
         'Mengurangi rasa harus melakukan semuanya sekaligus.',
         'Membuat fokus lebih jelas.',
       ],
-      reasonDefault: 'Mengatur prioritas membantu fokus pada hal yang paling penting.',
+      reasonDefault:
+          'Mengatur prioritas membantu fokus pada hal yang paling penting.',
       reasons: {
         'stressed': 'Memilih prioritas membantu mengurangi rasa harus menyelesaikan semuanya sekaligus.',
       },
@@ -568,7 +583,8 @@ class ActivityData {
     Activity(
       id: 'outdoor',
       title: 'Aktivitas Ringan di Luar',
-      shortDesc: 'Berada di luar ruangan sebentar, misalnya di teras atau taman.',
+      shortDesc:
+          'Berada di luar ruangan sebentar, misalnya di teras atau taman.',
       minutes: 15,
       categoryId: 'body',
       energy: ActivityEnergy.medium,
@@ -583,7 +599,8 @@ class ActivityData {
         'Memberi suasana berbeda dari tempat kamu bekerja.',
         'Membantu tubuh bergerak tanpa membebani.',
       ],
-      reasonDefault: 'Berada di luar ruangan sebentar dapat memberi suasana yang berbeda.',
+      reasonDefault:
+          'Berada di luar ruangan sebentar dapat memberi suasana yang berbeda.',
       reasons: {
         'stressed': 'Beraktivitas ringan di luar dapat memberi jarak dari hal yang menekan.',
       },
@@ -607,7 +624,8 @@ class ActivityData {
         'Memberi jarak sebelum merespons situasi.',
         'Membantu mengurangi keputusan yang diambil saat emosi memuncak.',
       ],
-      reasonDefault: 'Mengambil jeda membantu menenangkan diri sebelum merespons.',
+      reasonDefault:
+          'Mengambil jeda membantu menenangkan diri sebelum merespons.',
       reasons: {
         'angry': 'Mengambil jeda dari situasi pemicu memberi waktu bagimu menenangkan diri sebelum merespons.',
       },
@@ -652,7 +670,8 @@ class ActivityData {
         'Langkah kecil yang mudah untuk merawat tubuh.',
         'Dapat membantu tubuh terasa lebih segar.',
       ],
-      reasonDefault: 'Minum air putih adalah cara sederhana untuk merawat tubuhmu.',
+      reasonDefault:
+          'Minum air putih adalah cara sederhana untuk merawat tubuhmu.',
       reasons: {
         'tired': 'Segelas air adalah cara sederhana dan ringan untuk merawat tubuh yang sedang lelah.',
       },
@@ -677,7 +696,8 @@ class ActivityData {
       ],
       reasonDefault: 'Relaksasi ringan membantu tubuh melepas ketegangan.',
       reasons: {
-        'tired': 'Relaksasi ringan memberi tubuhmu kesempatan melepas ketegangan.',
+        'tired':
+            'Relaksasi ringan memberi tubuhmu kesempatan melepas ketegangan.',
       },
     ),
     Activity(
@@ -698,7 +718,8 @@ class ActivityData {
         'Mengurangi beban saat tenagamu terbatas.',
         'Memberi ruang untuk beristirahat.',
       ],
-      reasonDefault: 'Mengurangi beban membantu menyisakan tenaga untuk hal yang penting.',
+      reasonDefault:
+          'Mengurangi beban membantu menyisakan tenaga untuk hal yang penting.',
       reasons: {
         'tired': 'Saat tenagamu terbatas, menunda hal yang tidak mendesak memberi ruang untuk beristirahat.',
       },

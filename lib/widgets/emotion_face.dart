@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/constants/emotions.dart';
 
 /// Wajah emosi sederhana yang digambar dengan kode (tanpa file gambar).
@@ -33,7 +34,9 @@ class EmotionFace extends StatelessWidget {
             color: color ?? emotion.faceColor,
             borderRadius: BorderRadius.circular(size * 0.36),
           ),
-          child: CustomPaint(painter: _FacePainter(emotion.mouth, featureColor)),
+          child: CustomPaint(
+            painter: _FacePainter(emotion.mouth, featureColor),
+          ),
         ),
       ),
     );
@@ -77,9 +80,15 @@ class _FacePainter extends CustomPainter {
 
     if (mouth == MouthType.angry) {
       canvas.drawLine(
-          Offset(lx - r, eyeY - r * 1.6), Offset(lx + r, eyeY - r * 0.9), stroke);
+        Offset(lx - r, eyeY - r * 1.6),
+        Offset(lx + r, eyeY - r * 0.9),
+        stroke,
+      );
       canvas.drawLine(
-          Offset(rx + r, eyeY - r * 1.6), Offset(rx - r, eyeY - r * 0.9), stroke);
+        Offset(rx + r, eyeY - r * 1.6),
+        Offset(rx - r, eyeY - r * 0.9),
+        stroke,
+      );
     }
 
     final path = Path();
@@ -118,11 +127,13 @@ class _FacePainter extends CustomPainter {
         path.quadraticBezierTo(w * 0.5, h * 0.62, w * 0.64, h * 0.72);
         break;
       case MouthType.sleepy:
-        path.addOval(Rect.fromCenter(
-          center: Offset(w * 0.5, h * 0.7),
-          width: w * 0.12,
-          height: w * 0.1,
-        ));
+        path.addOval(
+          Rect.fromCenter(
+            center: Offset(w * 0.5, h * 0.7),
+            width: w * 0.12,
+            height: w * 0.1,
+          ),
+        );
         break;
     }
     canvas.drawPath(path, stroke);

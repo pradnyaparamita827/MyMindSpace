@@ -4,12 +4,18 @@
 
 @baseUrl = http://localhost:3000/api
 
-### 0. Login (token disimpan otomatis)
+### 0a. Buat akun uji (cukup sekali; kedua kali akan 409 "email sudah terdaftar", itu normal)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "name": "Penguji API", "email": "uji.api@contoh.com", "password": "uji12345" }
+
+### 0b. Login (token disimpan otomatis)
 # @name login
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{ "email": "demo@mymindspace.com", "password": "123456" }
+{ "email": "uji.api@contoh.com", "password": "uji12345" }
 
 ###
 @token = {{login.response.body.token}}
@@ -127,7 +133,7 @@ Authorization: Bearer {{token}}
 GET {{baseUrl}}/activities
 Authorization: Bearer {{token}}
 
-### 10. Data contoh akun demo (hanya untuk demo@mymindspace.com)
+### 10. Data contoh (hanya bila ENABLE_DEMO_ACCOUNT=true dan login sebagai akun demo; selain itu 403)
 POST {{baseUrl}}/demo/seed
 Authorization: Bearer {{token}}
 Content-Type: application/json

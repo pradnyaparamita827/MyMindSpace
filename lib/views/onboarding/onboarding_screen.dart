@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/constants/emotions.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimens.dart';
@@ -9,7 +10,12 @@ import '../../widgets/emotion_face.dart';
 import '../../widgets/gradient_background.dart';
 
 class _OnboardingPage {
-  const _OnboardingPage(this.title, this.description, this.background, this.illustration);
+  const _OnboardingPage(
+    this.title,
+    this.description,
+    this.background,
+    this.illustration,
+  );
   final String title;
   final String description;
   final Color background;
@@ -98,7 +104,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           child: Align(
             alignment: Alignment.topCenter,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimens.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimens.maxContentWidth,
+              ),
               child: Column(
                 children: [
                   Align(
@@ -116,7 +124,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       controller: _controller,
                       itemCount: _pages.length,
                       onPageChanged: (i) => setState(() => _page = i),
-                      itemBuilder: (context, i) => _PageContent(page: _pages[i]),
+                      itemBuilder: (context, i) =>
+                          _PageContent(page: _pages[i]),
                     ),
                   ),
                   Row(
@@ -154,9 +163,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           flex: 2,
                           child: ElevatedButton(
                             onPressed: _next,
-                            child: Text(_isLast
-                                ? (widget.replay ? 'Selesai' : 'Mulai Sekarang')
-                                : 'Lanjut'),
+                            child: Text(
+                              _isLast
+                                  ? (widget.replay
+                                        ? 'Selesai'
+                                        : 'Mulai Sekarang')
+                                  : 'Lanjut',
+                            ),
                           ),
                         ),
                       ],
@@ -189,22 +202,30 @@ class _PageContent extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-          Container(
-            height: 260,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: page.background.withAlpha(150),
-              borderRadius: BorderRadius.circular(36),
-            ),
-            child: Center(child: page.illustration),
-          ),
-          const SizedBox(height: 32),
-          Semantics(
-            header: true,
-            child: Text(page.title, textAlign: TextAlign.center, style: AppText.h1),
-          ),
-          const SizedBox(height: 14),
-          Text(page.description, textAlign: TextAlign.center, style: AppText.bodySoft.copyWith(fontSize: 15)),
+                Container(
+                  height: 260,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: page.background.withAlpha(150),
+                    borderRadius: BorderRadius.circular(36),
+                  ),
+                  child: Center(child: page.illustration),
+                ),
+                const SizedBox(height: 32),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    page.title,
+                    textAlign: TextAlign.center,
+                    style: AppText.h1,
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  page.description,
+                  textAlign: TextAlign.center,
+                  style: AppText.bodySoft.copyWith(fontSize: 15),
+                ),
               ],
             ),
           ),
@@ -225,11 +246,29 @@ class _FeelingsIllustration extends StatelessWidget {
       height: 220,
       child: Stack(
         children: [
-          Positioned(left: 8, top: 16, child: EmotionFace(emotion: Emotions.byId('calm'), size: 60)),
-          Positioned(right: 8, top: 28, child: EmotionFace(emotion: Emotions.byId('stressed'), size: 56)),
-          Positioned(left: 24, bottom: 12, child: EmotionFace(emotion: Emotions.byId('tired'), size: 52)),
-          Positioned(right: 20, bottom: 16, child: EmotionFace(emotion: Emotions.byId('sad'), size: 58)),
-          Center(child: EmotionFace(emotion: Emotions.byId('happy'), size: 104)),
+          Positioned(
+            left: 8,
+            top: 16,
+            child: EmotionFace(emotion: Emotions.byId('calm'), size: 60),
+          ),
+          Positioned(
+            right: 8,
+            top: 28,
+            child: EmotionFace(emotion: Emotions.byId('stressed'), size: 56),
+          ),
+          Positioned(
+            left: 24,
+            bottom: 12,
+            child: EmotionFace(emotion: Emotions.byId('tired'), size: 52),
+          ),
+          Positioned(
+            right: 20,
+            bottom: 16,
+            child: EmotionFace(emotion: Emotions.byId('sad'), size: 58),
+          ),
+          Center(
+            child: EmotionFace(emotion: Emotions.byId('happy'), size: 104),
+          ),
         ],
       ),
     );
@@ -284,7 +323,10 @@ class _ExpressIllustration extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Jurnal pribadi',
-                  style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
             ],
@@ -315,9 +357,13 @@ class _PatternsIllustration extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Icon(Icons.calendar_month_rounded, color: AppColors.skyDeep, size: 20),
+              Icon(
+                Icons.calendar_month_rounded,
+                color: AppColors.skyDeep,
+                size: 20,
+              ),
               SizedBox(width: 8),
-              Text('Insight mingguan', style: AppText.title),
+              Expanded(child: Text('Insight mingguan', style: AppText.title)),
             ],
           ),
           const SizedBox(height: 14),

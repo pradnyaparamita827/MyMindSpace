@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../core/constants/emotions.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
@@ -39,18 +40,30 @@ class MoodFeedbackWidget extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 14),
-        const Text('Terima kasih sudah check-in hari ini.', style: AppText.bodySoft),
+        const Text(
+          'Terima kasih sudah check-in hari ini.',
+          style: AppText.bodySoft,
+        ),
         const SizedBox(height: 4),
-        Text(feedback.headline, style: AppText.h1.copyWith(fontSize: 22, height: 1.25)),
+        Text(
+          feedback.headline,
+          style: AppText.h1.copyWith(fontSize: 22, height: 1.25),
+        ),
         const SizedBox(height: 14),
         SoftCard(
           color: AppColors.butter.withAlpha(190),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(feedback.message, style: AppText.body.copyWith(fontSize: 15, height: 1.5)),
+              Text(
+                feedback.message,
+                style: AppText.body.copyWith(fontSize: 15, height: 1.5),
+              ),
               const SizedBox(height: 10),
-              Text(feedback.intensityNote, style: AppText.caption.copyWith(fontSize: 12.5)),
+              Text(
+                feedback.intensityNote,
+                style: AppText.caption.copyWith(fontSize: 12.5),
+              ),
             ],
           ),
         ),
@@ -87,12 +100,17 @@ class _PrimaryActivity extends StatelessWidget {
               children: [
                 Text(a.title, style: AppText.title),
                 const SizedBox(height: 2),
-                Text('${a.minutes} menit | ${a.energy.label}', style: AppText.caption),
+                Text(
+                  '${a.minutes} menit | ${a.energy.label}',
+                  style: AppText.caption,
+                ),
                 const SizedBox(height: 6),
-                Text(rec.reason,
-                    maxLines: 4,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppText.body.copyWith(fontSize: 12.5)),
+                Text(
+                  rec.reason,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppText.body.copyWith(fontSize: 12.5),
+                ),
               ],
             ),
           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/constants/app_strings.dart';
 import '../../core/theme/app_dimens.dart';
 import '../../core/theme/app_text.dart';
@@ -18,14 +19,19 @@ class SplashScreen extends StatelessWidget {
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: AppDimens.maxContentWidth),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimens.maxContentWidth,
+              ),
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: 1),
                 duration: const Duration(milliseconds: 700),
                 curve: Curves.easeOut,
                 builder: (context, t, child) => Opacity(
                   opacity: t,
-                  child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: child),
+                  child: Transform.translate(
+                    offset: Offset(0, 12 * (1 - t)),
+                    child: child,
+                  ),
                 ),
                 child: const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 32),

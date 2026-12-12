@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../core/routes/app_routes.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
@@ -25,8 +26,9 @@ class ActivityRecommendationSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final acts = context.watch<ActivityViewModel>();
     final e = entry;
-    final List<ActivityRecommendation> recs =
-        e == null ? const [] : ActivityRecommender.forEntry(e);
+    final List<ActivityRecommendation> recs = e == null
+        ? const []
+        : ActivityRecommender.forEntry(e);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,7 +51,9 @@ class ActivityRecommendationSection extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(minimumSize: const Size(170, 46)),
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(170, 46),
+                  ),
                   onPressed: () => context.read<NavViewModel>().go(1),
                   child: const Text('Mulai Check-in'),
                 ),
@@ -73,7 +77,11 @@ class ActivityRecommendationSection extends StatelessWidget {
               Navigator.pushNamed(
                 context,
                 AppRoutes.activityDetail,
-                arguments: ActivityDetailArgs(a.id, moodEntryId: e.id, reason: rec.reason),
+                arguments: ActivityDetailArgs(
+                  a.id,
+                  moodEntryId: e.id,
+                  reason: rec.reason,
+                ),
               );
             },
           ),

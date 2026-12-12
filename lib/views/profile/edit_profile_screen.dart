@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../../core/theme/app_text.dart';
 import '../../core/utils/validators.dart';
 import '../../viewmodels/auth_viewmodel.dart';
@@ -21,7 +22,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: context.read<AuthViewModel>().user?.name ?? '');
+    _nameCtrl = TextEditingController(
+      text: context.read<AuthViewModel>().user?.name ?? '',
+    );
   }
 
   @override
@@ -38,7 +41,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final ok = await vm.updateName(_nameCtrl.text);
     if (!mounted) return;
     if (ok) {
-      messenger.showSnackBar(const SnackBar(content: Text('Profil diperbarui')));
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Profil diperbarui')),
+      );
       navigator.pop();
     }
   }
@@ -82,7 +87,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 InfoBanner(message: vm.error!, kind: BannerKind.error),
               ],
               const SizedBox(height: 24),
-              LoadingButton(label: 'Simpan perubahan', loading: vm.loading, onPressed: _save),
+              LoadingButton(
+                label: 'Simpan perubahan',
+                loading: vm.loading,
+                onPressed: _save,
+              ),
             ],
           ),
         ),
