@@ -1,4 +1,7 @@
 Application MyMindSpace
+Dikerjakan Oleh :
+Pradnyaparamita Annisa Handoko (NIM 24051214200)
+Sistem Informasi 24F
 
 ## Deskripsi
 
