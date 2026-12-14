@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Satu-satunya tempat mendefinisikan warna myMindSpace.
-/// Semua halaman memakai warna dari sini (jangan menulis warna acak di layar).
-///
-/// Konsep: colorful, warm, friendly, clean, gender-neutral.
-/// Oranye hangat sebagai warna utama, krem sebagai latar, aksen cerah dipakai
-/// secukupnya (bukan memenuhi seluruh background).
 class AppColors {
   // Warna utama
   static const primary = Color(0xFFF26A2E); // Warm Orange
