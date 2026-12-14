@@ -5,7 +5,7 @@ class SelfCareItem {
   final String title;
   final String description;
   final IconData icon;
-  final List<String> forEmotions; // id emosi yang cocok
+  final List<String> forEmotions; 
 
   const SelfCareItem(
     this.id,
