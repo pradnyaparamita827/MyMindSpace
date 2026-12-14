@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Gaya teks standar. Font Nunito diterapkan lewat AppTheme.
 class AppText {
   static const h1 = TextStyle(
     fontSize: 28,
