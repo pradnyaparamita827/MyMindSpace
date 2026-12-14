@@ -51,3 +51,6 @@ app.*.map.json
 **/.env
 *.zip
 backend/node_modules/
+
+# Local Android configuration
+/android/local.properties
