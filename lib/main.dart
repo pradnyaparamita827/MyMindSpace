@@ -24,13 +24,9 @@ import 'viewmodels/reminder_viewmodel.dart';
 import 'services/local_notification_service.dart';
 import 'services/notification_service.dart';
 
-// Akun, mood, jurnal, refleksi, pengingat, dan aktivitas disimpan di backend
-// (Node.js + PostgreSQL). Hanya status onboarding yang tetap lokal di perangkat.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Data format tanggal Indonesia (hari dan bulan dalam Bahasa Indonesia).
   await initializeDateFormatting('id_ID');
-  // Notifikasi lokal (Android). Di platform lain otomatis tidak tersedia.
   final notifications = LocalNotificationService();
   await notifications.init();
   runApp(MyMindSpaceApp(notifications: notifications));
