@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../models/activity.dart';
 
-/// Katalog aktivitas self-care. Semua teks bersifat umum dan aman, bukan saran
-/// medis, dan tidak menjanjikan hasil tertentu.
+
 class ActivityData {
   static const _peach = Color(0xFFFFE3D1);
   static const _butter = Color(0xFFFFF6C9);
