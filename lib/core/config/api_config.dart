@@ -1,17 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// Alamat backend Node.js.
-///
-/// DEBUG (flutter run) - alamat bawaan untuk backend lokal:
-/// - Chrome / web / desktop : http://localhost:3000/api
-/// - Emulator Android       : http://10.0.2.2:3000/api (10.0.2.2 = komputermu)
-/// - HP asli (satu Wi-Fi)   : jalankan dengan alamat IP komputermu, mis.
-///     flutter run --dart-define=API_BASE_URL=http://192.168.1.5:3000/api
-///
-/// RELEASE (flutter build apk --release) - TIDAK ADA alamat bawaan. Alamat wajib
-/// diberikan dan wajib HTTPS, bukan localhost:
-///     flutter build apk --release --dart-define=API_BASE_URL=https://api.contoh.com/api
-/// Jika tidak, aplikasi menampilkan pesan yang jelas dan tidak mengirim apa pun.
+
 class ApiConfig {
   static const String _override = String.fromEnvironment('API_BASE_URL');
 
