@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 
-/// Bentuk mulut untuk wajah emosi (digambar dengan CustomPaint).
+
 enum MouthType { smile, softSmile, flat, frown, wavy, tense, angry, sleepy }
 
 class Emotion {
-  final String id; // nilai yang disimpan di database (jangan diubah)
+  final String id; 
   final String label; // tulisan di layar
   final Color cardColor; // warna kartu pastel
   final Color faceColor; // warna wajah
   final MouthType mouth;
 
-  /// Warna khusus kartu pada halaman Check-in (lebih berani dan colorful).
+ 
   /// [boldColor] = latar kartu, [boldFace] = warna wajah di atas kartu,
   /// [onBold] = warna teks/ikon di atas kartu (dipilih agar kontras).
   final Color boldColor;
   final Color boldFace;
 
-  /// Warna mulut/alis pada wajah di kartu (terang jika wajah gelap, gelap jika wajah terang).
+  
   final Color boldFeature;
   final Color onBold;
 
