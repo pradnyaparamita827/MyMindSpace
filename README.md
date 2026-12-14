@@ -75,3 +75,12 @@ Dengan adanya aplikasi ini, pengguna diharapkan dapat lebih memahami perubahan e
 **Frontend:** Flutter  
 **Backend:** Node.js & Express.js  
 **Database:** PostgreSQL
+
+Perintah untuk jalankan pemeriksaan:
+
+Backend :
+cd backend
+npm test
+
+Flutter:
+Flutter analyze
