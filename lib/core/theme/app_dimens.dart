@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 
-/// Ukuran dan jarak yang dipakai bersama agar tampilan konsisten.
 class AppDimens {
   // Radius
   static const double radiusCard = 24;
