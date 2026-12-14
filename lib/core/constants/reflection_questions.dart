@@ -29,7 +29,7 @@ class ReflectionQuestions {
     ),
   ];
 
-  /// Pertanyaan berganti setiap hari.
+  
   static ReflectionQuestion forDate(DateTime date) {
     final dayOfYear = date.difference(DateTime(date.year, 1, 1)).inDays;
     return all[dayOfYear % all.length];
