@@ -8,7 +8,7 @@ import '../config/api_config.dart';
 import '../storage/token_store.dart';
 import 'session_events.dart';
 
-/// Error dari server (atau jaringan) untuk data pengguna.
+
 /// [status] 0 = tidak bisa terhubung / waktu habis, selain itu kode HTTP (401, 409, ...).
 class ApiException implements Exception {
   const ApiException(this.status, this.message);
@@ -22,7 +22,7 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Pesan untuk pengguna: memakai pesan dari server/jaringan bila ada,
+
 /// selain itu pesan cadangan [fallback].
 String describeError(Object error, String fallback) {
   if (error is ApiException) return error.message;
