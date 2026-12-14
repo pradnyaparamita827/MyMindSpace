@@ -5,15 +5,6 @@ import 'app_colors.dart';
 import 'app_dimens.dart';
 
 class AppTheme {
-  /// Menerapkan font Nunito ke seluruh TextTheme.
-  ///
-  /// Sengaja TIDAK memakai GoogleFonts.nunitoTextTheme(...): di google_fonts 9.x
-  /// fungsi itu mengembalikan TextTheme milik package:material_ui, sedangkan
-  /// ThemeData dari package:flutter/material.dart meminta TextTheme milik SDK.
-  /// Kedua class itu berbeda tipe, sehingga muncul error
-  /// "TextTheme can't be assigned to TextTheme".
-  /// GoogleFonts.nunito(...) hanya mengembalikan TextStyle (tipe yang sama di
-  /// mana pun), jadi aman dipakai untuk membangun TextTheme sendiri.
   static TextTheme _nunito(TextTheme t) {
     TextStyle? n(TextStyle? s) =>
         s == null ? null : GoogleFonts.nunito(textStyle: s);
